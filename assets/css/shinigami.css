@@ -1,0 +1,166 @@
+/* Shinigami-inspired research aesthetic for mitsec */
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root, html[data-theme="paper"] {
+  --ink: #f4f2ed;
+  --ink-2: #ebe8e1;
+  --panel: #fffcf7;
+  --line: rgba(0,0,0,.12);
+  --line-2: rgba(0,0,0,.08);
+  --ph: #c41e3a;
+  --sage: #1a1a1a;
+  --mute: #5c5c5c;
+  --dim: #8a8a8a;
+  --high: #c41e3a;
+  --title: #111;
+  --body: #2a2a2a;
+  --nav: rgba(244,242,237,.92);
+  --btn-ink: #fff;
+  --glow: rgba(196,30,58,.15);
+  --radar: 196,30,58;
+  --sans: "Inter", system-ui, sans-serif;
+  --display: "UnifrakturMaguntia", serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html[data-theme="scope"], html[data-theme="dark"] {
+  --ink: #0c0c0e;
+  --ink-2: #161618;
+  --panel: #1c1c1f;
+  --line: rgba(255,255,255,.14);
+  --line-2: rgba(255,255,255,.08);
+  --ph: #e85d75;
+  --sage: #e8e6e1;
+  --mute: #a0a0a0;
+  --dim: #707070;
+  --high: #e85d75;
+  --title: #f4f2ed;
+  --body: #d0cec8;
+  --nav: rgba(12,12,14,.9);
+  --btn-ink: #111;
+  --glow: rgba(232,93,117,.2);
+  --radar: 232,93,117;
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--sage);
+  font-family: var(--sans);
+}
+
+.bg {
+  background: 
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.04), transparent 50%),
+    repeating-radial-gradient(circle at 50% 100%, transparent 0, transparent 8px, rgba(0,0,0,.06) 9px, transparent 10px);
+  background-size: 100% 100%, 100% 40%;
+  background-position: center, center bottom;
+  opacity: .6;
+}
+
+.nav {
+  background: var(--nav);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 28px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.brand b { color: var(--title); }
+.brand span { color: var(--ph); }
+.brand i { display: none; }
+
+.links a {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--mute);
+}
+.links a.on, .links a:hover {
+  color: var(--title);
+  background: transparent;
+  border-bottom: 2px solid var(--ph);
+  border-radius: 0;
+  padding-bottom: 4px;
+}
+
+.title3d, .page-hero h1, h1, h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--title);
+  text-shadow: none;
+}
+
+.title3d em { color: var(--ph); }
+
+.kicker, .h-k, .meta, .chip {
+  font-family: var(--mono);
+  letter-spacing: .12em;
+}
+
+.prose {
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.prose h2 {
+  font-family: var(--display);
+  font-size: 36px;
+  margin-top: 56px;
+  margin-bottom: 16px;
+}
+.prose p, .prose li {
+  color: var(--body);
+}
+.prose code, .term {
+  font-family: var(--mono);
+  background: var(--ink-2);
+  padding: .15em .4em;
+  border-radius: 4px;
+  font-size: .92em;
+}
+.term {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.btn {
+  background: var(--ph);
+  color: var(--btn-ink);
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--title);
+  border: 1px solid var(--line);
+}
+
+.tool, .card, .xpost {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.pill {
+  border-color: var(--ph);
+  color: var(--ph);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+
+/* theme orb stays */
+.theme-orb {
+  border-color: var(--line);
+  background: var(--panel);
+}
