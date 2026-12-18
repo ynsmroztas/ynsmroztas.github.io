@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -8,32 +8,33 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=25"/>
-  <link rel="stylesheet" href="assets/css/theme.css?v=25"/>
-  <link rel="stylesheet" href="assets/css/live.css?v=25"/>
-  <link rel="stylesheet" href="assets/css/hero.css?v=25"/>
-  <link rel="stylesheet" href="assets/css/deck.css?v=25"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=29"/>
+  <link rel="stylesheet" href="assets/css/theme.css?v=29"/>
+  <link rel="stylesheet" href="assets/css/shinigami.css?v=29"/>
+  <link rel="stylesheet" href="assets/css/live.css?v=29"/>
+  <link rel="stylesheet" href="assets/css/hero.css?v=29"/>
+  <link rel="stylesheet" href="assets/css/deck.css?v=29"/>
   <style>
     .pgstat,[data-pgstat],.xtimeline,iframe.twitter-timeline{display:none!important}
     .xwire{border-top:1px solid var(--line);padding:36px 0 28px}
     .xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .xpost{display:block;border:1px solid var(--line-2);border-radius:16px;padding:16px;background:var(--panel);color:inherit}
+    .xpost{display:block;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel);color:inherit}
     .xpost:hover{border-color:var(--ph)}
     .xpost .who{display:flex;gap:10px;margin-bottom:10px}
-    .xpost .who b{color:#fff;font-size:14px}
+    .xpost .who b{color:var(--title);font-size:14px}
     .xpost .who span{font-family:var(--mono);font-size:11px;color:var(--dim)}
     .xpost p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
     .xpost .when{display:block;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ph);letter-spacing:.08em;text-transform:uppercase}
     @media (max-width:800px){.xgrid{grid-template-columns:1fr}}
   </style>
-  <script>(function(){try{var t=localStorage.getItem('mitsec-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('mitsec-theme');if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.setAttribute('data-theme','paper');}catch(e){}})();</script>
 </head>
 <body class="home">
   <div class="bg" aria-hidden="true"></div>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="index.html"><i></i><b>mit</b> <span>sec</span></a>
+      <a class="brand" href="index.html"><b>mit</b><span>sec</span></a>
       <nav class="links" data-links>
         <a class="on" href="index.html">Home</a>
         <a href="androscope.html">AndroScope</a>
@@ -169,9 +170,9 @@ mitsec@androscope:</pre>
       <div><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a></div>
     </div>
   </footer>
-  <script src="assets/js/theme.js?v=25"></script>
-  <script src="assets/js/site.js?v=25"></script>
-  <script src="assets/js/hero.js?v=25"></script>
-  <script src="assets/js/home-deck.js?v=25"></script>
+  <script src="assets/js/theme.js?v=29"></script>
+  <script src="assets/js/site.js?v=29"></script>
+  <script src="assets/js/hero.js?v=29"></script>
+  <script src="assets/js/home-deck.js?v=29"></script>
 </body>
 </html>
