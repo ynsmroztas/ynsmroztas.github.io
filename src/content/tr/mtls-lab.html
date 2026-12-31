@@ -1,0 +1,67 @@
+<h2 id="what-mtls-actually-adds">mTLS gerçekte ne ekler</h2>
+      <p>Sıradan TLS sunucuyu doğrular. Karşılıklı TLS, istemciden sunucunun daha önce verdiği bir sertifikayı göstermesini ister. Yalnızca sunucu sertifikasını değiştiren bir proxy yine el sıkışamaz, çünkü istemci anahtarı yoktur.</p>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="TLS ve mTLS">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <text x="40" y="42" fill="#54E6FF" class="m" font-size="13">TLS</text>
+        <text x="40" y="72" fill="#A3AFE6" class="s" font-size="14">istemci → sunucu sertifikası → kanal</text>
+        <text x="40" y="108" fill="#7F8BD0" class="m" font-size="12">tek yönlü güven</text>
+        <line x1="430" y1="24" x2="430" y2="256" stroke="#131C60"/>
+        <text x="460" y="42" fill="#54E6FF" class="m" font-size="13">mTLS</text>
+        <text x="460" y="72" fill="#E6EBFF" class="s" font-size="14">istemci sertifikası + anahtar → sunucu ikisini denetler</text>
+        <text x="460" y="108" fill="#7F8BD0" class="m" font-size="12">iki yönlü güven</text>
+        <rect x="40" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="58" y="192" fill="#C3D0FF" class="m" font-size="12">UYG</text>
+        <rect x="250" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="268" y="192" fill="#C3D0FF" class="m" font-size="12">SUNUCU</text>
+        <rect x="460" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#54E6FF"/>
+        <text x="478" y="192" fill="#54E6FF" class="m" font-size="12">UYG + SERT</text>
+        <rect x="660" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#54E6FF"/>
+        <text x="678" y="192" fill="#54E6FF" class="m" font-size="12">SUNUCU</text>
+      </svg>
+
+      <h2 id="enrollment-in-one-picture">Kayıt adımı, tek resimde</h2>
+      <p>Kendi istemci kimliğini kuran laboratuvar uygulamaları genellikle şunu yapar: sunucudan tek kullanımlık değer ister, cihazda anahtar çifti üretir, değeri imzalar, imzalı istemci sertifikasını alır ve özel anahtarı yanında saklar. Asıl soru, kayıttan sonra o özel anahtarın <em>nerede</em> yaşadığıdır.</p>
+      <svg class="diag" viewBox="0 0 860 220" role="img" aria-label="kayıt akışı">
+        <rect width="860" height="220" fill="#0A103C" rx="18"/>
+        <text x="36" y="48" fill="#FFE45C" class="m" font-size="13">01 soru</text>
+        <text x="36" y="72" fill="#A3AFE6" class="s" font-size="13">sunucudan değer</text>
+        <text x="240" y="48" fill="#FFE45C" class="m" font-size="13">02 kanıt</text>
+        <text x="240" y="72" fill="#A3AFE6" class="s" font-size="13">cihazda imzala</text>
+        <text x="444" y="48" fill="#FFE45C" class="m" font-size="13">03 veriliş</text>
+        <text x="444" y="72" fill="#A3AFE6" class="s" font-size="13">sertifika döner</text>
+        <text x="648" y="48" fill="#FFE45C" class="m" font-size="13">04 bekleme</text>
+        <text x="648" y="72" fill="#A3AFE6" class="s" font-size="13">anahtar nerede?</text>
+        <text x="36" y="150" fill="#54E6FF" class="m" font-size="13">AndroidKeyStore / TEE → donanıma bağlı</text>
+        <text x="36" y="180" fill="#FF7A8F" class="m" font-size="13">yazılım KeyPairGenerator + diskte P12 → dışa alınabilir tür</text>
+      </svg>
+
+      <h2 id="what-androscope-is-allowed-to-say">AndroScope ne söyleyebilir</h2>
+      <p>Savunma listesinde zaten bir mTLS gözlemcisi var. İzinli laboratuvar kopyasında üç soruyu yanıtlar. İkinci bir APK, her şeye güvenen bir yönetici veya PEM dökümü yayımlamaz.</p>
+      <pre class="term"><span class="dim">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer
+<span class="ok">55</span>  mTLS observer                 <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[mTLS]</span> client-cert API present
+<span class="ok">[mTLS]</span> store class: software KeyStore / PKCS12
+<span class="bad">[mTLS]</span> AndroidKeyStore: not used for this alias
+<span class="dim">[mTLS]</span> password for the bag is derived at runtime
+         — derived ≠ hardware-bound
+
+mitsec@lab.sample.app:</pre>
+
+      <h2 id="the-actual-finding-class">Asıl bulgu türü</h2>
+      <p>Uzun PBKDF2 ile şifrelenmiş bir PKCS12 paketi, uygulama mTLS konuşmak istediğinde yine de <em>sürecin içinde</em> çözülür. Anahtar yazılım <code>KeyPairGenerator</code> ile üretilip AndroidKeyStore'a hiç girmediyse, o nesne sıradan bir Java anahtarıdır. İzinli laboratuvar kopyasının çalışma zamanı incelemesi, uygulamanın zaten açtığı nesneyi görebilir.</p>
+      <p>Bu “PBKDF2 zayıf” demek değildir. “Anahtar donanıma mühürlenmemiş” demektir. Açık yazı burada duruyor.</p>
+      <div class="call">AndroScope depo türünü ve KeyStore kullanılıp kullanılmadığını yazar. Çıkarma tarifini veya Burp'e aktarma yolunu bu sitede vermez.</div>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>İstemci anahtarını AndroidKeyStore'da üret ve orada tut. Cihazda varsa StrongBox kullan. Anahtarı dışa alınabilir işaretleme.</li>
+        <li>O anahtarın yazılım PKCS12 kopyasını “ne olur ne olmaz” diye saklama.</li>
+        <li>Çalışırken türetilen dosya şifresini TEE değil, diskte gizleme say.</li>
+        <li>Sunucuda istemci sertifikasını gerçekten güvendiğin cihaz durumuna bağla; yalnızca “biri bir zamanlar imzaladığımız sertifikayı gösterdi” yetmez.</li>
+      </ul>
+
+      <h2 id="credit">Kaynak</h2>
+      <p>Kayıt yapısını ve yazılım ile KeyStore farkını <a href="https://kiratliygt.medium.com/how-to-bypass-mtls-on-android-with-frida-45c5e71373e8" rel="noopener" target="_blank">kiratliygt</a> açık bir gösterimde iyi anlatıyor. Bu sayfa bir AndroScope notudur; yeniden basım veya atlatma kılavuzu değil.</p>

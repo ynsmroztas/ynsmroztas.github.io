@@ -1,0 +1,29 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code>, <code>.RouterActivity</code> ekranını dışa açmıştı. Ekran bir Parcelable extra (bilinen adıyla <code>android.intent.extra.INTENT</code>) okuyup o nesneyi <code>startActivity</code> çağrısına veriyordu. Bileşen için izin listesi yok. İşlem türü için izin listesi yok. Başlatılan ekranın kimliği portal uygulamasının kimliği oluyor.</p>
+      <p>Intent yönlendirme budur. Hedefi çağıran seçer. Kimliği, izinleri ve içteki nesnenin istediği <code>FLAG_GRANT_*</code> değerlerini hedef uygulama sağlar. Bu sayfada içteki nesne yok.</p>
+      <div class="call">Tür: dışa açık vekil + startActivity(extra). Hedef ve sistem 36 ise Android 16 Safer Intents varsayılan biçimi engeller. Bu laboratuvar kopyası 34.</div>
+      <figure class="media-full"><img src="assets/img/intent-redir-term.svg" alt="Gizlenmiş intent yönlendirme gözlemi"/><figcaption>Çağrı noktası yazıldı. İçerik yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[intent]</span> exported: .RouterActivity
+<span class="bad">[intent]</span> extra android.intent.extra.INTENT → Parcelable
+<span class="bad">[intent]</span> sink startActivity(extra) — no component allowlist
+<span class="hi">[intent]</span> targetSdk 34 · Safer Intents not armed
+
+<span class="dim">no nested payload on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-android-16-is-not-a-free-fix">Android 16 neden bedava çözüm değil</h2>
+      <p>Safer Intents (API 36), uygulama 36'yı <em>hedeflediğinde</em> <em>ve</em> cihaz 16 çalıştırdığında içine konmuş Intent başlatmalarının bir türünü durdurur. Tür yine de üç yoldan yaşar:</p>
+      <ul>
+        <li>16 cihazda targetSdk 33–35: eski kurallar geçerli.</li>
+        <li>Uygulama, başlatma korumasını kaldıran vazgeçme çağrısını yapıyor.</li>
+        <li>Yönlendirici Intent nesnesi taşımıyor, metinlerden yeniden kuruyor. Safer Intents iş mantığını çözmez.</li>
+      </ul>
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Aynı pakette dışa kapalı bir ekranın açılması veya portalın sahip olduğu provider'a izinli bir adresin verilmesi. Dosya çalma ve giriş akışına atlama, bu çağrının üstüne kurulan zincirlerdir. Raporlamak için bu çağrı yeter.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Kendi kurmadığın Intent'i başlatma.</li>
+        <li>Yönlendirme şartsa bileşen <em>ve</em> işlem için izin listesi kullan. Gerisini at.</li>
+        <li>targetSdk 36. <code>removeLaunchSecurityProtection</code> çağırma.</li>
+        <li>Dışarıda kimse kullanmıyorsa yönlendiriciyi dışa kapat.</li>
+      </ul>

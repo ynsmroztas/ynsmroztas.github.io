@@ -76,7 +76,7 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
     chips.forEach((c) => c.addEventListener('click', () => {
       if (calm || !document.startViewTransition) return pick(c.dataset.f);
-      rows.forEach((r) => { r.style.viewTransitionName = 'w-' + r.getAttribute('href').replace('.html', ''); }); root.classList.add('vt-local');
+      rows.forEach((r) => { r.style.viewTransitionName = 'w-' + r.getAttribute('href').replace(/^tr\/|\.html$/g, ''); }); root.classList.add('vt-local');
       const t = document.startViewTransition(() => pick(c.dataset.f)), end = () => { rows.forEach((r) => { r.style.viewTransitionName = ''; }); root.classList.remove('vt-local'); };
       t.finished.then(end, end);
     }));
@@ -127,7 +127,7 @@
     const items = data.sort((a, b) => b.p.localeCompare(a.p)).slice(0, cap).map((x) => {
       const li = el('li'), a = el('a', 'repo-n', x.n), d = el('span', 'repo-d', x.d), m = el('span', 'repo-m'), t = el('time', '', new Date(x.p).toLocaleDateString(T('en-GB'), { day: 'numeric', month: 'short', year: 'numeric' }));
       a.href = x.u; a.target = '_blank'; a.rel = 'noopener';
-      if (notes[x.n]) { const w = el('a', '', T('Read the writeup')); w.href = notes[x.n] + '.html'; d.append(' ', w); }
+      if (notes[x.n]) { const w = el('a', '', T('Read the writeup')); w.href = (window.mitsecTR ? 'tr/' : '') + notes[x.n] + '.html'; d.append(' ', w); }
       m.append(el('span', '', [x.l, x.s ? '★ ' + x.s : ''].filter(Boolean).join('  ')), t); li.append(a, d, m); return li;
     });
     box.replaceChildren(...items);

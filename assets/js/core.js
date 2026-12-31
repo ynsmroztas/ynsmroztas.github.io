@@ -1,6 +1,7 @@
 /* The writeups as a stack of layers. The open layer raises its bytes as columns. */
 (function () {
   'use strict';
+  const TRP = window.mitsecTR ? 'tr/' : '';
   const T = (s, ...a) => ((window.mitsecTR || {})[s] || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const root = document.querySelector('[data-core]'); if (!root) return;
   const view = root.querySelector('[data-core-view]'), panel = root.querySelector('[data-core-panel]'), ctl = root.querySelector('[data-core-controls]'), pos = root.querySelector('[data-pos]'), play = root.querySelector('[data-play]');
@@ -41,7 +42,7 @@
     function go(i, byHand) {
       const was = active; active = target = (i + n) % n; if (was !== active) { raised = false; bars.visible = false; } raise(); bars.visible = raised;
       const [slug, title, blurb, tag, surf] = data[active], a = panel.querySelector('a');
-      a.href = slug + '.html'; a.textContent = title; panel.querySelector('p').textContent = blurb; panel.querySelector('.core-m b').textContent = tag; panel.querySelector('.core-m span').textContent = surf;
+      a.href = TRP + slug + '.html'; a.textContent = title; panel.querySelector('p').textContent = blurb; panel.querySelector('.core-m b').textContent = tag; panel.querySelector('.core-m span').textContent = surf;
       if (was !== active && window.mitsecDecode && !calm) window.mitsecDecode(a, 420, true);
       pos.textContent = T('{0} of {1}', active + 1, n); if (byHand) panel.setAttribute('aria-live', 'polite'); else panel.removeAttribute('aria-live');
       hold = performance.now(); lines(); wake();
@@ -78,7 +79,7 @@
       if (drag) { const dx = e.clientX - drag.x; moved += Math.abs(dx); spin += dx * .007; vel = dx * .007 / Math.max(.008, (e.timeStamp - drag.t) / 1000); vel = Math.max(-3, Math.min(3, vel)); drag = { x: e.clientX, t: e.timeStamp }; hold = performance.now(); wake(); return; }
       if (e.pointerType !== 'mouse') return; const i = pick(e); if (i !== hot) { hot = i; view.classList.toggle('hot', i >= 0); lines(); wake(); }
     });
-    const drop = (e) => { if (!drag) return; drag = null; view.classList.remove('drag'); if (e.type === 'pointerup' && moved < 6) { const i = pick(e); if (i === active) location.href = data[i][0] + '.html'; else if (i >= 0) go(i, true); } };
+    const drop = (e) => { if (!drag) return; drag = null; view.classList.remove('drag'); if (e.type === 'pointerup' && moved < 6) { const i = pick(e); if (i === active) location.href = TRP + data[i][0] + '.html'; else if (i >= 0) go(i, true); } };
     view.addEventListener('pointerup', drop); view.addEventListener('pointercancel', drop);
     view.addEventListener('pointerleave', () => { hot = -1; view.classList.remove('hot'); lines(); });
     root.querySelector('[data-prev]').addEventListener('click', () => go(active - 1, true));

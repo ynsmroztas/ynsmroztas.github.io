@@ -52,7 +52,7 @@
   let st = 0, ev = -1, on = false, timer = 0;
   const wait = (n) => (n < 0 ? 1500 : 1500 + S[st][3][n][1].length * 34);
   function row(q, fresh) {
-    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = q[0]; s.textContent = q[1]; li.append(b, s); if (q[4]) li.className = 'up'; if (fresh) li.classList.add('new'); feed.append(li);
+    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = q[0]; s.textContent = q[1]; if (q[5]) { const c = document.createElement('code'); c.textContent = q[5]; s.append(c); } li.append(b, s); if (q[4]) li.className = 'up'; if (fresh) li.classList.add('new'); feed.append(li);
   }
   function step(n, upto) {
     st = n; ev = upto === undefined ? -1 : upto; const q = S[n]; L.show(q[2]); $('[data-n]').textContent = T('{0} of {1}', n + 1, S.length);

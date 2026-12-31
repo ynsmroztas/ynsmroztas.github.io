@@ -1,0 +1,46 @@
+<h2 id="summary">Özet</h2>
+      <p>Herkesin indirebildiği bir JavaScript dosyasında Microsoft Entra ID erişim tokenı duruyordu. Giriş gerekmiyordu. İçeriğinde bir çalışanın görünen adı, kurumsal e-postası, nesne kimliği, kiracı kimliği, uygulama kimliği ve aralarında <code>Admin</code> olan roller vardı.</p>
+      <p>Laboratuvar kopyasındaki tokenın süresi zaten dolmuştu. Bu bulguyu kapatmaz. Geçerli bir çalışan tokenını canlı pakete koymak derleme sürecinin hatasıdır. Dosya adı veriliş tarihini de taşıyordu (<code>maps2x260309.js</code> ↔ 9 Mart 2026).</p>
+      <div class="call">Tür: açık JS dosyasında gizli bilgi. AndroScope'un DEX ve dosyalarda işaretlediği JWT kalıbıyla aynı. Çözüm: değeri sil, yenile, sunucunun geri kalanını tara.</div>
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <p>Terminal kayıttan yeniden çizildi. Sunucu, e-posta ve token gövdesi değiştirildi.</p>
+      <figure class="media-full">
+        <img src="assets/img/jwt-term.svg" alt="Gizlenmiş terminal: açık JS'te JWT araması"/>
+        <figcaption>Açık panel dosyasında curl + JWT düzenli ifadesi: token ve üretici çıkarıldı</figcaption>
+      </figure>
+      <h2 id="affected-lab-asset">Etkilenen laboratuvar varlığı</h2>
+      <ul>
+        <li>Sunucu: <code>https://insights.lab.carrier.test/field_dashboard/</code></li>
+        <li>Dosya: <code>/field_dashboard/maps/maps2x260309.js</code></li>
+      </ul>
+      <h2 id="what-the-hunt-printed">Arama ne yazdırdı</h2>
+      <pre class="term"><span class="dim"># page embed JWT?</span>
+curl -s "$R/field_dashboard/" | grep -oE 'eyJ[A-Za-z0-9_-]{20,}' | head
+
+<span class="dim"># pull JS bundles</span>
+curl -s "$R/field_dashboard/" | grep -oE 'src="[^"]+\.js[^"]*"'
+
+<span class="dim"># hunt the dated bundle</span>
+curl -s "$R/field_dashboard/maps/maps2x260309.js" | grep -oE 'eyJ[A-Za-z0-9_-]{20,}'
+
+<span class="bad">eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6In[REDACTED].eyJhdWQiOiI[REDACTED].[SIG REDACTED]</span>
+
+<span class="ok">mitsec@insights.lab.carrier.test:</span></pre>
+      <h2 id="decoded-claims-of-interest">Çözülen alanlardan önemli olanlar</h2>
+      <table>
+        <thead><tr><th>Alan</th><th>Laboratuvar değeri</th></tr></thead>
+        <tbody>
+          <tr><td>name</td><td>[REDACTED]</td></tr>
+          <tr><td>preferred_username</td><td>analyst.one@lab.carrier.test</td></tr>
+          <tr><td>roles</td><td>Admin, Internal_Users, External_Users</td></tr>
+          <tr><td>scp</td><td>test.read</td></tr>
+          <tr><td>tid / aud / oid</td><td>[REDACTED]</td></tr>
+          <tr><td>iat → exp</td><td>2026-03-09 23:31 → 2026-03-10 00:37 UTC</td></tr>
+        </tbody>
+      </table>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>JS ve HTML'deki sabit yazılmış bütün JWT'leri çıkar. O oturuma bağlı her şeyi yenile.</li>
+        <li>Sunucuyu ve test ortamını <code>eyJ</code>, istemci sırları ve bağlantı metinleri için tara.</li>
+        <li>CI'da gizli bilgi taraması ve commit öncesi JWT kalıbı engeli.</li>
+      </ul>

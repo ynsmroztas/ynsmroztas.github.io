@@ -1,0 +1,84 @@
+<h2 id="summary">Özet</h2>
+      <p><code>com.learn.app</code> adını verdiğim bir Android istemcisi, “Google ile giriş yap” akışını uygulamaya doğrulanmamış bir özel şemayla dönerek bitiriyor: <code>learnapp://google_oauth2</code>. Yönlendirmeyi APK kurmuyor. <code>www.learnapp.lab</code> üzerindeki laboratuvar kimlik sağlayıcı dönüşü, OIDC kod değişimine HTTP <code>302</code> ile yanıt veriyor ve <code>Location</code> başlığının sorgu kısmında eksiksiz bir Bearer JWT zaten duruyor.</p>
+      <p>Android özel şemanın sahibini doğrulamaz. Aynı cihazdaki ikinci bir paket birebir aynı <code>intent-filter</code> kaydını yapabilir. Custom Tab adresi sisteme verdiğinde “Birlikte aç…” ekranı gelir. İkinci uygulamayı seçersen token onundur. Root yok. Özel izin yok. Gerçek sürece müdahale yok; o son yol yalnızca aynı adresi ikinci bir gözle görmek için kullanıldı.</p>
+      <div class="call">Tür: sunucunun ürettiği, geçerli erişim tokenı taşıyan özel şema yönlendirmesi. Yetki kodu ve eksik PKCE yazısı değil. Adresteki gizli bilgi zaten oturumun kendisi.</div>
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <p>Komut satırındaki hedef etiketi: <code>LearnApp_163.0.0</code>. Kip: rootsuz, gadget hedefin içinde. Aşağıdaki paket ve sunucular temsili. Asıl programın kimlikleri, araştırmacının e-postası ve bütün JWT'ler gizlendi.</p>
+      <figure class="media-full">
+        <img src="assets/img/scheme-token-term.svg" alt="Gizlenmiş AndroScope OAuth yönlendirme kaydı"/>
+        <figcaption>AndroScope OAuth denetimi: önce onNewIntent, sonra GraphQL socialLogin. Token gövdesi çıkarıldı.</figcaption>
+      </figure>
+      <h2 id="root-cause">Kök neden</h2>
+      <p>Android'de dışarıdan gelen yönlendirmeyi karşılamanın iki yolu var:</p>
+      <ol>
+        <li><strong>Özel şema</strong> (<code>learnapp://…</code>): yüklü her uygulama sahiplenebilir. Sahiplik doğrulanmaz. Çakışma olursa seçici çıkar.</li>
+        <li><strong>App Link</strong> (<code>https://</code> + <code>autoVerify</code> + <code>assetlinks.json</code>): alan adı sahipliği kurulumda denetlenir. Seçici çıkmaz.</li>
+      </ol>
+      <p>Bu istemci birinci yolu kullandı. Aynı olgunun birbirinden bağımsız üç görünümü:</p>
+      <ol>
+        <li>Gerçek laboratuvar sürecinde AndroScope izlemesi: <code>onNewIntent</code>, <code>learnapp://google_oauth2?token=eyJ[REDACTED]</code> kaydını yazdı.</li>
+        <li>Aynı filtreye sahip ayrı bir PoC APK'sı, root yapılmamış telefonda aynı Intent'i aldı.</li>
+        <li>Custom Tab'ın ham HTTP kaydı: o Location başlığını sitenin kendisi gönderdi.</li>
+      </ol>
+      <h2 id="chooser">Uygulama seçici</h2>
+      <p>“Scheme PoC” adlı tarafsız PoC. İkinci sürüm laboratuvar uygulamasıyla aynı görünen adı, farklı bir <code>applicationId</code> değerini kullandı. Seçici bu kez ikisi de LearnApp adlı iki simge gösterdi. İsim bir güvenlik denetimi değildir.</p>
+      <div class="shot-row">
+        <figure class="shot-card">
+          <img src="assets/img/scheme-chooser.svg" alt="Gizlenmiş uygulama seçici"/>
+          <figcaption>Birlikte aç: tarafsız PoC, laboratuvar paketi, taklit isim. Üreticinin görselleri çıkarıldı.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="assets/img/scheme-poc.svg" alt="Gizlenmiş PoC yakalama ekranı"/>
+          <figcaption>Kullanıcı yanlış uygulamayı seçtikten sonra PoC ekranı. Token kısaltıldı.</figcaption>
+        </figure>
+      </div>
+      <p>PoC'deki manifest yapısı (şema ve sunucu laboratuvar karşılıkları):</p>
+      <pre class="term"><code>&lt;data android:scheme="learnapp" android:host="google_oauth2" /&gt;</code></pre>
+      <h2 id="what-the-jwt-was">JWT neydi</h2>
+      <p>Yalnızca başlık ve içerik türü. İmza ve kimlik belirten bütün alanlar çıkarıldı.</p>
+      <ul>
+        <li><code>typ: Bearer</code>, <code>aud: account</code></li>
+        <li>Kimlik sağlayıcı: <code>auth.learnapp.lab</code> üzerindeki laboratuvar alanı</li>
+        <li>Görülen rol türleri: <code>manage-account</code>, <code>manage-account-links</code>, <code>view-profile</code></li>
+        <li>Yetki türü: <code>openid email profile</code> ve üreticinin kullanıcı kimliği alanları</li>
+        <li><code>preferred_username</code> / <code>email</code>: gizlendi</li>
+      </ul>
+      <p>Bu, tek kullanımlık bir mobil kod değil, genel amaçlı bir hesap anahtarı.</p>
+      <h2 id="network-the-302">Ağ: 302 yanıtı</h2>
+      <figure class="media-full">
+        <img src="assets/img/scheme-http.svg" alt="Gizlenmiş HTTP 302 Location başlığı"/>
+        <figcaption>OIDC dönüşü. Location, özel şema ile Bearer'dan oluşuyor. Aynı JWT türü ayrıca HttpOnly çerez olarak da veriliyor.</figcaption>
+      </figure>
+      <p>İstek türü:</p>
+      <p><code>GET https://www.learnapp.lab/users/auth/openid_connect/callback?kc_idp_hint=google&state=[REDACTED]&code=[REDACTED]</code></p>
+      <p>Yanıt türü:</p>
+      <p><code>302 Location: learnapp://google_oauth2?new_user=false&token=eyJ[REDACTED]</code></p>
+      <p>Bu adresi Android istemcisi seçmiyor, dönüşü işleyen sunucu seçiyor. Yalnızca manifesti düzeltmek yetmez.</p>
+      <h2 id="how-the-app-spends-the-token">Uygulama tokenı nasıl kullanıyor</h2>
+      <p>Aynı oturum, yönlendirme gerçek pakete ulaştıktan sonra AndroScope RN / HTTP kaydı:</p>
+      <ol>
+        <li><code>POST mobile-api.learnapp.lab/graphql</code>: JWT ve <code>application: NATIVE_ANDROID</code> ile <code>socialLogin</code></li>
+        <li><code>SingleLoginTokenQuery</code> — <code>me { id singleLoginToken }</code></li>
+        <li>O oturumla panel ve XP sorguları</li>
+      </ol>
+      <p>PoC'nin aynı mutation'a tekrarında <code>CurrentUser</code> üzerinde olmayan bir alan (<code>email</code>) kullanıldı. GraphQL, tokenı kabul veya reddedecek çözücüye gelmeden, şema doğrulamasında <code>400</code> döndürdü. Bu yanıt tokenın kabul edildiğini de edilmediğini de kanıtlamaz. Yakalama buna bağlı değil. En küçük <code>me { id }</code> sorgusu açık bir araç değil, özel raporda yapılacak sonraki adımdır.</p>
+      <h2 id="impact-class">Etki (tür)</h2>
+      <ul>
+        <li>Tam yetkili Bearer yalnızca doğrulanmamış bir şemadan geçiyor.</li>
+        <li>Cihazdaki her uygulama filtreyi kaydedip seçicide yer alabilir.</li>
+        <li>Taklit isim, kullanıcının görebildiği son farkı da kaldırıyor.</li>
+        <li>JWT'yi elinde tutan <code>socialLogin</code> çağırıp mobil oturumu devralabilir; özel çözücü denetimi henüz yapılmadı.</li>
+      </ul>
+      <h2 id="fix">Çözüm</h2>
+      <ol>
+        <li>OIDC dönüşünü, <code>Location</code> bir <code>https://</code> App Link olacak şekilde değiştir. <code>assetlinks.json</code> yayımla. <code>android:autoVerify="true"</code> ayarla.</li>
+        <li>Uzun ömürlü Bearer'ı adres sorgusuna koymayı bırak. Tek kullanımlık yetki kodu döndür. HTTPS üzerinden değiştir. O kod için PKCE S256 kullan.</li>
+        <li>Eski sürümler için özel şema kalacaksa, yönlendirmeyi yalnızca gerçek uygulamanın kanıtlayabileceği bir değere bağla ve yine de geçişi tamamla.</li>
+      </ol>
+      <h2 id="what-this-page-is-not">Bu sayfada olmayanlar</h2>
+      <ul>
+        <li>PoC APK'sı, Gradle projesi veya taklit görselleri yok.</li>
+        <li>Geçerli token, çerez veya e-posta adresi yok.</li>
+        <li>Paketleme kılavuzu değil. AndroScope burada kamera görevinde: intent izleme, RN köprüsü izleme, HTTP kaydı.</li>
+      </ul>
+      <p>Ortam: root yapılmamış Android 13 sınıfı cihaz, canlı kanaldan laboratuvar kopyası, konsoldan yönetilen Frida gadget, Google adımı için Custom Tab.</p>

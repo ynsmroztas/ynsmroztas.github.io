@@ -801,7 +801,7 @@
    ]
   ],
   "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · M.I.T@MIT.TC",
-  "desc": "AndroScope 12.9.66, a rootless Android pentest framework. Move a lens over a lab app, try a small model of its planner, and read what it covers on Kotlin, React Native, Flutter, .NET and native code.",
+  "desc": "AndroScope 12.9.66, a rootless Android pentest framework. Move a lens over a lab app, describe an app to its planner, and read what it covers on Kotlin, React Native, Flutter, .NET and native code.",
   "surface": "mobile"
  }
 ]

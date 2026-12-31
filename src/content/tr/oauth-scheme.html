@@ -1,0 +1,60 @@
+<h2 id="summary">Özet</h2>
+      <p><code>com.vulnapp.portal</code> (laboratuvar sürümü 5.4.4) adını verdiğim bir Android istemcisinde OAuth 2.0 yetki kodu akışı özel bir şemaya dönüyordu: <code>vulnauth://oauth-callback/app</code>. Android özel şemanın sahibini kanıtlamaz. Aynı cihazdaki ikinci bir paket aynı şemayı kaydedip dönen intent'i alabilir.</p>
+      <p>Yetki isteğinde <code>code_challenge</code> yoktu. PKCE olmadan yetki kodu, girişi başlatan istemciye bağlı değildir. Bulgu bu ikisinin birleşimidir. Asıl programın adı, sunucuları ve tokenları burada yayımlanmıyor.</p>
+      <div class="call">Tür: doğrulanmamış özel şema yönlendirmesi + PKCE'siz açık istemci. Etki türü: token adresi kodu tek başına kabul ediyorsa, uygulamanın kimlik sağlayıcı oturumunun ele geçirilmesi.</div>
+
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <p>Canlı oturumdan yeniden kuruldu. Üreticinin görselleri çıkarıldı. Komut satırı <code>mitsec@com.vulnapp.portal</code>.</p>
+      <div class="poc" aria-label="Gizlenmiş laboratuvar kaydı">
+        <div class="poc-ui">
+          <div class="bar">← Profil</div>
+          <h3>VulnApp hesabı</h3>
+          <div class="poc-card">
+            <span class="poc-btn">GİRİŞ YAP</span>
+            <div class="poc-or">veya</div>
+            <div class="poc-link">Daha fazla bilgi</div>
+          </div>
+          <p class="poc-hint">Bu cihazda portal hizmetlerini kullanmak için giriş yap.</p>
+        </div>
+        <pre class="poc-term"><span class="dim">38</span>  Response tamper (client-trust)
+<span class="ok">39</span>  OAuth + PKCE observer          <span class="hi">★</span>
+<span class="dim">40</span>  WebSocket interceptor
+<span class="ok">D</span>  NATIVE & RUNTIME
+<span class="ok">48</span>  FULL AUTO (surface-aware)      <span class="hi">★</span>
+<span class="ok">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer           <span class="hi">★</span>
+
+<span class="hi">★ start-here for this app</span>
+<span class="ok">48</span>  surface-aware loadout
+<span class="ok">39</span>  OAuth + PKCE observer
+<span class="ok">14</span>  intent / deeplink capture
+
+mitsec@com.vulnapp.portal:</pre>
+      </div>
+
+      <h2 id="what-androscope-saw">AndroScope ne gördü</h2>
+      <p>Rootsuz oturum. Kullanıcı Giriş yap'a dokunurken laboratuvar sürecinde intent izlendi. Önemli olan iki <code>Intent.getData</code> satırı:</p>
+      <ol>
+        <li>Kimlik sağlayıcıda <code>response_type=code</code>, bir <code>state</code> ve <code>redirect_uri=vulnauth://oauth-callback/app</code> taşıyan HTTPS yetki adresi. <code>code_challenge</code> / <code>code_challenge_method</code> yok.</li>
+        <li>Özel şemayla dönüş: <code>vulnauth://oauth-callback/app?code=[REDACTED]&state=[REDACTED]</code>.</li>
+      </ol>
+      <p>O şema için Digital Asset Links denetimi yok. Kod dönmeden önce uygulamanın alanında token görünmedi; bu akışta taşınabilir sır kodun kendisi.</p>
+
+      <h2 id="why-the-two-bugs-stack">İki hata neden üst üste biniyor</h2>
+      <p><strong>Özel şemalar</strong> bir intent filter kaydıdır. App Link değildir. <code>vulnauth</code> şemasını her paket sahiplenebilir. Tarayıcı yönlendirmeyi Android'e verince sistem seçici gösterebilir veya varsayılan uygulamaya teslim edebilir.</p>
+      <p><strong>PKCE</strong> (RFC 7636), o intent çalınsa bile açık istemciyi kurtaran denetimdir. İstemci bir <code>code_verifier</code> tutar. Sunucu karşılığını saklar. Token isteği doğrulayıcıyı kanıtlamak zorundadır. Yetki adresinde challenge yoksa kod, girişi başlatan uygulamaya bağlı değildir.</p>
+      <p>Bu sayfada ikinci bir APK, alıcı ekran veya token isteği yok. Bunların yeri açık yazı değil, özel rapordur.</p>
+
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Token adresi o kod için doğrulayıcı istemeden erişim tokenı (ve yenileme tokenı) veriyorsa, kodu elinde tutan kullanıcının portal oturumunu da tutar. Kapsam, kimlik sağlayıcının gerçekte ne verdiğine bağlıdır: profil, belgeler, ödemeler. Bunu küçük bir deep link hatası değil, o kimliğin tamamen ele geçirilmesi say.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Yetki sunucusunda her açık istemci için PKCE S256'yı zorunlu tut. Uyan doğrulayıcısı olmayan token isteklerini reddet.</li>
+        <li>Yönlendirmeyi doğrulanmış bir Android App Link'e taşı (HTTPS + Digital Asset Links). Doğrulanmamış özel şemayı ana dönüş olarak bırakma.</li>
+        <li><code>redirect_uri</code> için birebir izin listesi kullan. Benzer şemaları kabul etme.</li>
+        <li>Oturum kaydında <code>code_challenge</code> görünene kadar mobil yetki adresini yeniden test et.</li>
+      </ul>
+
+      <h2 id="references">Kaynaklar</h2>
+      <p>RFC 8252 (OAuth 2.0 for Native Apps), RFC 7636 (PKCE), RFC 6749, Android App Links. Test notları: Android 13, root yok, AndroScope gadget hedefin içinde. Asıl programın kimlikleri bildirim kuralları gereği çıkarıldı.</p>

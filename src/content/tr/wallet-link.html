@@ -1,0 +1,65 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar cüzdanı <code>com.lab.wallet</code>, üçüncü taraf iş yeri bağlama için <code>api.lab.wallet.test</code> ile konuşuyor. Sabit bir <code>X-Client-Id</code> 2024'ten beri herkese açık dosyalarda duruyor. Bağlama adresleri laboratuvar denemelerini bot denetimi olmadan yanıtladı. İş yeri bağlantısını kesmek, cüzdanın “bu hizmete zaten ödendi” için kullandığı işareti sıfırladı. Android istemcisi taklit telefon izini kabul etti ve bütünlük engeli olmadan ana ekranını gösterdi.</p>
+      <p>Bu sayfa açık türünü anlatıyor, hazır exploit değil. PIN, OTP yolu, ödeme çağrısı ve koordinat listesi yok.</p>
+      <div class="call">Türler: CWE-798 sabit istemci kimliği · bağlamada eksik bot denetimi · bağlantı kesince iş mantığı sıfırlaması · emülatör denetiminin olmaması. Üretici izleri çıkarıldı.</div>
+
+      <h2 id="lab-frames">Laboratuvar görüntüleri</h2>
+      <p>Oturumdan yeniden çizildi. Marka, bakiye ve iş yeri kutuları çıkarıldı.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/img/wallet-splash.svg" alt="Gizlenmiş cüzdan açılış ekranı"/>
+          <figcaption>Açılış: laboratuvar cüzdanı, üretici işareti yok</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/wallet-home.svg" alt="Gizlenmiş cüzdan ana ekranı"/>
+          <figcaption>Ana ekran: bağlı uygulamalar satırı var, bakiye gizli</figcaption>
+        </figure>
+      </div>
+      <figure class="media-full">
+        <img src="assets/img/wallet-term.svg" alt="Gizlenmiş cihaz durumu çıktısı"/>
+        <figcaption>Cihaz durumu + API türü. Gizli bilgiler ve sunucular değiştirildi.</figcaption>
+      </figure>
+
+      <h2 id="four-findings-one-wallet">Tek cüzdanda dört bulgu</h2>
+      <h3>1. Sabit PIN istemci kimliği</h3>
+      <p>PIN tokenı üretimi, kullanıcıya veya oturuma özel olmayan bir <code>X-Client-Id</code> başlığı kullanıyordu. Aynı değer birden fazla açık dosyada geçiyor. Kimliği gönderip PIN gövdesini boş bırakan laboratuvar denemesi <code>401</code> / <code>invalid_client</code> değil, alan doğrulama hatası aldı. Yani kimlik, reddedilen bir sır değil, tanınan bir istemci sayılıyor.</p>
+      <pre class="term"><span class="dim">POST</span>  api.lab.wallet.test/v1/users/pin/tokens/nb
+<span class="dim">X-Client-Id:</span>  [REDACTED · static · public since 2024]
+
+<span class="hi">→  200   field cannot be blank</span>
+<span class="dim">    not 401  ·  id accepted, body incomplete</span>
+
+<span class="ok">mitsec@com.lab.wallet:</span></pre>
+
+      <h3>2. Bot denetimi olmayan bağlama API'si</h3>
+      <p>Bağlama sunucusundaki onay ve referans doğrulama adresleri yanıt verdi. Denemenin işlenmesi için CAPTCHA, cihaza bağlı kanıt veya oturum çerezi istenmedi. Varsa hız sınırı tek çağrı düzeyinde görünmüyordu. Bu sayfa altı adımlık iş yeri ödemesini tekrarlamıyor.</p>
+
+      <h3>3. Bağlantı kesmek hakkı sıfırlıyor</h3>
+      <p>İş yeri bağlandıktan sonra uygulamadaki “bağlı uygulamalar” satırından iş yeri kaldırılabiliyordu. Sonraki bağlama, cüzdanı o iş yeri için yeniden temiz sayıyordu. Laboratuvar kopyasında bağlantı kesme onayında ek doğrulama (PIN / biyometri) yoktu. Bu bir durum makinesi hatasıdır, dokunma tarifi değil.</p>
+
+      <h3>4. Emülatör durumu</h3>
+      <p>Laboratuvar ortamı orta sınıf bir Samsung model adı, <code>user</code> derlemesi, <code>debuggable=0</code>, <code>secure=1</code> ve boş qemu işareti gösterdi. O oturumda on iki denetimli iz puanlayıcı “telefon” yazdı. <code>com.lab.wallet</code> açılış ve ana ekranı çizdi. Bütünlük uyarısı çıkmadı. AndroScope durumu kaydeder. ADB giriş sırasını yayımlamaz.</p>
+
+      <h2 id="what-this-is-not">Bu ne değil</h2>
+      <ul>
+        <li>PIN denetleyici değil. Doğrulama biçimi ve PIN değerleri sitede yok.</li>
+        <li>OTP yakalama notu değil. Mesajların okunduğu kanallar anlatılmıyor.</li>
+        <li>Ödeme tarif kitabı değil. Snap ve iş yeri ödeme sunucularının adı verilmiyor.</li>
+        <li>Açık depolardaki üçüncü taraf hesap dosyalarının dökümü değil.</li>
+      </ul>
+
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Sabit istemci kimliği ile bağlantı kesince sıfırlama birleşince, izinli tek bir cüzdan aynı iş yeri bağlama akışından ürünün amaçladığından fazla geçirilebilir. Bot denetimi olmaması her adımda insan gerekmediği anlamına gelir. Emülatörü görmeyen arayüz, işlemin fiziksel telefon olmadan yürüyebileceği anlamına gelir. Para hareketi program konusudur; bu sayfa başarısız olan dört denetimde duruyor.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>PIN istemci kimliğini değiştir. Sabit başlığı kabul etme. Kısa ömürlü, oturuma özel bir kanıta bağla.</li>
+        <li>2024'ten bu yana o kimlik için kayıtları incele.</li>
+        <li>Her <code>/v1/linking/*</code> adresine bot / cihaz denetimi koy. OTP isteklerini TCP bağlantısı başına değil, MSISDN başına sınırla.</li>
+        <li>“Bu MSISDN, Y iş yerini zaten tamamladı” bilgisini bağlantı kesilse de sakla.</li>
+        <li>Ödeme yetkisi olan iş yeri bağlantısını keserken ek doğrulama iste.</li>
+        <li>İstemciyi emülatörde veya taklit bütünlükte reddet. Play Integrity (veya üreticinin eşdeğeri) yalnızca ilk açılışta değil, her açılış ekranında çalışsın.</li>
+      </ul>
+
+      <h2 id="lab-frame">Laboratuvar ortamı</h2>
+      <p>Android 12 sınıfı sistem, izinli oturum, 2026-05-29. Açık dosyaların statik incelemesi ve pasif denemeler. Gerçek ödeme, üçüncü taraf e-posta veya müşteri PIN'i yok.</p>

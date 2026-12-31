@@ -1,0 +1,22 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code>, uygulama içi mesajlar için <code>lab.engage:core:4.x</code> taşıyor. Uygulamanın kendi ekranları dışa kapalı. Birleştirilmiş manifestte yine de <code>exported=true</code> ile <code>lab.engage.ProxyActivity</code> var. O ekran içteki Intent extra değerini okuyup <code>startActivity</code> çağırıyor. Başlatma kimliği SDK üreticisinin değil, portalın.</p>
+      <p>Çağrı, Intent yönlendirme yazısındakiyle aynı. Fark sahiplikte. Yönlendiriciyi geliştirici yazmadı. Yalnızca kendi paket adlarını tarayan Play ve program raporları bunu kaçırır.</p>
+      <div class="call">Tür: üçüncü tarafın dışa açtığı vekil. 2026'daki açık SDK vakalarının üretici adları burada kullanılmadı. AAR dökümü yok.</div>
+      <figure class="media-full"><img src="assets/img/sdk-proxy-term.svg" alt="Gizlenmiş SDK vekili gözlemi"/><figcaption>Birleştirilmiş bileşen yazıldı. İçteki extra yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[sdk]</span> artifact lab.engage:core:4.x
+<span class="bad">[sdk]</span> exported: lab.engage.ProxyActivity
+<span class="bad">[sdk]</span> extra payload Intent → startActivity as host
+<span class="hi">[sdk]</span> host app targetSdk 35 — still inherits the export
+
+<span class="dim">no AAR dump on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-targetsdk-35-does-not-save-you">targetSdk 35 seni neden kurtarmaz</h2>
+      <p>Safer Intents, <em>uygulama</em> 36'yı hedeflediğinde 16'da platformun varsayılanıdır. 16 cihazdaki 35 hedefli uygulama içteki nesneyi yine başlatır. 36'da bile vazgeçme çağrısını yapan bir SDK boşluğu geri getirir. Bulgu birleştirmenin kendisidir; API düzeyi yalnızca etkisini değiştirir.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Ekran dışa kapanana kadar paketi güncelle. Üreticinin değişiklik notundan değil, birleştirilmiş manifestten doğrula.</li>
+        <li>O zamana kadar, ürün çalışmaya devam ediyorsa uygulama manifestinde o ekrana <code>tools:node="remove"</code> koy.</li>
+        <li>Kaynak ağacında olmayan her <code>exported=true</code> kaydını listele.</li>
+        <li>Uygulamanın sorunu olarak raporla. Kötüye kullanılacak kimlik senin.</li>
+      </ul>

@@ -1,4 +1,6 @@
 // Turkish texts, keyed by the English text exactly as it stands on the page. `node build.mjs missing` lists what is not covered.
+import steps from './tr-steps.mjs';
+import notes from './tr-notes.mjs';
 const text = {
 // chrome
 'Skip to content': 'İçeriğe geç', 'Home': 'Ana sayfa', 'Tools': 'Araçlar', 'Writeups': 'Yazılar', 'Research': 'Araştırma', 'Search': 'Ara', 'Menu': 'Menü', 'Main': 'Ana menü', 'Theme': 'Tema',
@@ -22,7 +24,7 @@ const text = {
 'Play a live session': 'Canlı oturumu izle', 'Latest public repositories on GitHub.': "GitHub'daki en yeni açık depolar.", 'All tools': 'Tüm araçlar',
 // writeups
 'Writeups, mitsec': 'Yazılar, mitsec', 'All': 'Tümü', 'Mobile': 'Mobil', 'with lens': 'mercekli', 'Surface': 'Alan', 'Clear the filter': 'Filtreyi temizle',
-'The AndroScope paper plus redacted field cases. Names, hosts and tokens are replaced with lab values.': 'AndroScope yazısı ve gizlenmiş saha vakaları. İsim, sunucu ve token yerine laboratuvar değerleri var. Yazıların içi İngilizce.',
+'The AndroScope paper plus redacted field cases. Names, hosts and tokens are replaced with lab values.': 'AndroScope yazısı ve gizlenmiş saha vakaları. İsim, sunucu ve token yerine laboratuvar değerleri var.',
 'The AndroScope paper plus redacted field cases: OAuth on custom schemes, WordPress, Next.js, GitLab, Keycloak, Artifactory and Android internals.': 'AndroScope yazısı ve gizlenmiş saha vakaları: özel şemalarda OAuth, WordPress, Next.js, GitLab, Keycloak, Artifactory ve Android iç yapısı.',
 'No writeup matches that filter.': 'Bu filtreye uyan yazı yok.', 'Filter by CVE, class or keyword': 'CVE, tür veya kelimeyle filtrele', 'Filter writeups': 'Yazıları filtrele',
 'Unclaimed car-app scheme': 'Sahipsiz araç uygulaması şeması', 'Login callback on carapp://. No OS ownership. 12 KB lab app received the code. Tokens stripped.': "Giriş kodu carapp:// üzerinden dönüyor. Android şemanın sahibini denetlemiyor. Kodu 12 KB'lık bir laboratuvar uygulaması aldı.",
@@ -64,7 +66,7 @@ const text = {
 'CVEs with a full writeup': 'Yazısı olan CVE\u2019ler', 'Year of first entry to today.': 'İlk kayıt yılından bugüne.', 'Bug bounty platforms:': 'Bug bounty platformları:', 'and YesWeHack.': 've YesWeHack.',
 // androscope page
 'AndroScope, rootless Android pentest framework | mitsec': 'AndroScope, root istemeyen Android sızma testi aracı | mitsec',
-'AndroScope 12.9.66, a rootless Android pentest framework. Move a lens over a lab app, try a small model of its planner, and read what it covers on Kotlin, React Native, Flutter, .NET and native code.': 'AndroScope 12.9.66, root istemeyen Android sızma testi aracı. Merceği laboratuvar uygulamasında gezdir, planlayıcının küçük örneğini dene; Kotlin, React Native, Flutter, .NET ve native kodda neleri kapsadığını oku.',
+'AndroScope 12.9.66, a rootless Android pentest framework. Move a lens over a lab app, describe an app to its planner, and read what it covers on Kotlin, React Native, Flutter, .NET and native code.': 'AndroScope 12.9.66, root istemeyen Android sızma testi aracı. Merceği laboratuvar uygulamasında gezdir, bir uygulamayı planlayıcıya tarif et; Kotlin, React Native, Flutter, .NET ve native kodda neleri kapsadığını oku.',
 'A rootless Android pentest framework. It reads the app first, writes a test plan for it, then runs that plan from inside an authorized lab build.': 'Root istemeyen bir Android sızma testi aracı. Önce uygulamayı okur, ona özel bir test planı yazar, sonra planı izinli bir laboratuvar kopyasının içinden uygular.',
 'Build a session plan': 'Oturum planı oluştur', 'Move the lens': 'Merceği taşı', 'On this page': 'Bu sayfada',
 'Balance': 'Bakiye', 'One number on screen. Under it, a request that carries a token, and the token sits in a readable file.': 'Ekranda tek bir sayı. Altında token taşıyan bir istek var ve o token okunabilir bir dosyada duruyor.',
@@ -80,37 +82,18 @@ const text = {
 'Walk': 'Gezinme', 'You use the app, the agent writes one timeline. New evidence can raise a step, and the cause stays attached to it.': 'Sen uygulamayı kullanırsın, ajan tek bir zaman çizgisi yazar. Yeni kanıt bir adımı yükseltebilir, nedeni de yanında kalır.',
 'Report': 'Rapor', 'HTML and Markdown from the saved evidence. Two sessions can be compared, so a new version shows what changed.': 'Saklanan kanıtlardan HTML ve Markdown çıkar. İki oturum karşılaştırılabilir, yeni sürümde ne değiştiği görülür.',
 'Describe an app, get its plan': 'Uygulamayı tarif et, planını gör', 'Built with': 'Altyapısı', 'Kotlin or Java': 'Kotlin veya Java', 'The app has': 'Uygulamada olanlar',
-'Custom link scheme': 'Özel link şeması', 'Web links': 'Web linkleri', 'Open provider': 'Açık provider', 'Open receiver': 'Açık receiver', 'Push messages': 'Push mesajları', 'Native libraries': 'Native kütüphaneler', 'Fingerprint prompt': 'Parmak izi ekranı', 'Passkeys': "Passkey", 'Tamper protection': 'Kurcalama koruması', 'SDK entry points': 'SDK giriş noktaları', 'Media decoder': 'Medya çözücü', 'Generative AI': 'Üretken yapay zekâ', 'Android 17 target': 'Android 17 hedefi',
-'Then, during the session': 'Sonra, oturum sırasında', 'A login code returns on the custom scheme': 'Giriş kodu özel şemada dönüyor', 'A token is written in plain text': 'Token düz metin yazılıyor', 'A page gets a JavaScript bridge': 'Bir sayfa JavaScript köprüsü alıyor', 'Outside data enters a marked library': 'İşaretli kütüphaneye dış veri giriyor',
-'A login code arrived where others can take it.': 'Giriş kodu başkalarının alabileceği bir yere geldi.', 'A token was written to a readable file.': 'Token okunabilir bir dosyaya yazıldı.', 'Pages can now reach functions of the app.': 'Sayfalar artık uygulamanın işlevlerine ulaşabiliyor.', 'Outside data entered a function marked as risky.': 'Riskli işaretlenen bir işleve dış veri girdi.',
-'Ground': 'Temel', 'Doors': 'Kapılar', 'Login': 'Giriş', 'Traffic': 'Trafik', 'Code': 'Kod', 'Depth': 'Derinlik', 'Show every check': 'Tüm kontrolleri göster',
-'Start the agent': 'Ajanı başlat', 'it answers from inside the app and keeps running.': 'uygulamanın içinden yanıt verir ve çalışmayı sürdürür.',
-'Recover readable class names': 'Okunur sınıf adlarını geri getir', 'the login and token classes behind the shortened ones.': 'kısaltılmış adların arkasındaki giriş ve token sınıfları.', 'Kotlin leaves its real names in the package.': 'Kotlin gerçek adları paketin içinde bırakır.',
-'Map the protections': 'Korumaları haritala', 'which checks decide on the phone and which on a server.': 'hangi denetim telefonda, hangisi sunucuda karar veriyor.', 'No protection named.': 'Adı geçen bir koruma yok.', 'Protection found, so it is mapped before anything is concluded.': 'Koruma bulundu, bu yüzden sonuç çıkarmadan önce haritalanır.',
-'Try every open door': 'Açık her kapıyı dene', 'a screen or service that opens without permission.': 'izinsiz açılan bir ekran veya servis.', 'Exported screens are in the manifest.': 'Manifestte dışa açık ekranlar var.',
-'Follow the links': 'Linkleri izle', 'a value the app reads that no link was meant to carry.': 'uygulamanın okuduğu ama hiçbir linkte olmaması gereken bir değer.', 'Web links only.': 'Yalnızca web linkleri.', 'Any other app can register the same scheme.': 'Başka bir uygulama da aynı şemayı kaydedebilir.',
-'Query the content provider': "Content provider'ı sorgula", 'a read outside the intended path.': 'amaçlanan yolun dışında bir okuma.', 'One provider is open to other apps.': 'Bir provider diğer uygulamalara açık.',
-'Check who may send broadcasts': 'Kimin yayın gönderebildiğine bak', 'an action taken without asking who sent it.': 'göndereni sormadan yapılan bir işlem.', 'One receiver is open to other apps.': 'Bir receiver diğer uygulamalara açık.',
-'Follow push data': 'Push verisini izle', 'a message value that opens a page or a screen.': 'bir sayfa veya ekran açan mesaj değeri.', 'Push arrives with no tap.': 'Push dokunmadan gelir.',
-'Check what the screen gives away': 'Ekranın neyi ele verdiğine bak', 'a PIN field that other services can read.': 'başka servislerin okuyabildiği bir PIN alanı.',
-'Look at doors opened by SDKs': "SDK'ların açtığı kapılara bak", 'a weak spot shared by every app with the same SDK.': "aynı SDK'yı kullanan her uygulamada bulunan bir zayıf nokta.", 'An SDK added its own entry point.': 'Bir SDK kendi giriş noktasını eklemiş.',
-'Check the Android 17 rules': 'Android 17 kurallarını denetle', 'code loading or keys that the new rules break.': 'yeni kuralların bozduğu kod yükleme veya anahtarlar.', 'The stricter rules apply to this app.': 'Bu uygulamaya daha sıkı kurallar uygulanıyor.',
-'Record the login from start to end': 'Girişi baştan sona kaydet', 'where the login code returns, and who else could take it.': 'giriş kodunun nereye döndüğü ve başka kimin alabileceği.', 'Login probably returns on a scheme others can use.': 'Giriş büyük olasılıkla başkalarının da kullanabildiği bir şemaya dönüyor.',
-'Check that the server insists on PKCE': 'Sunucunun PKCE istediğini doğrula', 'a login code accepted without its verifier.': 'doğrulayıcısı olmadan kabul edilen bir giriş kodu.',
-'Find where tokens rest': 'Tokenların durduğu yeri bul', 'a token in plain text instead of the Keystore.': "Keystore yerine düz metinde duran bir token.", 'React Native storage is often plain text.': 'React Native deposu çoğunlukla düz metindir.',
-'Check what the fingerprint protects': 'Parmak izinin neyi koruduğuna bak', 'a prompt that is not tied to a key.': 'bir anahtara bağlı olmayan ekran.', 'The app asks for a fingerprint.': 'Uygulama parmak izi istiyor.',
-'Check the passkey domain': 'Passkey alan adını denetle', 'a linked domain that does not name this app.': 'bu uygulamanın adını vermeyen bağlı bir alan adı.', 'Passkeys rest on files the domain publishes.': 'Passkey, alan adının yayımladığı dosyalara dayanır.',
-'Record requests and responses': 'İstek ve yanıtları kaydet', 'which stored secret feeds which request.': 'hangi saklı bilgi hangi isteği besliyor.', 'Readable inside the process.': 'Uygulamanın içinde okunabilir.', 'Readable at the React Native bridge.': 'React Native köprüsünde okunabilir.', 'Flutter brings its own TLS, which has to be found first.': "Flutter kendi TLS'ini getirir, önce onu bulmak gerekir.",
-'Change answers the client trusts': 'İstemcinin güvendiği yanıtları değiştir', 'a server "no" that the app takes as "yes".': 'sunucunun "hayır" dediği, uygulamanın "evet" saydığı bir yanıt.',
-'Check the pages inside the app': 'Uygulama içindeki sayfalara bak', 'a page the app did not choose, next to a bridge.': 'uygulamanın seçmediği, köprünün yanında açılan bir sayfa.', 'A link could choose the page.': 'Sayfayı bir link seçebilir.',
-'Look inside the React Native bundle': 'React Native paketinin içine bak', 'updates that load without a signature.': 'imzasız yüklenen güncellemeler.', 'The logic sits in the bundle.': 'Asıl mantık paketin içinde.',
-'Read the Dart code': 'Dart kodunu oku', 'function names and addresses in the compiled code.': 'derlenmiş koddaki işlev adları ve adresler.', 'The logic sits in compiled Dart.': 'Asıl mantık derlenmiş Dart kodunda.',
-'Unpack the .NET assemblies': '.NET derlemelerini aç', 'settings and keys stored beside the code.': 'kodun yanında duran ayarlar ve anahtarlar.', 'The logic sits in packed assemblies.': 'Asıl mantık paketlenmiş derlemelerde.',
-'Rank the native libraries': 'Native kütüphaneleri sırala', 'a risky function that outside data can reach.': 'dış verinin ulaşabildiği riskli bir işlev.', 'Nine libraries, ranked by risk.': 'Dokuz kütüphane, riske göre sıralı.',
-'Follow media into the decoder': 'Medyayı çözücüye kadar izle', 'an outside file that reaches an old decoder.': 'eski bir çözücüye ulaşan dış dosya.', 'A media decoder is bundled.': 'Pakette bir medya çözücü var.',
-'Join the findings': 'Bulguları birleştir', 'one path from outside input to a sensitive action.': 'dış girdiden hassas bir işleme giden tek bir yol.',
-'List what was never reached': 'Hiç ulaşılmayanları listele', 'each untouched door with its next step.': 'dokunulmamış her kapı ve sonraki adımı.',
-'Watch the edges of the AI model': 'Yapay zekâ modelinin sınırlarını izle', 'outside text that ends in an action.': 'sonunda bir işleme dönüşen dış metin.', 'The app talks to a generative model.': 'Uygulama üretken bir modelle konuşuyor.',
+'Custom link scheme': 'Özel link şeması', 'Web links': 'Web linkleri', 'Open provider': 'Açık provider', 'Push messages': 'Push mesajları', 'Native libraries': 'Native kütüphaneler', 'Fingerprint prompt': 'Parmak izi ekranı', 'Passkeys': "Passkey", 'Tamper protection': 'Kurcalama koruması', 'SDK entry points': 'SDK giriş noktaları', 'Generative AI': 'Üretken yapay zekâ', 
+'Then, during the session': 'Sonra, oturum sırasında', 
+'Ground': 'Temel', 'Doors': 'Kapılar', 'Login': 'Giriş', 'Traffic': 'Trafik', 'Code': 'Kod', 'Depth': 'Derinlik', 
+'which checks decide on the phone and which on a server.': 'hangi denetim telefonda, hangisi sunucuda karar veriyor.', 
+'Web links only.': 'Yalnızca web linkleri.', 
+'Query the content provider': "Content provider'ı sorgula", 'a read outside the intended path.': 'amaçlanan yolun dışında bir okuma.', 
+'Follow push data': 'Push verisini izle', 'a message value that opens a page or a screen.': 'bir sayfa veya ekran açan mesaj değeri.', 
+'Check what the screen gives away': 'Ekranın neyi ele verdiğine bak', 
+'Find where tokens rest': 'Tokenların durduğu yeri bul', 
+'a prompt that is not tied to a key.': 'bir anahtara bağlı olmayan ekran.', 
+'a linked domain that does not name this app.': 'bu uygulamanın adını vermeyen bağlı bir alan adı.', 
+'Watch the edges of the AI model': 'Yapay zekâ modelinin sınırlarını izle', 
 'What it reads': 'Neleri okur', "The app's framework decides where the logic lives and where the traffic can be seen. AndroScope picks the route for each one.": 'Uygulamanın altyapısı, mantığın nerede durduğunu ve trafiğin nerede görüldüğünü belirler. AndroScope her biri için uygun yolu seçer.',
 'App type': 'Uygulama türü', 'Before it runs': 'Çalışmadan önce', 'While it runs': 'Çalışırken', 'Kotlin and Java': 'Kotlin ve Java', 'Cross-references from the DEX bytecode, class by class': 'DEX bayt kodundan sınıf sınıf çapraz başvurular', 'Real class names from Kotlin metadata, OkHttp and HttpURLConnection traffic': 'Kotlin verisinden gerçek sınıf adları, OkHttp ve HttpURLConnection trafiği',
 'Hermes bytecode version, secrets in the bundle': 'Hermes bayt kodu sürümü, paketteki gizli bilgiler', 'Bridge and TurboModule calls, storage, dev tools, over-the-air updates': 'Köprü ve TurboModule çağrıları, depolama, geliştirici araçları, uzaktan güncellemeler', 'Dart code dump through Blutter, package names': 'Blutter ile Dart kodu dökümü, paket adları', "Dart function calls, HTTPS from Flutter's own TLS library": "Dart işlev çağrıları, Flutter'ın kendi TLS kütüphanesinden HTTPS",
@@ -148,8 +131,10 @@ const html = [
 ];
 const rules = [
   [/^([\d.]+K?) views$/, '$1 görüntülenme'], [/^(\d+) likes$/, '$1 beğeni'], [/^(\d+) reposts$/, '$1 yeniden paylaşım'], [/^since (\d{4})$/, "$1'dan beri"], [/^(\d+) of (\d+)$/, '$1 / $2'],
-  [/^A small model with (\d+) checks, made for this page\. The real planner stays private\.$/, 'Bu sayfa için hazırlanmış $1 kontrollük küçük bir örnek. Gerçek planlayıcı özel.'],
+  [/^(\d+) steps and (\d+) modules, with the priorities of version ([\d.]+)\. The code behind them stays private\.$/, '$1 adım ve $2 modül, öncelikler $3 sürümünden. Arkasındaki kod özel.'],
+  [/^Real screens from version ([\d.]+), fed with an invented lab app\.$/, '$1 sürümünden gerçek ekranlar, uydurma bir laboratuvar uygulamasıyla.'],
 ];
-const keep = [/^([0-9a-f]{2} )+[0-9a-f]{2}$/, /^CVE-\d/, /^https?:/, /^(GET|POST) \//, /^labwallet:/, /^(github\.com|app\.intigriti\.com)\//, /^\{"@context"/, /\.lab\.example$/, /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/,
+const keep = [/^[a-z0-9]+(_[a-z0-9]+)*(, [a-z0-9_]+)*$/, /^([0-9a-f]{2} )+[0-9a-f]{2}$/, /^CVE-\d/, /^https?:/, /^(GET|POST) \//, /^labwallet:/, /^(github\.com|app\.intigriti\.com)\//, /^\{"@context"/, /\.lab\.example$/, /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/,
   ...'mitsec|@ynsmroztas|m.i.t@mit.tc|AndroScope|Carbon|Thermal|Phosphor|GitHub|X|LinkedIn|HackerOne|Bugcrowd|Intigriti|RSS|security.txt|ID|Web|Platform|Fintech|Hall of Fame|Microsoft|Meta|Apple|IBM|Python|Kotlin|HTML|WordPress|Next.js|Artifactory|AndroHunter|React Native|Flutter|.NET MAUI|Custom Tabs|Root|Yunus Emre Öztaş, mitsec.|LabWallet|Kotlin, Android 15|decode()|liblab.so|Keystore|LabBridge.open()|JavaScript|TypeScript|Shell|oauth|next.js|sqli|rce|tls|fintech|mobile|web|gitlab|wordpress|icon|wait|login|home|scan|done|pkce|scheme|tokens|pages|native|androscope|wpsniper|nextforge|cPanel / WHM|FortiSandbox|Next.js RSC|Metabase|Laravel / Ignition|FileProvider, root-path|WebView, intent://|WPSniper|NextForge|GitLabSniper|KeySniper|AtlasSniper|EtherPadSniper|IISniper|WayAI|InspectJS|JSMap-Inspector|AndroidNativeScanner|PathCatcher|fileprovider|name@lab.example'.split('|')];
+Object.assign(text, steps, notes);
 export default { text, html, rules, keep };

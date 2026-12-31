@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr" data-page="fileprovider">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FileProvider, root-path | mitsec</title>
+<meta name="description" content="Saha notu: laboratuvar Android uygulamasında FileProvider root-path ve grantUriPermissions.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/fileprovider.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/fileprovider.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/fileprovider.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="FileProvider, root-path | mitsec">
+<meta property="og:description" content="Saha notu: laboratuvar Android uygulamasında FileProvider root-path ve grantUriPermissions.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/fileprovider.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/fileprovider.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FileProvider, root-path","description":"Saha notu: laboratuvar Android uygulamasında FileProvider root-path ve grantUriPermissions.","inLanguage":"tr","datePublished":"2026-08-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/fileprovider.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/fileprovider.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="fileprovider.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>FileProvider, root-path</h1><p class="big">paths.xml dosya sisteminin kökünü açıyordu. grantUriPermissions açıktı. Paylaşım ekranı content:// adresleri üretiyordu.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/fileprovider.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-08-31">31 Ağu 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Laboratuvar hedefi</dt><dd>com.vulnapp.portal</dd></div><div><dt>Etiketler</dt><dd>AndroScope, FileProvider, root-path, lab</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Provider ağacı / dizininden başlıyordu ve izinler kalıcıydı.</p></li><li><h2>Yöntem</h2><p>İzinli laboratuvar APK'sında manifest + res/xml/paths.xml.</p></li><li><h2>Kanıt</h2><p>root-path name=root path=. grantUriPermissions=true.</p></li><li><h2>Sonuç</h2><p>Yalnızca files-path veya cache-path. Adresi daralt. Paylaşım kapanınca izni geri al.</p></li></ol>
+<section class="note-x" data-top>
+  <div class="as-l"><h2>Ekranın altında</h2><p class="note-xi">Merceği gezdir veya bir parça seç. Laboratuvar değerleriyle yeniden çizildi.</p>
+    <div class="as-now"><h3 data-pt>Belge</h3><p data-pd>Uygulama dosyayı bir content adresine çeviriyor. Provider dışa açık değil, ama bu yetmiyor.</p></div>
+    <div class="as-x" role="group" aria-label="Merceği taşı"><button type="button" data-x="400" data-y="216" data-d="Uygulama dosyayı bir content adresine çeviriyor. Provider dışa açık değil, ama bu yetmiyor." aria-pressed="true">Belge</button><button type="button" data-x="634" data-y="214" data-d="Yol dosyası tek klasörü değil kökü açıyor. Adres alanı fazla geniş." aria-pressed="false">Yol dosyası</button><button type="button" data-x="390" data-y="556" data-d="Okuma hakkı adresle birlikte gidiyor. Bu yazıda hiçbir dosya okunmuyor." aria-pressed="false">Paylaşım ekranı</button></div>
+  </div>
+  <div class="as-s"><svg class="lens" data-lens data-vh="420" viewBox="0 0 800 800" role="img" aria-label="Bir belge ve Android'in paylaşım ekranı. Yuvarlak mercek, adresi ve onunla giden hakları gösteriyor.">
+<defs><clipPath id="note-c"><circle data-clip cx="400" cy="216" r="166"/></clipPath><clipPath id="note-p"><rect x="230" y="30" width="340" height="740" rx="34"/></clipPath></defs>
+<rect x="219" y="19" width="362" height="762" class="pb" rx="46"/><rect x="230" y="30" width="340" height="740" class="ps" rx="34"/><rect x="581" y="190" width="4" height="74" class="pk"/><rect x="215" y="170" width="4" height="44" class="pk"/><rect x="215" y="226" width="4" height="44" class="pk"/>
+<g clip-path="url(#note-p)"><g data-s="share"><text x="252" y="66" class="ub">21:23</text><rect x="520" y="55" width="26" height="13" class="ul" rx="3"/><rect x="522" y="57" width="18" height="9" class="ud" rx="1"/><text x="252" y="116" class="uh">Hesap özeti</text><rect x="252" y="150" width="296" height="210" class="uc"/><rect x="276" y="186" width="190" height="10" class="ud"/><rect x="276" y="216" width="230" height="10" class="ud"/><rect x="276" y="246" width="160" height="10" class="ud"/><rect x="276" y="276" width="240" height="10" class="ud"/><rect x="276" y="306" width="120" height="10" class="ud"/><rect x="230" y="430" width="340" height="340" class="uc"/><text x="252" y="474" class="uh">Paylaş</text><rect x="258" y="506" width="74" height="74" class="ua" rx="16"/><rect x="358" y="506" width="74" height="74" class="ud" rx="16"/><rect x="458" y="506" width="74" height="74" class="ud" rx="16"/><text x="295" y="606" class="ut" text-anchor="middle">E-posta</text><text x="395" y="606" class="ut" text-anchor="middle">Sohbet</text><text x="495" y="606" class="ut" text-anchor="middle">Dosyalar</text></g></g><rect x="330" y="748" width="140" height="5" class="ud" rx="3"/>
+<g clip-path="url(#note-c)"><rect width="1600" height="1600" x="-400" y="-400" class="xg"/><text x="240" y="52" class="xh">00 97 2e c5 5c f3 8a 21 b8 4f e6 7d</text><text x="240" y="72" class="xh">49 05 c1 7d 39 f5 b1 6d 29 e5 a1 5d</text><text x="240" y="92" class="xh">92 73 54 35 16 f7 d8 b9 9a 7b 5c 3d</text><text x="240" y="112" class="xh">db e1 e7 ed f3 f9 ff 05 0b 11 17 1d</text><text x="240" y="132" class="xh">24 4f 7a a5 d0 fb 26 51 7c a7 d2 fd</text><text x="240" y="152" class="xh">6d bd 0d 5d ad fd 4d 9d ed 3d 8d dd</text><text x="240" y="172" class="xh">b6 2b a0 15 8a ff 74 e9 5e d3 48 bd</text><text x="240" y="192" class="xh">ff 99 33 cd 67 01 9b 35 cf 69 03 9d</text><text x="240" y="212" class="xh">48 07 c6 85 44 03 c2 81 40 ff be 7d</text><text x="240" y="232" class="xh">91 75 59 3d 21 05 e9 cd b1 95 79 5d</text><text x="240" y="252" class="xh">da e3 ec f5 fe 07 10 19 22 2b 34 3d</text><text x="240" y="272" class="xh">23 51 7f ad db 09 37 65 93 c1 ef 1d</text><text x="240" y="292" class="xh">6c bf 12 65 b8 0b 5e b1 04 57 aa fd</text><text x="240" y="312" class="xh">b5 2d a5 1d 95 0d 85 fd 75 ed 65 dd</text><text x="240" y="332" class="xh">fe 9b 38 d5 72 0f ac 49 e6 83 20 bd</text><text x="240" y="352" class="xh">47 09 cb 8d 4f 11 d3 95 57 19 db 9d</text><text x="240" y="372" class="xh">90 77 5e 45 2c 13 fa e1 c8 af 96 7d</text><text x="240" y="392" class="xh">d9 e5 f1 fd 09 15 21 2d 39 45 51 5d</text><text x="240" y="412" class="xh">22 53 84 b5 e6 17 48 79 aa db 0c 3d</text><text x="240" y="432" class="xh">6b c1 17 6d c3 19 6f c5 1b 71 c7 1d</text><text x="240" y="452" class="xh">b4 2f aa 25 a0 1b 96 11 8c 07 82 fd</text><text x="240" y="472" class="xh">fd 9d 3d dd 7d 1d bd 5d fd 9d 3d dd</text><text x="240" y="492" class="xh">46 0b d0 95 5a 1f e4 a9 6e 33 f8 bd</text><text x="240" y="512" class="xh">8f 79 63 4d 37 21 0b f5 df c9 b3 9d</text><text x="240" y="532" class="xh">d8 e7 f6 05 14 23 32 41 50 5f 6e 7d</text><text x="240" y="552" class="xh">21 55 89 bd f1 25 59 8d c1 f5 29 5d</text><text x="240" y="572" class="xh">6a c3 1c 75 ce 27 80 d9 32 8b e4 3d</text><text x="240" y="592" class="xh">b3 31 af 2d ab 29 a7 25 a3 21 9f 1d</text><text x="240" y="612" class="xh">fc 9f 42 e5 88 2b ce 71 14 b7 5a fd</text><text x="240" y="632" class="xh">45 0d d5 9d 65 2d f5 bd 85 4d 15 dd</text><text x="240" y="652" class="xh">8e 7b 68 55 42 2f 1c 09 f6 e3 d0 bd</text><text x="240" y="672" class="xh">d7 e9 fb 0d 1f 31 43 55 67 79 8b 9d</text><text x="240" y="692" class="xh">20 57 8e c5 fc 33 6a a1 d8 0f 46 7d</text><text x="240" y="712" class="xh">69 c5 21 7d d9 35 91 ed 49 a5 01 5d</text><text x="240" y="732" class="xh">b2 33 b4 35 b6 37 b8 39 ba 3b bc 3d</text><text x="240" y="752" class="xh">fb a1 47 ed 93 39 df 85 2b d1 77 1d</text><rect x="219" y="19" width="362" height="762" class="xp" rx="46"/><rect x="230" y="30" width="340" height="740" class="xp" rx="34"/><g data-s="share"><rect x="252" y="150" width="296" height="128" class="xb"/><text x="264" y="186" class="xt xk">content://….files/</text><text x="264" y="208" class="xt">uygulamanın ürettiği adres</text><text x="264" y="230" class="xt">dışa açık değil, yine de</text><text x="264" y="252" class="xt">elinde tutana açık</text><rect x="252" y="498" width="296" height="118" class="xb"/><text x="264" y="540" class="xt xk">Okuma izni</text><text x="264" y="562" class="xt">dosyayla birlikte gidiyor</text><text x="264" y="584" class="xt">geri alınana dek kalıyor</text><path d="M548 214H596V216H614" class="xw"/><rect x="610" y="212" width="8" height="8" class="xd"/><rect x="544" y="210" width="8" height="8" class="xd"/><rect x="614" y="170" width="180" height="92" class="xn"/><text x="626" y="198" class="xt xk">Yol dosyası</text><text x="626" y="220" class="xt">root-path, path=.</text><text x="626" y="242" class="xt">bütün ağacı açar</text><path d="M252 557H204V555H186" class="xw"/><rect x="182" y="551" width="8" height="8" class="xd"/><rect x="248" y="553" width="8" height="8" class="xd"/><rect x="6" y="520" width="180" height="70" class="xn"/><text x="18" y="548" class="xt xk">Alan uygulama</text><text x="18" y="570" class="xt">adresi saklar</text></g></g>
+<g data-ring transform="translate(400 216)"><circle r="177" class="lo"/><circle r="170" class="lr"/><path d="M178.0 0.0L196.0 0.0M176.5 23.2L181.4 23.9M171.9 46.1L176.8 47.4M164.5 68.1L169.1 70.0M154.2 89.0L161.9 93.5M141.2 108.4L145.2 111.4M125.9 125.9L129.4 129.4M108.4 141.2L111.4 145.2M89.0 154.2L93.5 161.9M68.1 164.5L70.0 169.1M46.1 171.9L47.4 176.8M23.2 176.5L23.9 181.4M0.0 178.0L0.0 196.0M-23.2 176.5L-23.9 181.4M-46.1 171.9L-47.4 176.8M-68.1 164.5L-70.0 169.1M-89.0 154.2L-93.5 161.9M-108.4 141.2L-111.4 145.2M-125.9 125.9L-129.4 129.4M-141.2 108.4L-145.2 111.4M-154.2 89.0L-161.9 93.5M-164.5 68.1L-169.1 70.0M-171.9 46.1L-176.8 47.4M-176.5 23.2L-181.4 23.9M-178.0 0.0L-196.0 0.0M-176.5 -23.2L-181.4 -23.9M-171.9 -46.1L-176.8 -47.4M-164.5 -68.1L-169.1 -70.0M-154.2 -89.0L-161.9 -93.5M-141.2 -108.4L-145.2 -111.4M-125.9 -125.9L-129.4 -129.4M-108.4 -141.2L-111.4 -145.2M-89.0 -154.2L-93.5 -161.9M-68.1 -164.5L-70.0 -169.1M-46.1 -171.9L-47.4 -176.8M-23.2 -176.5L-23.9 -181.4M-0.0 -178.0L-0.0 -196.0M23.2 -176.5L23.9 -181.4M46.1 -171.9L47.4 -176.8M68.1 -164.5L70.0 -169.1M89.0 -154.2L93.5 -161.9M108.4 -141.2L111.4 -145.2M125.9 -125.9L129.4 -129.4M141.2 -108.4L145.2 -111.4M154.2 -89.0L161.9 -93.5M164.5 -68.1L169.1 -70.0M171.9 -46.1L176.8 -47.4M176.5 -23.2L181.4 -23.9" class="lt"/></g></svg></div>
+</section>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/fileprovider.html#summary">Özet</a></li><li><a href="tr/fileprovider.html#what-androscope-printed">AndroScope ne yazdırdı</a></li><li><a href="tr/fileprovider.html#why-export-false-is-not-the-fix">export=false neden çözüm değil</a></li><li><a href="tr/fileprovider.html#fix">Çözüm</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code>, <code>${applicationId}.files</code> adını <code>grantUriPermissions=true</code> ile FileProvider olarak tanımlamıştı. Yol dosyasında <code>&lt;root-path name="root" path="." /&gt;</code> vardı. Uygulamadaki paylaş işlemi bu authority altında bir <code>content://</code> adresi kurup okuma izniyle birlikte paylaşım ekranına veriyordu.</p>
+      <p><code>root-path</code> “resimler klasörü” değil, provider'ın gördüğü haliyle cihazın dosya sistemidir. İzinle birleşince, adresi saklayan alıcı uygulama portaldan kendi kimliğinin açabildiği dosyaları açmasını isteyebilir. Buna portalın özel klasörü de dahildir ve provider'ın dışa açık olması gerekmez.</p>
+      <div class="call">Tür: fazla geniş FileProvider + izin. Provider'ın dışa açık olması gerekmez. Bu sayfa dosya okumuyor.</div>
+      <figure class="media-full"><img src="assets/t/carbon/img/fileprovider-term.svg" alt="Gizlenmiş FileProvider gözlemi" width="1280" height="520" loading="lazy"><figcaption>Yol listesi yazıldı. Baytlar yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[provider]</span> ${applicationId}.files
+<span class="bad">[provider]</span> paths.xml → root-path name="root" path="."
+<span class="bad">[provider]</span> grantUriPermissions=true
+<span class="hi">[provider]</span> share sheet builds content:// … under that authority
+
+<span class="dim">no file read on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-export-false-is-not-the-fix">export=false neden çözüm değil</h2>
+      <p>Android, yabancı bir uygulama provider ile doğrudan konuşunca provider izinlerini denetler. Portalın kendi ürettiği adrese eklenmiş izin başka bir kapıdır. Portal kendi provider'ının istemcisidir. Yabancı uygulama yalnızca adresi tutar.</p>
+      <p><code>files-path</code> ve <code>cache-path</code> için de dar bir <code>path</code> gerekir. <code>external-path</code> ortak depolamadır, <code>root-path</code> için bahane değildir.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li><code>root-path</code> satırını sil. Tek bir alt klasör tanımla.</li>
+        <li>Yalnızca az önce ürettiğin adrese izin ver. Paylaşım bitince geri al.</li>
+        <li>Tanımlı ağacın altına shared_prefs, veritabanı veya token dosyası koyma.</li>
+        <li>Yol dosyası sıradan hale gelene kadar paylaşım iznini yetki sızıntısı say.</li>
+      </ul>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Yalnızca laboratuvar kopyası.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/intent-redir.html" rel="prev"><span>Önceki</span>Intent yönlendirme</a><a class="n" href="tr/webview-intent.html" rel="next"><span>Sonraki</span>WebView, intent://</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+<script src="assets/js/lens.js?v=97aac08a" defer></script>
+</body>
+</html>

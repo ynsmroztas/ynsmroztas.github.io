@@ -1,0 +1,76 @@
+<h2 id="summary">Özet</h2>
+      <p>CVE-2026-18963, Keycloak / Red Hat SSO üzerinde girişsiz hesap ele geçirme açığı. Aynı şifre sıfırlama yolunda iki hata var. Birlikte, kullanıcı adını bilen birinin ürünün vaat ettiği e-posta kanıtı olmadan <code>UPDATE_PASSWORD</code> adımına ulaşmasını sağlıyorlar.</p>
+      <p>Konu “şifremi unuttum var” değil. Şifremi unuttum bir özelliktir. Bulgu, e-posta adımının oturumu tasarımın söylediği gibi bağlamamasıdır.</p>
+
+      <figure class="media-full">
+        <img src="assets/img/keysniper-term.svg" alt="Gizlenmiş KeySniper oturumu: ATO türü, yürütme kimlikleri kısaltıldı, şifreler çıkarıldı"/>
+        <figcaption>Laboratuvar görüntüsü kayıttan yeniden çizildi. Sunucu sso.lab.local. Kullanıcılar, e-postalar, tokenlar ve yeni şifre kapatıldı.</figcaption>
+      </figure>
+
+      <h2 id="the-two-defects">İki hata</h2>
+      <ul>
+        <li><code>tryAnotherWay</code>, geçerli yürütme kimliğine <strong>bağlı olmayan</strong> genel bir seçici notu saklıyordu.</li>
+        <li><code>ResetCredentialEmail.action()</code>, <code>ACTION_TOKEN_USER_ID</code> değerine <strong>bakmadan</strong> <code>context.success()</code> çağırıyordu.</li>
+      </ul>
+      <p>Zincir, bağlanmamış durum ile doğrulanmamış başarı işaretinden oluşuyor. Kalıcılık (“şifre artık başka bir şey”) sonraki adımdır. Kök neden olarak sonraki adımı değil, zinciri raporla.</p>
+
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="şifre sıfırlama türü">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#C79BFF"/>
+        <text x="52" y="78" fill="#C79BFF" class="m" font-size="13">seçici notu</text>
+        <text x="52" y="102" fill="#E6EBFF" class="s" font-size="14">kimliğe bağlı değil</text>
+        <rect x="310" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="78" fill="#FFE45C" class="m" font-size="13">e-posta adımı</text>
+        <text x="326" y="102" fill="#A3AFE6" class="s" font-size="14">success() denetimsiz</text>
+        <rect x="584" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="600" y="78" fill="#FF7A8F" class="m" font-size="13">UPDATE_PASSWORD</text>
+        <text x="600" y="102" fill="#A3AFE6" class="s" font-size="14">e-posta tıklanmadı</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">çözüm</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">26.7.2 / 26.6.6 / 26.4.15. Sunucu yamalanana kadar Şifremi Unuttum kapalı kalsın.</text>
+      </svg>
+
+      <h2 id="confirm-signal-class">Doğrulama işareti (tür)</h2>
+      <p>Dürüst bir doğrulama, giriş sayfasının 200 dönmesi değildir. İzinli laboratuvarda üç şeyin birlikte olması arandı:</p>
+      <ul>
+        <li>seçici formu ilk sıfırlama adresinde geri geldi</li>
+        <li><code>execution=</code> UUID değeri ilk seçici ile geçiş arasında değişti</li>
+        <li>yanıt <code>kc-passwd-update-form</code> taşıdı</li>
+      </ul>
+      <p>Güncelleme formu olmadan seçici sızıntısı bu CVE değildir. O yol atlanır.</p>
+
+      <pre class="term"><span class="hi">CVE-2026-18963</span>  Keycloak / Red Hat SSO
+<span class="dim">class</span>            CWE-640  weak password recovery
+<span class="dim">impact</span>           unauthenticated account takeover
+<span class="dim">auth</span>             none
+<span class="ok">patched</span>          26.7.2 · 26.6.6 · 26.4.15
+<span class="bad">lab</span>              sso.lab.local · realm=master
+
+<span class="dim">detect is the default mode · no password body on this page</span>
+
+mitsec@keycloak:</pre>
+
+      <h2 id="phases-on-the-still">Görüntüdeki aşamalar</h2>
+      <p>Kayıt izinli bir laboratuvardan. İstek listesi değil, aşamalar:</p>
+      <ol>
+        <li><strong>Yoklama</strong>: Keycloak adresi, alan çalışıyor, sürüm çoğu zaman gizli.</li>
+        <li><strong>Sıfırlamaya erişim</strong>: o alanda şifremi unuttum açık.</li>
+        <li><strong>Bağlanmamış seçici</strong>: not tek bir yürütme kimliğine bağlı değil.</li>
+        <li><strong>Geçiş</strong>: yürütme UUID'si değişiyor. Sızıntı budur.</li>
+        <li><strong>UPDATE_PASSWORD türü</strong>: e-posta tıklanmadan form geliyor. Sonuç <code>VULN</code>.</li>
+        <li><strong>ATO türü</strong>: şifre gerçekten yazılıyor. Bu ayrı ve yıkıcı bir kiptir. Açık araçta varsayılan kip tespittir.</li>
+      </ol>
+      <div class="call">Sahibi olmadığın sunucuda yıkıcı kipi çalıştırma. Tespit soruyu yanıtlar. Şifre değiştirmek ekran görüntüsü değil, olaydır.</div>
+
+      <h2 id="affected-lines">Etkilenen sürümler</h2>
+      <p>26.7.2 altı ve 26.6 / 26.4 dallarında 26.6.6 ile 26.4.15 altı etkileniyor. Üreticinin düzeltmesi bu sürümlerde (Keycloak PR 51844). Yönettiğin sunucuda doğrula.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Önce güncelle.</li>
+        <li>Sunucu düzeltilmiş sürüme geçene kadar her alanda Şifremi Unuttum'u kapat.</li>
+        <li>Sunucu erişilebilir durumdaysa o dönemdeki sıfırlama oturumlarını güvenilmez say ve o hesapları yenile.</li>
+      </ul>
+
+      <h2 id="repo">Depo</h2>
+      <p>KeySniper GitHub'da duruyor. Bu sayfa betiği, varsayılan yeni şifreyi veya toplu çalıştırma yolunu kopyalamıyor.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/KeySniper" target="_blank" rel="me noopener">github.com/ynsmroztas/KeySniper adresini aç →</a></p>

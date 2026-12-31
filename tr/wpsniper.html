@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr" data-page="wpsniper">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WPSniper: açığın türü, hazır exploit değil | mitsec</title>
+<meta name="description" content="CVE-2026-87902 tespit aracı. get_page_template dosya dahil etme açığı. Sadece tespit. İzinli laboratuvar.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/wpsniper.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/wpsniper.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/wpsniper.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="WPSniper: açığın türü, hazır exploit değil | mitsec">
+<meta property="og:description" content="CVE-2026-87902 tespit aracı. get_page_template dosya dahil etme açığı. Sadece tespit. İzinli laboratuvar.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/wpsniper.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/wpsniper.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WPSniper: açığın türü, hazır exploit değil","description":"CVE-2026-87902 tespit aracı. get_page_template dosya dahil etme açığı. Sadece tespit. İzinli laboratuvar.","inLanguage":"tr","datePublished":"2026-09-23","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/wpsniper.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/wpsniper.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="wpsniper.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>WPSniper: açığın türü, hazır exploit değil</h1><p class="big">WordPress <code>get_page_template()</code>, etkin temanın dışındaki okunabilir yerel bir <code>.php</code> dosyasını dahil edebiliyor. WPSniper siteyi tanır, yayımlanmış bir sayfa seçer ve yalnızca güçlü bir PEAR izi sadece deneme yanıtında varsa VULN yazar.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/wpsniper.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-09-23">23 Eyl 2026</time></dd></div><div><dt>Alan</dt><dd>Platform</dd></div><div><dt>CVE</dt><dd>CVE-2026-87902</dd></div><div><dt>Sürüm</dt><dd>v1.3, detect-only</dd></div><div><dt>Etiketler</dt><dd>WordPress, LFI, detect-only</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/wpsniper.html#summary">Özet</a></li><li><a href="tr/wpsniper.html#what-the-operator-does">Araç ne yapıyor</a></li><li><a href="tr/wpsniper.html#confirm-rule">Doğrulama kuralı</a></li><li><a href="tr/wpsniper.html#redacted-lab-pass">Gizlenmiş laboratuvar çalışması</a></li><li><a href="tr/wpsniper.html#what-this-page-will-not-do">Bu sayfanın yapmayacakları</a></li><li><a href="tr/wpsniper.html#fix">Çözüm</a></li><li><a href="tr/wpsniper.html#repo">Depo</a></li></ul></nav><div class="prose">
+<figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-banner.svg" alt="WPSniper logosu" width="1280" height="420" loading="lazy">
+        <figcaption>Aracın logosu. Sadece tespit. İzinli laboratuvar.</figcaption>
+      </figure>
+      <h2 id="summary">Özet</h2>
+      <p>CVE-2026-87902 sayfa şablonunun bulunmasında yatıyor. WordPress, adresten gelen ve çözülen bir sorgu değişkeninden <code>page-{$pagename}.php</code> adını kurar, <code>locate_template()</code> de sonucu dahil eder. Etkilenen sürümlerde yolun izinli bir tema klasörünün içinde kalması zorunlu değil.</p>
+      <p>Dosyanın dahil edilmesi için iki ön koşul gerekir: adı <code>page-</code> ile başlayan üst düzey bir tema klasörü (belgelerdeki <code>page-templates/</code> düzeni) ve web sunucusu hesabının okuyabildiği bir <code>.php</code> dosyası. Ardından RCE gelebilir. O adım bu sayfada da, açık araçta da yok.</p>
+      <p>CVE'yi bulan: Robert (ressl), WordPress HackerOne. Yama 7.1.2 ile başlıyor, 4.7.37'ye kadar eski dallara taşındı. Bu yazı açık türünü ve tespit yöntemini anlatıyor.</p>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-term.svg" alt="Gizlenmiş WPSniper oturumu" width="920" height="540" loading="lazy">
+        <figcaption>Laboratuvar görüntüsü. Sunucu lab.wordpress.local. Deneme sorgusunun üstü kapatıldı. Yazma adımı yok.</figcaption>
+      </figure>
+      <h2 id="what-the-operator-does">Araç ne yapıyor</h2>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-flow.svg" alt="WPSniper tespit akışı" width="860" height="300" loading="lazy">
+        <figcaption>Tanıma → page_id → tema klasörü → PEAR ile temel yanıtın karşılaştırılması.</figcaption>
+      </figure>
+      <ol>
+        <li>Ana sayfa HTML'i, generator etiketi ve <code>/feed/</code>: WordPress mi, sürümü ne, tema adı ne.</li>
+        <li>REST <code>/wp-json/wp/v2/pages</code> veya HTML içindeki <code>page_id=</code>: yayımlanmış bir sayfa bulunur ki şablon yolu gerçekten çalışsın.</li>
+        <li><code>GET /wp-content/themes/{slug}/page-templates/</code>: 200 / 401 / 403 dönerse klasör vardır.</li>
+        <li>Temel <code>?page_id=N</code> yanıtı ile dahil etme denemesi karşılaştırılır. Doğrulama için özetlerin farklı olması ve yalnızca denemede görülen güçlü PEAR izleri gerekir.</li>
+      </ol>
+      <h2 id="confirm-rule">Doğrulama kuralı</h2>
+      <p>İçinde “pearcmd” geçen bir tanıtım sayfası bulgu değildir.</p>
+      <ul>
+        <li><strong>VULN</strong>: denemenin özeti temel yanıttan farklı ve en az bir güçlü iz yalnızca denemede var (<code>PEAR Version:</code>, <code>Usage: pear</code>, <code>PEAR_Config</code>, <code>Commands for pear</code>).</li>
+        <li><strong>INFO</strong>: etkilenen sürüm ve/veya <code>page-templates</code> klasörü var, ama dahil etme kanıtlanmadı. INFO sonucuyla kritik bildirim yapma.</li>
+        <li><strong>SAFE</strong>: yamalı dal veya temel yanıtla aynı sonuç.</li>
+        <li><strong>SKIP</strong>: WordPress değil.</li>
+      </ul>
+      <pre class="term"><span class="warn">weak token pearcmd already in baseline HTML     FP</span>
+<span class="ok">unique PEAR Version: + Usage: pear + Δlen        VULN</span>
+<span class="dim">locate_template appends .php · raw /etc/passwd is the wrong oracle</span></pre>
+      <h2 id="redacted-lab-pass">Gizlenmiş laboratuvar çalışması</h2>
+      <pre class="term"><span class="hi">WPSniper v1.3</span>  CVE-2026-87902
+<span class="dim">target</span>          https://lab.wordpress.local
+<span class="dim">generator</span>       6.8.3
+<span class="dim">theme</span>           twentytwelve
+<span class="warn">status</span>          affected
+<span class="dim">page_id</span>         2
+<span class="dim">theme dir</span>       /wp-content/themes/twentytwelve/page-templates/ → 403
+
+<span class="bad">VULN</span>            unique=['PEAR Version:','Usage: pear'] Δlen=+18420
+
+<span class="ok">patched</span>         7.1.2 · 7.0.6 · 6.8.10 · backports to 4.7.37
+mitsec@wordpress:</pre>
+      <h2 id="what-this-page-will-not-do">Bu sayfanın yapmayacakları</h2>
+      <ul>
+        <li>Web kabuğu yok, <code>pearcmd config-create</code> yok, işletim sistemi komutu yok.</li>
+        <li>Canlı müşteri adı yok.</li>
+        <li>Sahibi olmadığın veya yazılı izin almadığın bir sunucuda çalıştırman için yönerge yok.</li>
+      </ul>
+      <h2 id="fix">Çözüm</h2>
+      <p><strong>7.1.2</strong> sürümüne veya kullandığın dalın yamalı sürümüne geç: 7.0.6 · 6.9.9 · 6.8.10 … 4.7.37'ye kadar. Yama, bulunan şablon yolunun izinli bir tema klasöründe kalmasını şart koşuyor. Çözüm budur, bir WAF kuralı değil.</p>
+      <h2 id="repo">Depo</h2>
+      <p>WPSniper GitHub'da duruyor. Yalnızca sınıflandırma yapar. Yazılı kapsam ve kendi laboratuvarın için.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/WPSniper" target="_blank" rel="me noopener">github.com/ynsmroztas/WPSniper adresini aç →</a></p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Yalnızca izinli test.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/car-scheme.html" rel="prev"><span>Önceki</span>Sahipsiz araç uygulaması şeması</a><a class="n" href="tr/nextforge.html" rel="next"><span>Sonraki</span>NextForge: Next.js açık haritası</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

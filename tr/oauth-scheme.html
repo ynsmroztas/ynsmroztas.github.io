@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr" data-page="oauth-scheme">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Özel şema, PKCE yok | mitsec</title>
+<meta name="description" content="Gizlenmiş AndroScope vakası: açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/oauth-scheme.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/oauth-scheme.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/oauth-scheme.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Özel şema, PKCE yok | mitsec">
+<meta property="og:description" content="Gizlenmiş AndroScope vakası: açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/oauth-scheme.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/oauth-scheme.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Özel şema, PKCE yok","description":"Gizlenmiş AndroScope vakası: açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.","inLanguage":"tr","datePublished":"2026-08-30","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/oauth-scheme.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/oauth-scheme.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="oauth-scheme.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Özel şema, PKCE yok</h1><p class="big">İzinli laboratuvar kopyasında AndroScope oturumu. Üreticiyi belli eden her şey çıkarıldı. Bu sayfada exploit aracı yok.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/oauth-scheme.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-08-30">30 Ağu 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Laboratuvar hedefi</dt><dd>lab.vulnapp.portal</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.</p></li><li><h2>Yöntem</h2><p>İzinli laboratuvar kopyasında Giriş yap sırasında Intent.getData.</p></li><li><h2>Kanıt</h2><p>Yetki adresinde code_challenge yok. Dönüş vulnauth:// üzerinde code= taşıdı.</p></li><li><h2>Sonuç</h2><p>PKCE S256 + doğrulanmış App Links. Açık yakalama aracı yok.</p></li></ol>
+<section class="note-x" data-top>
+  <div class="as-l"><h2>Ekranın altında</h2><p class="note-xi">Merceği gezdir veya bir parça seç. Laboratuvar değerleriyle yeniden çizildi.</p>
+    <div class="as-now"><h3 data-pt>Giriş yap</h3><p data-pd>Giriş code_challenge olmadan başlıyor. Kodu isteyen uygulamaya bağlayan hiçbir şey yok.</p></div>
+    <div class="as-x" role="group" aria-label="Merceği taşı"><button type="button" data-x="400" data-y="288" data-d="Giriş code_challenge olmadan başlıyor. Kodu isteyen uygulamaya bağlayan hiçbir şey yok." aria-pressed="true">Giriş yap</button><button type="button" data-x="400" data-y="536" data-d="Kod, özel şemalı bir linkin içinde dönüyor." aria-pressed="false">VulnApp</button><button type="button" data-x="390" data-y="626" data-d="İkinci bir paket aynı şemayı sahiplenebilir. Android sahibini denetlemez." aria-pressed="false">Başka uygulama</button></div>
+  </div>
+  <div class="as-s"><svg class="lens" data-lens data-vh="420" viewBox="0 0 800 800" role="img" aria-label="Bir giriş ekranı ve Android'in seçicisi. Yuvarlak mercek, isteği ve yanıtı kimin aldığını gösteriyor.">
+<defs><clipPath id="note-c"><circle data-clip cx="400" cy="288" r="166"/></clipPath><clipPath id="note-p"><rect x="230" y="30" width="340" height="740" rx="34"/></clipPath></defs>
+<rect x="219" y="19" width="362" height="762" class="pb" rx="46"/><rect x="230" y="30" width="340" height="740" class="ps" rx="34"/><rect x="581" y="190" width="4" height="74" class="pk"/><rect x="215" y="170" width="4" height="44" class="pk"/><rect x="215" y="226" width="4" height="44" class="pk"/>
+<g clip-path="url(#note-p)"><g data-s="scheme"><text x="252" y="66" class="ub">21:23</text><rect x="520" y="55" width="26" height="13" class="ul" rx="3"/><rect x="522" y="57" width="18" height="9" class="ud" rx="1"/><text x="252" y="116" class="uh">VulnApp hesabı</text><rect x="252" y="160" width="296" height="66" class="uc"/><text x="270" y="199" class="um">Servisleri bu cihazda kullan</text><rect x="252" y="250" width="296" height="54" class="ua"/><text x="400" y="283" class="ubt" text-anchor="middle">Giriş yap</text><rect x="230" y="440" width="340" height="330" class="uc"/><text x="252" y="482" class="uh">Birlikte aç</text><rect x="252" y="512" width="48" height="48" class="ua" rx="10"/><text x="318" y="542" class="ut">VulnApp</text><rect x="252" y="584" width="48" height="48" class="ud" rx="10"/><text x="318" y="614" class="ut">Başka uygulama</text></g></g><rect x="330" y="748" width="140" height="5" class="ud" rx="3"/>
+<g clip-path="url(#note-c)"><rect width="1600" height="1600" x="-400" y="-400" class="xg"/><text x="240" y="52" class="xh">00 97 2e c5 5c f3 8a 21 b8 4f e6 7d</text><text x="240" y="72" class="xh">49 05 c1 7d 39 f5 b1 6d 29 e5 a1 5d</text><text x="240" y="92" class="xh">92 73 54 35 16 f7 d8 b9 9a 7b 5c 3d</text><text x="240" y="112" class="xh">db e1 e7 ed f3 f9 ff 05 0b 11 17 1d</text><text x="240" y="132" class="xh">24 4f 7a a5 d0 fb 26 51 7c a7 d2 fd</text><text x="240" y="152" class="xh">6d bd 0d 5d ad fd 4d 9d ed 3d 8d dd</text><text x="240" y="172" class="xh">b6 2b a0 15 8a ff 74 e9 5e d3 48 bd</text><text x="240" y="192" class="xh">ff 99 33 cd 67 01 9b 35 cf 69 03 9d</text><text x="240" y="212" class="xh">48 07 c6 85 44 03 c2 81 40 ff be 7d</text><text x="240" y="232" class="xh">91 75 59 3d 21 05 e9 cd b1 95 79 5d</text><text x="240" y="252" class="xh">da e3 ec f5 fe 07 10 19 22 2b 34 3d</text><text x="240" y="272" class="xh">23 51 7f ad db 09 37 65 93 c1 ef 1d</text><text x="240" y="292" class="xh">6c bf 12 65 b8 0b 5e b1 04 57 aa fd</text><text x="240" y="312" class="xh">b5 2d a5 1d 95 0d 85 fd 75 ed 65 dd</text><text x="240" y="332" class="xh">fe 9b 38 d5 72 0f ac 49 e6 83 20 bd</text><text x="240" y="352" class="xh">47 09 cb 8d 4f 11 d3 95 57 19 db 9d</text><text x="240" y="372" class="xh">90 77 5e 45 2c 13 fa e1 c8 af 96 7d</text><text x="240" y="392" class="xh">d9 e5 f1 fd 09 15 21 2d 39 45 51 5d</text><text x="240" y="412" class="xh">22 53 84 b5 e6 17 48 79 aa db 0c 3d</text><text x="240" y="432" class="xh">6b c1 17 6d c3 19 6f c5 1b 71 c7 1d</text><text x="240" y="452" class="xh">b4 2f aa 25 a0 1b 96 11 8c 07 82 fd</text><text x="240" y="472" class="xh">fd 9d 3d dd 7d 1d bd 5d fd 9d 3d dd</text><text x="240" y="492" class="xh">46 0b d0 95 5a 1f e4 a9 6e 33 f8 bd</text><text x="240" y="512" class="xh">8f 79 63 4d 37 21 0b f5 df c9 b3 9d</text><text x="240" y="532" class="xh">d8 e7 f6 05 14 23 32 41 50 5f 6e 7d</text><text x="240" y="552" class="xh">21 55 89 bd f1 25 59 8d c1 f5 29 5d</text><text x="240" y="572" class="xh">6a c3 1c 75 ce 27 80 d9 32 8b e4 3d</text><text x="240" y="592" class="xh">b3 31 af 2d ab 29 a7 25 a3 21 9f 1d</text><text x="240" y="612" class="xh">fc 9f 42 e5 88 2b ce 71 14 b7 5a fd</text><text x="240" y="632" class="xh">45 0d d5 9d 65 2d f5 bd 85 4d 15 dd</text><text x="240" y="652" class="xh">8e 7b 68 55 42 2f 1c 09 f6 e3 d0 bd</text><text x="240" y="672" class="xh">d7 e9 fb 0d 1f 31 43 55 67 79 8b 9d</text><text x="240" y="692" class="xh">20 57 8e c5 fc 33 6a a1 d8 0f 46 7d</text><text x="240" y="712" class="xh">69 c5 21 7d d9 35 91 ed 49 a5 01 5d</text><text x="240" y="732" class="xh">b2 33 b4 35 b6 37 b8 39 ba 3b bc 3d</text><text x="240" y="752" class="xh">fb a1 47 ed 93 39 df 85 2b d1 77 1d</text><rect x="219" y="19" width="362" height="762" class="xp" rx="46"/><rect x="230" y="30" width="340" height="740" class="xp" rx="34"/><g data-s="scheme"><rect x="252" y="236" width="296" height="104" class="xb"/><text x="264" y="271" class="xt xk">GET /authorize</text><text x="264" y="293" class="xt">response_type=code</text><text x="264" y="315" class="xt">code_challenge: yok</text><rect x="252" y="500" width="296" height="72" class="xb"/><text x="264" y="530" class="xt xk">vulnauth://oauth-callback</text><text x="264" y="552" class="xt">code=[REDACTED]</text><rect x="252" y="584" width="296" height="90" class="xb"/><text x="264" y="612" class="xt xk">Aynı şema</text><text x="264" y="634" class="xt">başka bir paket sahipleniyor</text><text x="264" y="656" class="xt">aynı kodu o da alır</text><path d="M548 288H596V271H614" class="xw"/><rect x="610" y="267" width="8" height="8" class="xd"/><rect x="544" y="284" width="8" height="8" class="xd"/><rect x="614" y="236" width="180" height="70" class="xn"/><text x="626" y="264" class="xt xk">Giriş sunucusu</text><text x="626" y="286" class="xt">kod bağlı değil</text><path d="M252 628H204V646H186" class="xw"/><rect x="182" y="642" width="8" height="8" class="xd"/><rect x="248" y="624" width="8" height="8" class="xd"/><rect x="6" y="600" width="180" height="92" class="xn"/><text x="18" y="628" class="xt xk">Android</text><text x="18" y="650" class="xt">şemanın sahibini</text><text x="18" y="672" class="xt">bilemiyor</text></g></g>
+<g data-ring transform="translate(400 288)"><circle r="177" class="lo"/><circle r="170" class="lr"/><path d="M178.0 0.0L196.0 0.0M176.5 23.2L181.4 23.9M171.9 46.1L176.8 47.4M164.5 68.1L169.1 70.0M154.2 89.0L161.9 93.5M141.2 108.4L145.2 111.4M125.9 125.9L129.4 129.4M108.4 141.2L111.4 145.2M89.0 154.2L93.5 161.9M68.1 164.5L70.0 169.1M46.1 171.9L47.4 176.8M23.2 176.5L23.9 181.4M0.0 178.0L0.0 196.0M-23.2 176.5L-23.9 181.4M-46.1 171.9L-47.4 176.8M-68.1 164.5L-70.0 169.1M-89.0 154.2L-93.5 161.9M-108.4 141.2L-111.4 145.2M-125.9 125.9L-129.4 129.4M-141.2 108.4L-145.2 111.4M-154.2 89.0L-161.9 93.5M-164.5 68.1L-169.1 70.0M-171.9 46.1L-176.8 47.4M-176.5 23.2L-181.4 23.9M-178.0 0.0L-196.0 0.0M-176.5 -23.2L-181.4 -23.9M-171.9 -46.1L-176.8 -47.4M-164.5 -68.1L-169.1 -70.0M-154.2 -89.0L-161.9 -93.5M-141.2 -108.4L-145.2 -111.4M-125.9 -125.9L-129.4 -129.4M-108.4 -141.2L-111.4 -145.2M-89.0 -154.2L-93.5 -161.9M-68.1 -164.5L-70.0 -169.1M-46.1 -171.9L-47.4 -176.8M-23.2 -176.5L-23.9 -181.4M-0.0 -178.0L-0.0 -196.0M23.2 -176.5L23.9 -181.4M46.1 -171.9L47.4 -176.8M68.1 -164.5L70.0 -169.1M89.0 -154.2L93.5 -161.9M108.4 -141.2L111.4 -145.2M125.9 -125.9L129.4 -129.4M141.2 -108.4L145.2 -111.4M154.2 -89.0L161.9 -93.5M164.5 -68.1L169.1 -70.0M171.9 -46.1L176.8 -47.4M176.5 -23.2L181.4 -23.9" class="lt"/></g></svg></div>
+</section>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/oauth-scheme.html#summary">Özet</a></li><li><a href="tr/oauth-scheme.html#lab-frame">Laboratuvar görüntüsü</a></li><li><a href="tr/oauth-scheme.html#what-androscope-saw">AndroScope ne gördü</a></li><li><a href="tr/oauth-scheme.html#why-the-two-bugs-stack">İki hata neden üst üste biniyor</a></li><li><a href="tr/oauth-scheme.html#impact-class">Etki (tür)</a></li><li><a href="tr/oauth-scheme.html#fix">Çözüm</a></li><li><a href="tr/oauth-scheme.html#references">Kaynaklar</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+      <p><code>com.vulnapp.portal</code> (laboratuvar sürümü 5.4.4) adını verdiğim bir Android istemcisinde OAuth 2.0 yetki kodu akışı özel bir şemaya dönüyordu: <code>vulnauth://oauth-callback/app</code>. Android özel şemanın sahibini kanıtlamaz. Aynı cihazdaki ikinci bir paket aynı şemayı kaydedip dönen intent'i alabilir.</p>
+      <p>Yetki isteğinde <code>code_challenge</code> yoktu. PKCE olmadan yetki kodu, girişi başlatan istemciye bağlı değildir. Bulgu bu ikisinin birleşimidir. Asıl programın adı, sunucuları ve tokenları burada yayımlanmıyor.</p>
+      <div class="call">Tür: doğrulanmamış özel şema yönlendirmesi + PKCE'siz açık istemci. Etki türü: token adresi kodu tek başına kabul ediyorsa, uygulamanın kimlik sağlayıcı oturumunun ele geçirilmesi.</div>
+
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <p>Canlı oturumdan yeniden kuruldu. Üreticinin görselleri çıkarıldı. Komut satırı <code>mitsec@com.vulnapp.portal</code>.</p>
+      <div class="poc" aria-label="Gizlenmiş laboratuvar kaydı">
+        <div class="poc-ui">
+          <div class="bar">← Profil</div>
+          <h3>VulnApp hesabı</h3>
+          <div class="poc-card">
+            <span class="poc-btn">GİRİŞ YAP</span>
+            <div class="poc-or">veya</div>
+            <div class="poc-link">Daha fazla bilgi</div>
+          </div>
+          <p class="poc-hint">Bu cihazda portal hizmetlerini kullanmak için giriş yap.</p>
+        </div>
+        <pre class="poc-term"><span class="dim">38</span>  Response tamper (client-trust)
+<span class="ok">39</span>  OAuth + PKCE observer          <span class="hi">★</span>
+<span class="dim">40</span>  WebSocket interceptor
+<span class="ok">D</span>  NATIVE & RUNTIME
+<span class="ok">48</span>  FULL AUTO (surface-aware)      <span class="hi">★</span>
+<span class="ok">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer           <span class="hi">★</span>
+
+<span class="hi">★ start-here for this app</span>
+<span class="ok">48</span>  surface-aware loadout
+<span class="ok">39</span>  OAuth + PKCE observer
+<span class="ok">14</span>  intent / deeplink capture
+
+mitsec@com.vulnapp.portal:</pre>
+      </div>
+
+      <h2 id="what-androscope-saw">AndroScope ne gördü</h2>
+      <p>Rootsuz oturum. Kullanıcı Giriş yap'a dokunurken laboratuvar sürecinde intent izlendi. Önemli olan iki <code>Intent.getData</code> satırı:</p>
+      <ol>
+        <li>Kimlik sağlayıcıda <code>response_type=code</code>, bir <code>state</code> ve <code>redirect_uri=vulnauth://oauth-callback/app</code> taşıyan HTTPS yetki adresi. <code>code_challenge</code> / <code>code_challenge_method</code> yok.</li>
+        <li>Özel şemayla dönüş: <code>vulnauth://oauth-callback/app?code=[REDACTED]&state=[REDACTED]</code>.</li>
+      </ol>
+      <p>O şema için Digital Asset Links denetimi yok. Kod dönmeden önce uygulamanın alanında token görünmedi; bu akışta taşınabilir sır kodun kendisi.</p>
+
+      <h2 id="why-the-two-bugs-stack">İki hata neden üst üste biniyor</h2>
+      <p><strong>Özel şemalar</strong> bir intent filter kaydıdır. App Link değildir. <code>vulnauth</code> şemasını her paket sahiplenebilir. Tarayıcı yönlendirmeyi Android'e verince sistem seçici gösterebilir veya varsayılan uygulamaya teslim edebilir.</p>
+      <p><strong>PKCE</strong> (RFC 7636), o intent çalınsa bile açık istemciyi kurtaran denetimdir. İstemci bir <code>code_verifier</code> tutar. Sunucu karşılığını saklar. Token isteği doğrulayıcıyı kanıtlamak zorundadır. Yetki adresinde challenge yoksa kod, girişi başlatan uygulamaya bağlı değildir.</p>
+      <p>Bu sayfada ikinci bir APK, alıcı ekran veya token isteği yok. Bunların yeri açık yazı değil, özel rapordur.</p>
+
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Token adresi o kod için doğrulayıcı istemeden erişim tokenı (ve yenileme tokenı) veriyorsa, kodu elinde tutan kullanıcının portal oturumunu da tutar. Kapsam, kimlik sağlayıcının gerçekte ne verdiğine bağlıdır: profil, belgeler, ödemeler. Bunu küçük bir deep link hatası değil, o kimliğin tamamen ele geçirilmesi say.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Yetki sunucusunda her açık istemci için PKCE S256'yı zorunlu tut. Uyan doğrulayıcısı olmayan token isteklerini reddet.</li>
+        <li>Yönlendirmeyi doğrulanmış bir Android App Link'e taşı (HTTPS + Digital Asset Links). Doğrulanmamış özel şemayı ana dönüş olarak bırakma.</li>
+        <li><code>redirect_uri</code> için birebir izin listesi kullan. Benzer şemaları kabul etme.</li>
+        <li>Oturum kaydında <code>code_challenge</code> görünene kadar mobil yetki adresini yeniden test et.</li>
+      </ul>
+
+      <h2 id="references">Kaynaklar</h2>
+      <p>RFC 8252 (OAuth 2.0 for Native Apps), RFC 7636 (PKCE), RFC 6749, Android App Links. Test notları: Android 13, root yok, AndroScope gadget hedefin içinde. Asıl programın kimlikleri bildirim kuralları gereği çıkarıldı.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Yalnızca laboratuvar kopyası.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/creds-query.html" rel="prev"><span>Önceki</span>Adres satırında şifre</a><a class="n" href="tr/androscope.html"><span>Sonraki</span>AndroScope</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+<script src="assets/js/lens.js?v=97aac08a" defer></script>
+</body>
+</html>

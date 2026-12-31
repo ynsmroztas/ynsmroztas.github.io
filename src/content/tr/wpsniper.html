@@ -1,0 +1,58 @@
+<figure class="media-full">
+        <img src="assets/img/wpsniper-banner.svg" alt="WPSniper logosu"/>
+        <figcaption>Aracın logosu. Sadece tespit. İzinli laboratuvar.</figcaption>
+      </figure>
+      <h2 id="summary">Özet</h2>
+      <p>CVE-2026-87902 sayfa şablonunun bulunmasında yatıyor. WordPress, adresten gelen ve çözülen bir sorgu değişkeninden <code>page-{$pagename}.php</code> adını kurar, <code>locate_template()</code> de sonucu dahil eder. Etkilenen sürümlerde yolun izinli bir tema klasörünün içinde kalması zorunlu değil.</p>
+      <p>Dosyanın dahil edilmesi için iki ön koşul gerekir: adı <code>page-</code> ile başlayan üst düzey bir tema klasörü (belgelerdeki <code>page-templates/</code> düzeni) ve web sunucusu hesabının okuyabildiği bir <code>.php</code> dosyası. Ardından RCE gelebilir. O adım bu sayfada da, açık araçta da yok.</p>
+      <p>CVE'yi bulan: Robert (ressl), WordPress HackerOne. Yama 7.1.2 ile başlıyor, 4.7.37'ye kadar eski dallara taşındı. Bu yazı açık türünü ve tespit yöntemini anlatıyor.</p>
+      <figure class="media-full">
+        <img src="assets/img/wpsniper-term.svg" alt="Gizlenmiş WPSniper oturumu"/>
+        <figcaption>Laboratuvar görüntüsü. Sunucu lab.wordpress.local. Deneme sorgusunun üstü kapatıldı. Yazma adımı yok.</figcaption>
+      </figure>
+      <h2 id="what-the-operator-does">Araç ne yapıyor</h2>
+      <figure class="media-full">
+        <img src="assets/img/wpsniper-flow.svg" alt="WPSniper tespit akışı"/>
+        <figcaption>Tanıma → page_id → tema klasörü → PEAR ile temel yanıtın karşılaştırılması.</figcaption>
+      </figure>
+      <ol>
+        <li>Ana sayfa HTML'i, generator etiketi ve <code>/feed/</code>: WordPress mi, sürümü ne, tema adı ne.</li>
+        <li>REST <code>/wp-json/wp/v2/pages</code> veya HTML içindeki <code>page_id=</code>: yayımlanmış bir sayfa bulunur ki şablon yolu gerçekten çalışsın.</li>
+        <li><code>GET /wp-content/themes/{slug}/page-templates/</code>: 200 / 401 / 403 dönerse klasör vardır.</li>
+        <li>Temel <code>?page_id=N</code> yanıtı ile dahil etme denemesi karşılaştırılır. Doğrulama için özetlerin farklı olması ve yalnızca denemede görülen güçlü PEAR izleri gerekir.</li>
+      </ol>
+      <h2 id="confirm-rule">Doğrulama kuralı</h2>
+      <p>İçinde “pearcmd” geçen bir tanıtım sayfası bulgu değildir.</p>
+      <ul>
+        <li><strong>VULN</strong>: denemenin özeti temel yanıttan farklı ve en az bir güçlü iz yalnızca denemede var (<code>PEAR Version:</code>, <code>Usage: pear</code>, <code>PEAR_Config</code>, <code>Commands for pear</code>).</li>
+        <li><strong>INFO</strong>: etkilenen sürüm ve/veya <code>page-templates</code> klasörü var, ama dahil etme kanıtlanmadı. INFO sonucuyla kritik bildirim yapma.</li>
+        <li><strong>SAFE</strong>: yamalı dal veya temel yanıtla aynı sonuç.</li>
+        <li><strong>SKIP</strong>: WordPress değil.</li>
+      </ul>
+      <pre class="term"><span class="warn">weak token pearcmd already in baseline HTML     FP</span>
+<span class="ok">unique PEAR Version: + Usage: pear + Δlen        VULN</span>
+<span class="dim">locate_template appends .php · raw /etc/passwd is the wrong oracle</span></pre>
+      <h2 id="redacted-lab-pass">Gizlenmiş laboratuvar çalışması</h2>
+      <pre class="term"><span class="hi">WPSniper v1.3</span>  CVE-2026-87902
+<span class="dim">target</span>          https://lab.wordpress.local
+<span class="dim">generator</span>       6.8.3
+<span class="dim">theme</span>           twentytwelve
+<span class="warn">status</span>          affected
+<span class="dim">page_id</span>         2
+<span class="dim">theme dir</span>       /wp-content/themes/twentytwelve/page-templates/ → 403
+
+<span class="bad">VULN</span>            unique=['PEAR Version:','Usage: pear'] Δlen=+18420
+
+<span class="ok">patched</span>         7.1.2 · 7.0.6 · 6.8.10 · backports to 4.7.37
+mitsec@wordpress:</pre>
+      <h2 id="what-this-page-will-not-do">Bu sayfanın yapmayacakları</h2>
+      <ul>
+        <li>Web kabuğu yok, <code>pearcmd config-create</code> yok, işletim sistemi komutu yok.</li>
+        <li>Canlı müşteri adı yok.</li>
+        <li>Sahibi olmadığın veya yazılı izin almadığın bir sunucuda çalıştırman için yönerge yok.</li>
+      </ul>
+      <h2 id="fix">Çözüm</h2>
+      <p><strong>7.1.2</strong> sürümüne veya kullandığın dalın yamalı sürümüne geç: 7.0.6 · 6.9.9 · 6.8.10 … 4.7.37'ye kadar. Yama, bulunan şablon yolunun izinli bir tema klasöründe kalmasını şart koşuyor. Çözüm budur, bir WAF kuralı değil.</p>
+      <h2 id="repo">Depo</h2>
+      <p>WPSniper GitHub'da duruyor. Yalnızca sınıflandırma yapar. Yazılı kapsam ve kendi laboratuvarın için.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/WPSniper" target="_blank" rel="me noopener">github.com/ynsmroztas/WPSniper adresini aç →</a></p>

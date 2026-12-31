@@ -1,0 +1,59 @@
+<h2 id="summary">Özet</h2>
+      <p>CVE-2026-82329, <strong>kendi sunucunda çalışan</strong> JFrog Artifactory'de kimlik doğrulama atlatma açığı. Access, boş katılım anahtarını geçerli bir küme sırrı sayıyordu. Herkesin bilebileceği bir varsayılan sır değildir. Etkisi, girişsiz bir <em>platform yöneticisi</em> oturumu; düşük yetkili bir kullanıcı veya “sonradan hesap açıldı” değil.</p>
+      <p>Bulutta barındırılan Artifactory farklı bir üründür ve bu yazının dışında. CISA bu CVE'yi KEV listesine aldı. Bu bir tarif değil, işin aciliyetidir.</p>
+
+      <figure class="media-full">
+        <img src="assets/img/artifactory-term.svg" alt="Gizlenmiş laboratuvar oturumu: VULN, sürüm 7.161.19, yönetici yetkisi, token çıkarıldı"/>
+        <figcaption>Laboratuvar görüntüsü oturumdan yeniden çizildi. Sunucu, JWT ve hesap satırları kapatıldı. Düzeni asıl kayıtla aynı.</figcaption>
+      </figure>
+
+      <h2 id="what-the-still-actually-shows">Görüntü gerçekte ne gösteriyor</h2>
+      <ul>
+        <li>İzinli tek bir hedefte <code>[VULN]</code>.</li>
+        <li>Derleme <code>7.161.19</code> / revizyon <code>86119900</code>.</li>
+        <li>Oturum yetkisi <code>applied-permissions/admin</code>, hedef kitle <code>*</code>.</li>
+        <li>200 dönen yönetici okumaları (sürüm, kullanıcı listesi, token listesi, depo listesi): oturumun giriş formu atlatması değil, platform yöneticisi olduğunun kanıtı.</li>
+        <li>Bir kullanıcı adı satırı vardı. Ad burada yayımlanmıyor.</li>
+      </ul>
+      <div class="call">Bulgu, boş varsayılandır. Oturumdan sonraki kalıcılık (yeni yerel yönetici) ek adımdır. Kök neden olarak ek adımı raporlama.</div>
+
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="boş anahtara güven">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="52" y="78" fill="#FF7A8F" class="m" font-size="13">katılım anahtarı</text>
+        <text x="52" y="102" fill="#E6EBFF" class="s" font-size="14">varsayılan = boş</text>
+        <rect x="310" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="78" fill="#FFE45C" class="m" font-size="13">Access</text>
+        <text x="326" y="102" fill="#A3AFE6" class="s" font-size="14">bu değere güvenir</text>
+        <rect x="584" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="600" y="78" fill="#54E6FF" class="m" font-size="13">yönetici yetkisi</text>
+        <text x="600" y="102" fill="#A3AFE6" class="s" font-size="14">platform tokenı</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">çözüm</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">yamalı sürüm + gerçek bir katılım anahtarı. boş değer reddedilmeli.</text>
+      </svg>
+
+      <pre class="term"><span class="hi">CVE-2026-82329</span>  JFrog Artifactory · self-hosted Access
+<span class="dim">class</span>            CWE-287  empty default join key
+<span class="dim">impact</span>           unauthenticated platform admin
+<span class="dim">lab build</span>        7.161.19
+<span class="ok">cloud</span>            not this class
+<span class="bad">self-host</span>        default empty key accepted
+
+<span class="dim">host / jwt / account names stripped</span>
+
+mitsec@artifactory:</pre>
+
+      <h2 id="affected-lines">Etkilenen sürümler</h2>
+      <p>Üreticinin aralıkları 7.111.20, 7.117.27, 7.125.19, 7.133.28, 7.146.37 ve 7.161.19 altı. Düzeltilmiş karşılıkları her dalda bir sonraki derlemeyle başlıyor. 7.191.14 sonraki ortak alt sınır. Kendi sunucunda doğrula.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Anahtarları tartışmadan önce güncelle.</li>
+        <li>Boş olmayan bir katılım anahtarı ayarla. Eski varsayılanın ölmesi için Access'i yeniden başlat.</li>
+        <li>Sunucu etkilenen sürümdeyken verilen tokenları yenile.</li>
+        <li>İnternete açıktıysa, kayıtlar aksini söyleyene kadar ele geçirilmiş say.</li>
+      </ul>
+
+      <h2 id="repo">Depo</h2>
+      <p>Açık araç GitHub'da duruyor. Bu sayfa saha notu ve gizlenmiş görüntü; betiğin veya geçerli tokenların kopyası değil.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/CVE-2026-82329-JFrog-Artifactory-Auth-Bypass" target="_blank" rel="me noopener">GitHub deposunu aç →</a></p>

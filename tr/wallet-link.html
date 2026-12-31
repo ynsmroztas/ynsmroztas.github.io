@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr" data-page="wallet-link">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cüzdan bağlama, sabit istemci kimliği | mitsec</title>
+<meta name="description" content="Gizlenmiş saha notu: sabit PIN istemci kimliği, bot denetimi olmayan bağlama API'si, bağlantı kesince sıfırlama, emülatör durumu. Üretici ve gizli bilgiler çıkarıldı.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/wallet-link.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/wallet-link.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/wallet-link.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Cüzdan bağlama, sabit istemci kimliği | mitsec">
+<meta property="og:description" content="Gizlenmiş saha notu: sabit PIN istemci kimliği, bot denetimi olmayan bağlama API'si, bağlantı kesince sıfırlama, emülatör durumu. Üretici ve gizli bilgiler çıkarıldı.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/wallet-link.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/wallet-link.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Cüzdan bağlama, sabit istemci kimliği","description":"Gizlenmiş saha notu: sabit PIN istemci kimliği, bot denetimi olmayan bağlama API'si, bağlantı kesince sıfırlama, emülatör durumu. Üretici ve gizli bilgiler çıkarıldı.","inLanguage":"tr","datePublished":"2026-08-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/wallet-link.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/wallet-link.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="wallet-link.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Cüzdan bağlama, sabit istemci kimliği</h1><p class="big">Tek laboratuvar cüzdanında dört açık türü. Üretici sunucuları, PIN istemci kimliği, hesap dosyaları ve dokunma betikleri bu sayfada yok.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/wallet-link.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-08-31">31 Ağu 2026</time></dd></div><div><dt>Alan</dt><dd>Fintech</dd></div><div><dt>Laboratuvar hedefi</dt><dd>com.lab.wallet</dd></div><div><dt>Etiketler</dt><dd>AndroScope, CWE-798, linking API, posture</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Sabit PIN istemci kimliği ve iş yeri hakkını sıfırlayan bağlantı kesme.</p></li><li><h2>Yöntem</h2><p>İzinli emülatör oturumunda açık dosya incelemesi + laboratuvar durumu. Ödeme yok.</p></li><li><h2>Kanıt</h2><p>İstemci kimliği kabul edildi (401 değil). Bağlama denemelerinde bot denetimi yoktu. Uygulama taklit telefon iziyle çalıştı.</p></li><li><h2>Sonuç</h2><p>Kimliği değiştir. Oturumlara bağla. Ödeme durumunu bağlantı kesilse de sakla. Keserken ek doğrulama iste.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/wallet-link.html#summary">Özet</a></li><li><a href="tr/wallet-link.html#lab-frames">Laboratuvar görüntüleri</a></li><li><a href="tr/wallet-link.html#four-findings-one-wallet">Tek cüzdanda dört bulgu</a></li><li><a href="tr/wallet-link.html#what-this-is-not">Bu ne değil</a></li><li><a href="tr/wallet-link.html#impact-class">Etki (tür)</a></li><li><a href="tr/wallet-link.html#fix">Çözüm</a></li><li><a href="tr/wallet-link.html#lab-frame">Laboratuvar ortamı</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar cüzdanı <code>com.lab.wallet</code>, üçüncü taraf iş yeri bağlama için <code>api.lab.wallet.test</code> ile konuşuyor. Sabit bir <code>X-Client-Id</code> 2024'ten beri herkese açık dosyalarda duruyor. Bağlama adresleri laboratuvar denemelerini bot denetimi olmadan yanıtladı. İş yeri bağlantısını kesmek, cüzdanın “bu hizmete zaten ödendi” için kullandığı işareti sıfırladı. Android istemcisi taklit telefon izini kabul etti ve bütünlük engeli olmadan ana ekranını gösterdi.</p>
+      <p>Bu sayfa açık türünü anlatıyor, hazır exploit değil. PIN, OTP yolu, ödeme çağrısı ve koordinat listesi yok.</p>
+      <div class="call">Türler: CWE-798 sabit istemci kimliği · bağlamada eksik bot denetimi · bağlantı kesince iş mantığı sıfırlaması · emülatör denetiminin olmaması. Üretici izleri çıkarıldı.</div>
+
+      <h2 id="lab-frames">Laboratuvar görüntüleri</h2>
+      <p>Oturumdan yeniden çizildi. Marka, bakiye ve iş yeri kutuları çıkarıldı.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/t/carbon/img/wallet-splash.svg" alt="Gizlenmiş cüzdan açılış ekranı" width="420" height="760" loading="lazy">
+          <figcaption>Açılış: laboratuvar cüzdanı, üretici işareti yok</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/t/carbon/img/wallet-home.svg" alt="Gizlenmiş cüzdan ana ekranı" width="420" height="760" loading="lazy">
+          <figcaption>Ana ekran: bağlı uygulamalar satırı var, bakiye gizli</figcaption>
+        </figure>
+      </div>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/wallet-term.svg" alt="Gizlenmiş cihaz durumu çıktısı" width="1280" height="640" loading="lazy">
+        <figcaption>Cihaz durumu + API türü. Gizli bilgiler ve sunucular değiştirildi.</figcaption>
+      </figure>
+
+      <h2 id="four-findings-one-wallet">Tek cüzdanda dört bulgu</h2>
+      <h3>1. Sabit PIN istemci kimliği</h3>
+      <p>PIN tokenı üretimi, kullanıcıya veya oturuma özel olmayan bir <code>X-Client-Id</code> başlığı kullanıyordu. Aynı değer birden fazla açık dosyada geçiyor. Kimliği gönderip PIN gövdesini boş bırakan laboratuvar denemesi <code>401</code> / <code>invalid_client</code> değil, alan doğrulama hatası aldı. Yani kimlik, reddedilen bir sır değil, tanınan bir istemci sayılıyor.</p>
+      <pre class="term"><span class="dim">POST</span>  api.lab.wallet.test/v1/users/pin/tokens/nb
+<span class="dim">X-Client-Id:</span>  [REDACTED · static · public since 2024]
+
+<span class="hi">→  200   field cannot be blank</span>
+<span class="dim">    not 401  ·  id accepted, body incomplete</span>
+
+<span class="ok">mitsec@com.lab.wallet:</span></pre>
+
+      <h3>2. Bot denetimi olmayan bağlama API'si</h3>
+      <p>Bağlama sunucusundaki onay ve referans doğrulama adresleri yanıt verdi. Denemenin işlenmesi için CAPTCHA, cihaza bağlı kanıt veya oturum çerezi istenmedi. Varsa hız sınırı tek çağrı düzeyinde görünmüyordu. Bu sayfa altı adımlık iş yeri ödemesini tekrarlamıyor.</p>
+
+      <h3>3. Bağlantı kesmek hakkı sıfırlıyor</h3>
+      <p>İş yeri bağlandıktan sonra uygulamadaki “bağlı uygulamalar” satırından iş yeri kaldırılabiliyordu. Sonraki bağlama, cüzdanı o iş yeri için yeniden temiz sayıyordu. Laboratuvar kopyasında bağlantı kesme onayında ek doğrulama (PIN / biyometri) yoktu. Bu bir durum makinesi hatasıdır, dokunma tarifi değil.</p>
+
+      <h3>4. Emülatör durumu</h3>
+      <p>Laboratuvar ortamı orta sınıf bir Samsung model adı, <code>user</code> derlemesi, <code>debuggable=0</code>, <code>secure=1</code> ve boş qemu işareti gösterdi. O oturumda on iki denetimli iz puanlayıcı “telefon” yazdı. <code>com.lab.wallet</code> açılış ve ana ekranı çizdi. Bütünlük uyarısı çıkmadı. AndroScope durumu kaydeder. ADB giriş sırasını yayımlamaz.</p>
+
+      <h2 id="what-this-is-not">Bu ne değil</h2>
+      <ul>
+        <li>PIN denetleyici değil. Doğrulama biçimi ve PIN değerleri sitede yok.</li>
+        <li>OTP yakalama notu değil. Mesajların okunduğu kanallar anlatılmıyor.</li>
+        <li>Ödeme tarif kitabı değil. Snap ve iş yeri ödeme sunucularının adı verilmiyor.</li>
+        <li>Açık depolardaki üçüncü taraf hesap dosyalarının dökümü değil.</li>
+      </ul>
+
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Sabit istemci kimliği ile bağlantı kesince sıfırlama birleşince, izinli tek bir cüzdan aynı iş yeri bağlama akışından ürünün amaçladığından fazla geçirilebilir. Bot denetimi olmaması her adımda insan gerekmediği anlamına gelir. Emülatörü görmeyen arayüz, işlemin fiziksel telefon olmadan yürüyebileceği anlamına gelir. Para hareketi program konusudur; bu sayfa başarısız olan dört denetimde duruyor.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>PIN istemci kimliğini değiştir. Sabit başlığı kabul etme. Kısa ömürlü, oturuma özel bir kanıta bağla.</li>
+        <li>2024'ten bu yana o kimlik için kayıtları incele.</li>
+        <li>Her <code>/v1/linking/*</code> adresine bot / cihaz denetimi koy. OTP isteklerini TCP bağlantısı başına değil, MSISDN başına sınırla.</li>
+        <li>“Bu MSISDN, Y iş yerini zaten tamamladı” bilgisini bağlantı kesilse de sakla.</li>
+        <li>Ödeme yetkisi olan iş yeri bağlantısını keserken ek doğrulama iste.</li>
+        <li>İstemciyi emülatörde veya taklit bütünlükte reddet. Play Integrity (veya üreticinin eşdeğeri) yalnızca ilk açılışta değil, her açılış ekranında çalışsın.</li>
+      </ul>
+
+      <h2 id="lab-frame">Laboratuvar ortamı</h2>
+      <p>Android 12 sınıfı sistem, izinli oturum, 2026-05-29. Açık dosyaların statik incelemesi ve pasif denemeler. Gerçek ödeme, üçüncü taraf e-posta veya müşteri PIN'i yok.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Sorumlu bildirim. Yalnızca laboratuvar adları.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/conscrypt-mainline.html" rel="prev"><span>Önceki</span>CA listesi Conscrypt'in</a><a class="n" href="tr/intent-redir.html" rel="next"><span>Sonraki</span>Intent yönlendirme</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<h2 id="summary">Özet</h2>
+      <p>CVE-2026-85706, kendi sunucunda çalışan GitLab Community ve Enterprise sürümlerinde girişsiz yerel dosya okuma açığı. Üç depo adresi Workhorse <code>requestBodyUploader</code> arkasında duruyor. Rails ham <code>file.path</code> alanını alıp <code>authenticate!</code> çalışmadan önce <code>File.open</code> çağırıyor.</p>
+      <p><code>require_gitlab_workhorse!</code> burada bir kapı değil. Workhorse, aktardığı her isteğe zaten geçerli bir <code>Gitlab-Workhorse-Api-Request</code> JWT'si basıyor. Hata ayrıştırıcıların ayrılmasında: Workhorse, <code>EscapedPath()</code> ile yüzde kodunu hiç çözmeyen bir <code>path.Clean</code> kopyasını eşleştiriyor. Puma ise <code>%XX</code> değerlerini Grape yönlendirmesinden önce çözüyor. Biri kaçırıyor, diğeri yönlendiriyor, Rails de yolu açıyor.</p>
+      <p>gitlab.com ve GitLab Dedicated kapsam dışı. Yamalı sürümler 19.1.8 / 19.2.6 / 19.3.2 (2026-09-10).</p>
+      <figure class="media-full">
+        <img src="assets/img/gitlab-sniper-term.svg" alt="Gizlenmiş GitLabSniper oturumu"/>
+        <figcaption>Laboratuvar görüntüsü. Sunucu gitlab.lab.local. Dosya baytları, proje kimlikleri ve gizli bilgiler kapatıldı. Sınıflandırma kaydı, istek listesi değil.</figcaption>
+      </figure>
+      <h2 id="the-split">Ayrılma noktası</h2>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="workhorse ve puma ayrımı">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <rect x="28" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="44" y="62" fill="#54E6FF" class="m" font-size="13">Workhorse</text>
+        <text x="44" y="86" fill="#A3AFE6" class="s" font-size="14">EscapedPath · %XX çözülmez</text>
+        <rect x="305" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="321" y="62" fill="#FFE45C" class="m" font-size="13">Puma / Grape</text>
+        <text x="321" y="86" fill="#A3AFE6" class="s" font-size="14">çözer · Rails'e yollar</text>
+        <rect x="582" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="598" y="62" fill="#FF7A8F" class="m" font-size="13">Rails</text>
+        <text x="598" y="86" fill="#A3AFE6" class="s" font-size="14">Kimlikten önce File.open</text>
+        <text x="28" y="160" fill="#FFE45C" class="m" font-size="13">yankı</text>
+        <text x="80" y="160" fill="#A3AFE6" class="s" font-size="14">urlencoded dalı · invalid %-encoding (dosya baytları)</text>
+        <text x="28" y="198" fill="#54E6FF" class="m" font-size="13">kimlik</text>
+        <text x="80" y="198" fill="#A3AFE6" class="s" font-size="14">proje kimliği adresin parçası. file.path sunucudaki tam yol.</text>
+        <text x="28" y="236" fill="#FF7A8F" class="m" font-size="13">çözüm</text>
+        <text x="80" y="236" fill="#A3AFE6" class="s" font-size="14">19.1.8 / 19.2.6 / 19.3.2. Kayıtlarda file.path alanı taşıyan depo POST isteklerini ara.</text>
+      </svg>
+      <h2 id="confirm-signal-class">Doğrulama işareti (tür)</h2>
+      <p>Dürüst bir doğrulama “GitLab HTML'i 200 döndü” değildir. İzinli laboratuvarda 400 yanıtının gövdesinde sızıntı metni arandı:</p>
+      <pre class="term"><span class="hi">invalid %-encoding (</span>
+<span class="dim">file bytes after the paren · that is FILE LEAK</span></pre>
+      <p>İçinde tek başına <code>%</code> bulunmayan dosyalar da açılabilir. O zaman <code>read-noecho</code> döner. Bu yalnızca bir işarettir. Buna dayanarak kritik bildirim yapma.</p>
+      <h2 id="verdicts">Sonuçlar</h2>
+      <ul>
+        <li><code>leak</code>: baytlar <code>invalid %-encoding (</code> içinde. Raporlanabilir.</li>
+        <li><code>leak-fragment</code>: kısmi yankı. Gövdeyi ekle.</li>
+        <li><code>read-noecho</code>: açıldı ama yansımadı. Yalnızca işaret.</li>
+        <li><code>missing</code>: atlatma diske ulaştı, dosya yok.</li>
+        <li><code>project-gate</code>: 404 Project Not Found. Başka bir açık proje kimliği gerekir.</li>
+        <li><code>rewrite</code>: Workhorse gövdeyi yeniden yazdı. Bu biçim çalışmaz.</li>
+        <li><code>noroute</code>: düz 404. Yamalı veya yanlış yol.</li>
+      </ul>
+      <pre class="term"><span class="hi">CVE-2026-85706</span>  GitLab CE/EE self-managed
+<span class="dim">class</span>            CWE-22  path used before auth
+<span class="dim">impact</span>           unauthenticated local file read
+<span class="dim">auth</span>             none
+<span class="ok">patched</span>          19.1.8 · 19.2.6 · 19.3.2
+<span class="bad">lab</span>              gitlab.lab.local
+
+<span class="dim">affected</span>         18.7–19.1.7 · 19.2.0–19.2.5 · 19.3.0–19.3.1
+<span class="dim">out of scope</span>     gitlab.com · GitLab Dedicated
+
+mitsec@gitlab:</pre>
+      <h2 id="what-gitlabsniper-does-on-the-wire">GitLabSniper ağda ne yapıyor</h2>
+      <p>Açık araç GitLab'ı tanır, açık proje kimliklerini listeler, Workhorse'un kaçırdığı biçimleri dener ve yalnızca 400 gövdesinde kodlama yankısı varsa <strong>FILE LEAK</strong> yazar. Boru hattı kipi ham sunucu adlarını ve httpx satırlarını kabul eder.</p>
+      <p>Bu sayfa istek tablosunu veya hazır bir isteği tekrarlamıyor. Onlar, izni olanlar için depoda.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>19.1.8 / 19.2.6 / 19.3.2 sürümüne geç.</li>
+        <li>Sunucu o dönemde erişilebilirse diskteki secret_key_base, otp_key_base, veritabanı şifreleri ve SSH anahtarlarını değiştir.</li>
+        <li>Erişim kayıtlarında file.path alanı taşıyan depo POST isteklerini ara.</li>
+      </ul>
+      <h2 id="repo">Depo</h2>
+      <p>GitLabSniper GitHub'da duruyor. Sınıflandırma modeli: guneykabel/cve-2026-85706. Üreticiye bildiren: GitLab HackerOne üzerinden s3ntago.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/GitLabSniper" target="_blank" rel="me noopener">github.com/ynsmroztas/GitLabSniper adresini aç →</a></p>

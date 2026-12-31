@@ -1,0 +1,68 @@
+<h2 id="the-class">Açık türü</h2>
+      <p>Kurulum ve iki adımlı doğrulama akışı, içinde özel bir adres olan QR üretiyordu: <code>ms-msa://</code>. O adresteki alanlar süs değil, tek kullanımlık giriş bilgisiydi. Sahibi olan uygulama kendi şeması için kayıt yapmamıştı. Android'de bu sahipsiz bir intent filter demektir. iOS'ta aynı boşluk başka adla vardır.</p>
+      <p>Üretici bunu bilgi sızması, yerel, kullanıcı etkileşimi gerekli diye etiketliyor. Sahadaki türü ise hâlâ “giriş bilgisi amaçlanan sürecin dışına çıktı”. İki cümle aynı anda doğru olabilir.</p>
+
+      <svg class="diag" viewBox="0 0 860 270" role="img" aria-label="sahipsiz şema">
+        <rect width="860" height="270" fill="#0A103C" rx="18"/>
+        <rect x="28" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#8FB4FF"/>
+        <text x="44" y="74" fill="#8FB4FF" class="m" font-size="13">QR / dokunma</text>
+        <text x="44" y="98" fill="#E6EBFF" class="s" font-size="14">ms-msa://code=…</text>
+        <rect x="310" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="74" fill="#FFE45C" class="m" font-size="13">Sistem çözücü</text>
+        <text x="326" y="98" fill="#A3AFE6" class="s" font-size="14">sahibi kayıtlı değil</text>
+        <rect x="592" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="608" y="74" fill="#FF7A8F" class="m" font-size="13">başka uygulama</text>
+        <text x="608" y="98" fill="#A3AFE6" class="s" font-size="14">bilgiyi alır</text>
+        <text x="28" y="180" fill="#FFE45C" class="m" font-size="13">doğrula</text>
+        <text x="108" y="180" fill="#A3AFE6" class="s" font-size="14">şema üretiliyor · sahibi açılmıyor · başka paket kaydedebilir</text>
+        <text x="28" y="214" fill="#7F8BD0" class="m" font-size="12">ikinci uygulama manifesti veya token tekrarı bu sayfada yok</text>
+        <text x="28" y="242" fill="#54E6FF" class="m" font-size="12">çözüm · doğrulanmış App Link / tekil şema + mağaza güncellemesi</text>
+      </svg>
+
+      <h2 id="what-the-uri-actually-is">Adres gerçekte ne</h2>
+      <p>Yalnızca biçimi. Değerler çıkarıldı:</p>
+      <pre class="term"><span class="hi">ms-msa://</span>code=[REDACTED]&amp;uaid=[REDACTED]&amp;expires=[REDACTED]
+
+<span class="dim">fields</span>   one-time sign-in blob + account id + expiry
+<span class="dim">owner</span>    should be Authenticator, verified
+<span class="bad">lab</span>      owner did not claim the scheme
+
+mitsec@ms-msa:</pre>
+
+      <h2 id="phases">Aşamalar</h2>
+      <ol>
+        <li><strong>Üretim</strong>: kurulum ekranı QR çiziyor. İçeriği https App Link değil, <code>ms-msa://</code>.</li>
+        <li><strong>Çözümleme</strong>: tarayıcı veya QR okuyucu, sisteme o şemanın sahibini soruyor.</li>
+        <li><strong>Kaçırma</strong>: üreticinin paketi filtre listesinde yok. QR yolundan açınca hata veriyor veya hiçbir şey olmuyor.</li>
+        <li><strong>Sahiplenme</strong>: yüklü başka bir paket aynı şemayı tanımlayabilir. Bu CWE-939'dur.</li>
+        <li><strong>Etki türü</strong>: içerik bir giriş sırrı. Nereye düşerse oturumu o tamamlar.</li>
+      </ol>
+      <div class="call">Üreticinin CVSS değeri AV:L / UI:R. Cihazda ikinci bir uygulama zaten bulunmalı ve kullanıcı linki açmalı. Bu kısıt gerçek. Ama şemayı herkesin malı yapmaz.</div>
+
+      <svg class="diag" viewBox="0 0 860 220" role="img" aria-label="AndroScope yüzeyi">
+        <rect width="860" height="220" fill="#0A103C" rx="18"/>
+        <text x="36" y="48" fill="#54E6FF" class="m" font-size="13">AndroScope · YÜZEY</text>
+        <text x="36" y="84" fill="#E6EBFF" class="s" font-size="16">Özel şema denetimi</text>
+        <text x="36" y="118" fill="#A3AFE6" class="s" font-size="14">APK'da intent-filter var mı? doğrulanmış App Link? dışa açık mı?</text>
+        <text x="36" y="150" fill="#A3AFE6" class="s" font-size="14">Sorguda sır taşıyan şema üreten QR / WebView / NFC yolları.</text>
+        <text x="36" y="190" fill="#7F8BD0" class="m" font-size="12">sahibi olan paketi gözle · yerine geçen uygulama yayımlama</text>
+      </svg>
+
+      <h2 id="confirm-on-an-authorized-lab">İzinli laboratuvarda doğrulama</h2>
+      <ul>
+        <li>Sahibi olan uygulamanın manifestini çıkar. QR'ın ürettiği şemayı ara. Filtrenin olmaması hatanın kendisidir.</li>
+        <li>Resmî QR / dokunma yolunu başlat. Uygulama öne gelmiyor.</li>
+        <li>Gerçek hesap bulunan cihaza ikinci bir uygulama kurma.</li>
+      </ul>
+
+      <h2 id="vendor-vs-field">Üretici ve saha</h2>
+      <p>MSRC: kullanıcı yanlış uygulamayı seçerse tek kullanımlık giriş kodunun veya kimlik deep link'inin sızması. Güncel Authenticator sürümlerinde yamalı (duyuru dönemi Mart 2026). İki mağazada da güncelle.</p>
+      <p>Saha notu: oturum sırrı taşıyan sahipsiz bir şema, puanlama yerel ve kullanıcı etkileşimli dese bile kimlik doğrulama yüzeyinde bir hatadır.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Şemayı sahiplen. Kod taşıyan her şeyde ham özel şema yerine doğrulanmış https App Link kullan.</li>
+        <li>Özel şema şartsa tek filtre sahibi olan pakette olsun. AutoVerify kullan. Sırlar için seçici çıkmasın.</li>
+        <li>Sahibi olmayan bir uygulamanın açmış olabileceği kurulum oturumlarını yenile.</li>
+        <li>Aynı türü her doğrulama uygulamasında ara: QR'da şema var, sahibinde filtre yok.</li>
+      </ul>

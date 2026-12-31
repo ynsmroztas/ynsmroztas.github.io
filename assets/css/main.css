@@ -78,6 +78,7 @@ h2{font-size:clamp(1.5rem,2.7vw,2.3rem)}
 .hero-side p{color:var(--mute);max-width:32em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px!important}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:var(--yellow);color:var(--ground);font-weight:650;text-decoration:none;border:1px solid var(--yellow)}
+.prose .btn{max-width:100%;overflow-wrap:anywhere}
 .btn:hover{background:var(--text);border-color:var(--text);color:var(--ground)}
 .btn.alt{background:var(--ground);color:var(--text);border-color:var(--x-5A68C9)}
 .btn.alt:hover{background:var(--raise2);border-color:var(--text)}
@@ -277,6 +278,7 @@ figcaption{margin-top:10px;color:var(--mute);font-size:1rem;line-height:1.45}
 .ls-t .big{min-height:3em;max-width:30em}
 .ls-f{margin-top:26px;min-height:250px;border-top:1px solid var(--line)}
 .ls-f li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.ls-f code{display:block;margin-top:3px;padding:0;background:none;border:0;font:400 .84rem/1.5 var(--mono);font-stretch:75%;color:var(--mute);overflow-wrap:anywhere}.ls-f .up code{color:inherit}
 .ls-f b{font-weight:600;color:var(--mute)}
 .ls-f .up{background:var(--yellow);color:var(--ground);padding-inline:14px;margin-inline:-14px;font-weight:600}.ls-f .up b{color:inherit}
 .ls-f .new{animation:open .3s steps(9,end)}
@@ -330,7 +332,11 @@ figcaption{margin-top:10px;color:var(--mute);font-size:1rem;line-height:1.45}
 .as-out li.up small{color:var(--yellow)}
 .as-out li>button:hover span{color:var(--cyan)}
 .as-out li>div{padding:0 0 16px 174px}
-.as-m{margin-top:6px;font:400 .84rem/1.6 var(--mono);font-stretch:75%;color:var(--mute);overflow-wrap:anywhere}
+.as-out li i{grid-column:3;font:400 .84rem/1.6 var(--mono);font-stretch:75%;color:var(--mute);overflow-wrap:anywhere}
+.as-con figure{margin-top:16px}
+.as-shot{overflow-x:auto;border:1px solid var(--line)}
+.as-shot img{width:100%;height:auto}
+.as-shot img[role=button]{cursor:zoom-in}
 .as-more{display:none;margin-top:22px}
 .as-plan.on .as-more{display:block}
 .as-skip{margin-top:18px;color:var(--mute);line-height:1.5}
@@ -424,12 +430,13 @@ dialog::backdrop{background:var(--x-040720-_82)}
   .shot-row,.steps,.mods{grid-template-columns:1fr}
   .as-x{grid-template-columns:1fr 1fr}
   .lens{margin-inline:calc(-1*var(--pad));width:100vw;max-width:none;max-height:none!important;overflow:hidden}
-  .ls{padding-top:12px}.ls-t h2{font-size:1.9rem}.ls-t .big{font-size:1.06rem}.ls-f{margin-top:14px;min-height:200px}.ls-f li{grid-template-columns:76px 1fr;gap:12px;padding:9px 0}
+  .ls{padding-top:12px}.ls-t h2{font-size:1.9rem}.ls-t .big{font-size:1.06rem}.ls-f{margin-top:14px;min-height:200px;display:flex;flex-direction:column-reverse;justify-content:flex-end}.ls-f li{grid-template-columns:84px 1fr;gap:12px;padding:9px 0}
   .ls-c{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1*var(--pad));padding:10px var(--pad);background:var(--ground);border-top:1px solid var(--line)}.ls-c .btn{padding-inline:16px;min-height:44px}.ls-c ol{margin-top:0}.ls-c li button{min-height:30px}
 
   .as-out li>button{grid-template-columns:70px 1fr 16px}
   .as-out li>button::after{grid-area:1/3}
-  .as-out span,.as-out small{grid-column:1/3}
+  .as-out span,.as-out small,.as-out li i{grid-column:1/3}
+  .as-shot img{width:860px;max-width:none}
   .as-out li>div{padding-left:0}
   .as-flow li,.as-flow li+li{grid-template-columns:1fr;gap:2px}
   .phone-row{gap:14px}

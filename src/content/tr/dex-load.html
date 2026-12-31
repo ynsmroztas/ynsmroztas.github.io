@@ -1,0 +1,35 @@
+<h2 id="the-trick">İşin özü</h2>
+      <p>Parçalı APK'lar, özellik modülleri ve “eklentiyi güncelle” yolları aynı yerde biter: baytlar uygulamanın veri klasörüne iner, sonra <code>DexClassLoader</code> / <code>PathClassLoader</code> onları sürece yükler. O dosyaya doğrulanmış bir paket dışında biri yazabiliyorsa (herkesin yazabildiği önbellek, yol denetimi olmayan açma, dışa açık provider'dan üstüne yazma), sonraki soğuk açılış onun kodunu uygulama kimliğiyle çalıştırır.</p>
+      <p>Play tarzı açıcılar, açma hedefi yükleyicinin güvendiği klasörle aynı olunca bu türü yayımladı. Laboratuvar hedefi <code>lab.sample.app</code>. Açıcının adı ve DEX içeriği yok.</p>
+      <svg class="diag" viewBox="0 0 860 260" role="img" aria-label="yükleme yolu">
+        <rect width="860" height="260" fill="#0A103C" rx="18"/>
+        <text x="40" y="48" fill="#FFE45C" class="m" font-size="13">01 yaz</text>
+        <text x="40" y="74" fill="#A3AFE6" class="s" font-size="14">önbellek / açma / indirme</text>
+        <text x="300" y="48" fill="#FFE45C" class="m" font-size="13">02 güven</text>
+        <text x="300" y="74" fill="#A3AFE6" class="s" font-size="14">dosyada imza denetimi yok</text>
+        <text x="560" y="48" fill="#FF7A8F" class="m" font-size="13">03 yükle</text>
+        <text x="560" y="74" fill="#E6EBFF" class="s" font-size="14">DexClassLoader(path)</text>
+        <text x="40" y="140" fill="#54E6FF" class="m" font-size="13">uygulamanın kimliği</text>
+        <text x="40" y="168" fill="#A3AFE6" class="s" font-size="14">kod, izlenen paketin içinde çalışır. RCE türü budur.</text>
+        <text x="40" y="210" fill="#7F8BD0" class="m" font-size="12">açık yazı yol + yükleyicide durur. değiştirme tarifi yok.</text>
+      </svg>
+      <pre class="term"><span class="dim">D</span>  NATIVE &amp; RUNTIME
+<span class="ok">44</span>  JNI / loader observer
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[load]</span> DexClassLoader
+<span class="bad">[load]</span> path under app files — writable after extract
+<span class="dim">[load]</span> no APK signature check on that file
+<span class="dim">[load]</span> bytes not dumped on this page
+
+mitsec@lab.sample.app:</pre>
+      <h2 id="what-androscope-is-allowed-to-say">AndroScope ne söyleyebilir</h2>
+      <p>Çalışma zamanı gözlemcisi yükleyici sınıfını ve yolun yazılabilir bir ağaçta olup olmadığını yazar. Yerine DEX koymaz. Yeniden başlatmadan sonraki kalıcılık, ancak aynı dosya yeniden yükleniyorsa ikinci bir bulgudur; bunu araç gibi değil, iki satır olarak yaz.</p>
+      <div class="call">Tür: imzasız ve yazılabilir yoldan dinamik yükleme. Özellik modülü açma hatalarıyla aynı aile. Bu sitede Play Core paketi yok.</div>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Yalnızca APK'dan veya doğrulanmış parçadan yükle. Açma işleminden sonra önbellekten yükleme.</li>
+        <li>Açman şartsa, yükleyici çalışmadan önce sende olan bir imzayı doğrula.</li>
+        <li>Açma sırasında klasör dışına çıkma kardeş bir hatadır. <code>..</code> görünce reddet.</li>
+        <li>Açılan dosyaları uygulamaya özel yap. Asla herkesin yazabildiği dosya bırakma.</li>
+      </ul>

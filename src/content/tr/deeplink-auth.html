@@ -1,0 +1,36 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code>, <code>.LinkGate</code> ekranını <code>vulnapp://</code> üzerinde, <code>/auth</code> yol önekiyle ve sunucu izin listesi olmadan dışa açmıştı. Ekran adreste metin parçası arıyor, sonra dışa kapalı bir bileşen olan <code>.AuthFlow</code> ekranını başlatıp gelen extra değerlerini olduğu gibi veriyordu.</p>
+      <p>Bulgu budur. Cihazdaki ikinci bir paket kapıya intent gönderip, kapının düzeltmediği alanlarla giriş akışının içine düşebilir. Tür: dışa açık deep link'te CWE-284. Hesap ele geçirme bir zincirdir, bu sayfanın konusu değil.</p>
+      <div class="call">Tür: dışa açık deep link → özel giriş ekranı. AndroScope filtreyi ve aktarımı gördü. İkinci APK burada yok.</div>
+
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <figure class="media-full">
+        <img src="assets/img/deeplink-term.svg" alt="Gizlenmiş deep link gözlemi"/>
+        <figcaption>Yüzey listesi: kapı dışa açık, giriş ekranı kapalı, extra değerleri gizlendi</figcaption>
+      </figure>
+
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[intent]</span> exported: .LinkGate
+<span class="ok">[intent]</span> scheme=vulnapp  host=*  pathPrefix=/auth
+<span class="bad">[intent]</span> host allowlist: none
+<span class="bad">[intent]</span> forwarded → .AuthFlow (not exported)
+<span class="hi">[intent]</span> extra next=[REDACTED]
+
+<span class="dim">no second APK · no token grab</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+
+      <h2 id="why-the-two-checks-fail-together">İki denetim neden birlikte başarısız</h2>
+      <p>Manifest filtresi güvenlik sınırı değil, yönlendiricidir. <code>host="*"</code> ve yol öneki, intent gönderebilen herkesin kapıya ulaşabileceği anlamına gelir.</p>
+      <p>Java tarafı adres metninde parça arıyordu. Parça aramak izin listesi değildir. Sunucu, yol veya sorgu değeri, aranan sözcüğü taşırken giriş ekranının okuyacağı fazladan veriyi de taşıyabilir.</p>
+      <p><code>.AuthFlow</code> ekranının dışa kapalı olması, dışa açık kapı onu saldırganın biçimlendirdiği extra değerleriyle başlatınca işe yaramaz. Özel ekran çağıranına güvenir. Çağıran artık kapıdır.</p>
+
+      <h2 id="impact-class">Etki (tür)</h2>
+      <p>Giriş akışının nereden başlayacağını ve hangi <code>next</code> / <code>redirect</code> / token benzeri extra değerini kullanacağını yönetmek. Tek başına: beklenmeyen gezinme. O akıştaki zayıf bir token işleyici veya açık yönlendirmeyle birleşince: oturum sorunları. Bu sayfa akışa müdahalede duruyor.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Herkese açık olması gereken her şey için doğrulanmış App Link. Özel şema kaynağın kanıtı değildir.</li>
+        <li>Metin parçası değil, kodda tam sunucu ve yol izin listesi.</li>
+        <li>Ham extra değerlerini giriş ekranına aktarma. Ayrıştır, türünü denetle, gerisini at.</li>
+        <li>Kapı yalnızca girişi açmak için varsa, hedefi çağırandan almamalı.</li>
+      </ul>

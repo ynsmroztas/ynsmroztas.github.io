@@ -1,0 +1,75 @@
+<h2 id="01-two-clocks-on-the-same-phone">01 — Aynı telefonda iki saat</h2>
+      <p>Güncel bir sistem iki yama tarihi gösterir. Biri Android Güvenlik Güncellemesi. Diğeri, sistem güncellemesi olmadan Mainline modüllerini yenileyen Google Play Sistem Güncellemesi. Android 9'dan beri varsayılan Java TLS sağlayıcısı olan, altında BoringSSL çalışan Conscrypt ikinci akışta yaşar. Derleme numarasının geri kalanı dururken CA listesi değişebilir.</p>
+      <svg class="diag" viewBox="0 0 860 240" role="img" aria-label="ASU ve GPSU">
+        <rect width="860" height="240" fill="#0A103C" rx="18"/>
+        <rect x="40" y="48" width="360" height="144" rx="14" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="60" y="88" fill="#54E6FF" class="m" font-size="13">ASU</text>
+        <text x="60" y="118" fill="#E6EBFF" class="s" font-size="16">Android Güvenlik Güncellemesi</text>
+        <text x="60" y="148" fill="#A3AFE6" class="s" font-size="13">sistem imajı · yavaş saat</text>
+        <rect x="460" y="48" width="360" height="144" rx="14" fill="#131C60" stroke="#54E6FF"/>
+        <text x="480" y="88" fill="#54E6FF" class="m" font-size="13">GPSU</text>
+        <text x="480" y="118" fill="#E6EBFF" class="s" font-size="16">Play Sistem Güncellemesi</text>
+        <text x="480" y="148" fill="#A3AFE6" class="s" font-size="13">Mainline APEX · Conscrypt</text>
+      </svg>
+
+      <h2 id="02-two-stores-one-winner">02 — İki depo, tek kazanan</h2>
+      <p>Klasik araya girme tek bir kök listesi varsayardı: <code>/system/etc/security/cacerts</code> ve uygulamanın kabul ettiği kullanıcı deposu. Android 14'ten itibaren Conscrypt APEX kendi <code>cacerts</code> klasörünü getiriyor. O klasör varsa kazanan odur. Yalnızca eski yolda duran bir kullanıcı sertifikasını, sürecin gerçekten kurduğu TrustManager görmez.</p>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="depo önceliği">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <rect x="40" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="56" y="78" fill="#A3AFE6" class="m" font-size="12">kullanıcı CA</text>
+        <text x="56" y="102" fill="#7F8BD0" class="s" font-size="13">ayarlar · kullanıcı deposu</text>
+        <rect x="310" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="326" y="78" fill="#A3AFE6" class="m" font-size="12">/system/.../cacerts</text>
+        <text x="326" y="102" fill="#7F8BD0" class="s" font-size="13">sistem kökleri</text>
+        <rect x="580" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="596" y="78" fill="#54E6FF" class="m" font-size="12">apex conscrypt</text>
+        <text x="596" y="102" fill="#E6EBFF" class="s" font-size="13">varsa kazanır</text>
+        <text x="40" y="190" fill="#FFE45C" class="m" font-size="13">sürecin TrustManager'ı</text>
+        <text x="40" y="220" fill="#A3AFE6" class="s" font-size="14">önce APEX listesini yükler. her uygulamanın /apex bağlaması ayrı. komşu süreçler değişikliğini görmez.</text>
+      </svg>
+
+      <h2 id="03-why-the-lab-session-looks-empty">03 — Laboratuvar oturumu neden boş görünür</h2>
+      <p>Kullanıcı CA'sı kurdun. Laboratuvar kopyasında Network Security Config kullanıcı CA'larına izin de veriyor. El sıkışma yine başarısız. İzinli laboratuvar sürecinde AndroScope trafik ve savunma modülleri tek önemli soruyu yanıtlar: hangi sağlayıcı, hangi depo yolu, hangi NSC ayarı. Bağlama aracı yayımlamazlar.</p>
+      <pre class="term"><span class="dim">C</span>  TRAFFIC & SECRETS
+<span class="ok">35</span>  Request intelligence           <span class="hi">★</span>
+<span class="dim">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer           <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[tls]</span> provider: Conscrypt
+<span class="ok">[tls]</span> store class: APEX cacerts present
+<span class="bad">[tls]</span> user CA: installed, not in the loaded list
+<span class="dim">[tls]</span> NSC user-ca flag: on — still not the APEX bag
+<span class="dim">[nsc]</span> cleartext: off · domain pin: none
+
+mitsec@lab.sample.app:</pre>
+
+      <h2 id="04-walk-the-class-on-the-lab-build">04 — Laboratuvar kopyasında adım adım</h2>
+      <div class="steps">
+        <article><b>1 · Bağlan</b><p>İzinli laboratuvar kopyası. Trafik modülü + TLS gözlemcisi. İkinci bir Play uygulaması yok. Başka kimlik yok.</p></article>
+        <article><b>2 · Sağlayıcıyı bul</b><p>Varsayılan SSLContext sağlayıcısını yazdır. Conscrypt ise güncel sistemlerde APEX yolu devrededir.</p></article>
+        <article><b>3 · Depoyu bul</b><p>Süreç APEX cacerts listesini görüyor mu? Görüyorsa el sıkışma o listeyi kullanır. Kullanıcı deposu seyircidir.</p></article>
+        <article><b>4 · NSC'yi oku</b><p>networkSecurityConfig kullanıcı CA'larına izin verip yine de APEX listesine kaybedebilir. İki olguyu da yaz. Birbirine karıştırma.</p></article>
+        <article><b>5 · Bir isteği izle</b><p>Giriş veya eşitleme başlat. İstek analizi hatanın türünü yazar: pin, bilinmeyen CA veya süresi dolmuş. Boş kayıt, henüz TLS'e uğramadığını gösterir.</p></article>
+        <article><b>6 · Dur</b><p>Açık yazı deponun kimliğinde biter. Üstüne bağlama, rbind, zygote yeniden bağlama ve modül adları bu sayfada yok.</p></article>
+      </div>
+
+      <h2 id="05-older-images-same-idea">05 — Eski sistemlerde aynı fikir</h2>
+      <p>Mainline, güncellenebilir CA listesini Play Sistem Güncellemeleriyle 11–13 sürümlerine de taşıdı. Java tarafı 14 altındaki birçok sürümde yine <code>/system</code> yoluna dönüyordu. “Sertifikayı /system'e kopyaladım” ifadesini eksik kanıt say. Sürece sor. AndroScope, dışarıdaki bağlamanın iddiasını değil, sürecin yüklediğini yazar.</p>
+
+      <h2 id="06-what-this-is-not">06 — Bu ne değil</h2>
+      <ul>
+        <li>Magisk / KernelSU tarif kitabı değil.</li>
+        <li>Her şeye güvenen bir SSLSocketFactory değil.</li>
+        <li>Depo değişti diye pinning, RASP veya Integrity'nin düşeceğine dair söz değil.</li>
+        <li>Canlı bir müşteri hakkında rapor değil. Örnek hedef <code>lab.sample.app</code>.</li>
+      </ul>
+      <div class="call">AndroScope sağlayıcıyı, depo türünü ve NSC'yi yazar. Yeniden bağlama tarifini bu sitede vermez.</div>
+
+      <h2 id="fix-on-the-app-side">Uygulama tarafında çözüm</h2>
+      <ul>
+        <li>“Kullanıcı CA'sına izin var” ifadesini “güveni biz yönetiyoruz” sayma. Neyi amaçlıyorsan onu NSC'de veya gerçekten çağırdığın katmanda sabitle.</li>
+        <li>Pin kullanıyorsan sahibi olduğun uç veya ara sertifikayı sabitle. Depo değişince bağlantı reddedilmeli.</li>
+        <li>Test tarafında depo yolunu kanıt paketine yaz. “Proxy sertifikası kuruldu” bir bulgu değildir.</li>
+      </ul>

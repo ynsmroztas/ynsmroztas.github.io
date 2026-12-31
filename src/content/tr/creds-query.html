@@ -1,0 +1,43 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.labnet.console</code> girişi <code>POST</code> ile gönderiyordu, ama <code>email</code> değerini ve düz metin şifreyi sorgu satırına koyuyordu. TLS açıktı. Gizli bilgi yine de kayıtlara ve üçüncü taraf hata SDK'sının izine düştü.</p>
+      <div class="call">Tür: adres sorgusunda gizli bilgi. AndroScope bunu TLS'ten önce RN köprüsünde gördü. Çözüm: alanları POST gövdesine taşı.</div>
+
+      <h2 id="lab-frames">Laboratuvar görüntüleri</h2>
+      <p>Cihaz kayıtlarından yeniden çizildi. Düzen aynı: durum çubuğu, sarı RN satırları, keychain bölümü, ekran klavyesi. Hesap ve üretici sunucusu değiştirildi.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/img/creds-bridge.svg" alt="Gizlenmiş AndroScope köprü kaydı"/>
+          <figcaption>1. görüntü: Sentry izi + keychain, şifre gizlendi</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/creds-url.svg" alt="Gizlenmiş giriş adresi kaydı"/>
+          <figcaption>2. görüntü: password=[REDACTED] taşıyan POST giriş adresi</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="dim">[RN-native]</span> NetworkingModule
+  POST  https://login.labnet.example/session/login<span class="bad">?email=lab.user%40example.com&password=[REDACTED]</span>
+
+<span class="dim">[RN-native]</span> error-sdk.Breadcrumb
+  url=…/session/login<span class="bad">?email=…&password=[REDACTED]</span>
+
+<span class="ok">[keychain]</span> setGenericPassword
+  arg0=lab.user@example.com
+  arg2=<span class="bad">[REDACTED]</span>
+
+mitsec@com.labnet.console:</pre>
+
+      <h2 id="why-the-url-is-the-wrong-place">Adres neden yanlış yer</h2>
+      <p>İstek zaten JSON içerik türünü bildiriyordu. Gövde kullanılmamıştı. Sorgu satırları erişim kayıtlarına, WAF olaylarına ve HTTP izlerine kopyalanır.</p>
+      <h2 id="two-consumers">İki alıcı</h2>
+      <ol>
+        <li>Hata izleme SDK'sının izindeki <code>url</code> alanı ham giriş adresini tutuyordu.</li>
+        <li>Çerez yardımcısı da aynı adresi aldı.</li>
+      </ol>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>email, password ve remember_user alanlarını POST gövdesine taşı.</li>
+        <li>Hata SDK'sında giriş yolunu temizle.</li>
+        <li>Bu değeri saklamış eski adres kayıtlarını sil.</li>
+      </ul>

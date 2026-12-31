@@ -1,0 +1,37 @@
+<h2 id="the-trick">İşin özü</h2>
+      <p><code>addJavascriptInterface</code>, <code>window</code> üzerine bir Java nesnesi koyar. Kendi paketlediğin bir dosya için sorun değildir. Aynı WebView sonradan sabitlemediğin bir adresi yüklerse RCE biçimini alır: yönlendirme, yardım merkezindeki açık yönlendirme, izinle gelen <code>file://</code> veya belgeyi belirleyen bir deep link.</p>
+      <p>Laboratuvar uygulaması <code>lab.sample.app</code>, portal WebView'ine <code>Android</code> nesnesini kaydetti. Ekran ayrıca <code>loadUrl</code> değerine dönüşen bir extra kabul ediyordu. Google uygulaması WebView notlarıyla aynı aile: arayüz, amaçladığın kaynaktan daha uzun yaşıyor.</p>
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="köprü ve kaynak">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="52" y="76" fill="#A3AFE6" class="m" font-size="13">WebView</text>
+        <text x="52" y="98" fill="#7F8BD0" class="s" font-size="13">tek süreç</text>
+        <rect x="310" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="326" y="76" fill="#54E6FF" class="m" font-size="13">@JavascriptInterface</text>
+        <text x="326" y="98" fill="#A3AFE6" class="s" font-size="13">Java metotları</text>
+        <rect x="584" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="600" y="76" fill="#FF7A8F" class="m" font-size="13">belge</text>
+        <text x="600" y="98" fill="#E6EBFF" class="s" font-size="13">izin listesinde yok</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">boşluk</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">arayüz, kaynak bilinmeden bağlanıyor. loadUrl değeri sonra geliyor.</text>
+      </svg>
+      <pre class="term"><span class="dim">B</span>  APP ATTACK SURFACE
+<span class="ok">33</span>  WebView bridge deep-dive        <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[wv]</span> addJavascriptInterface name=Android
+<span class="bad">[wv]</span> loadUrl from activity extra
+<span class="dim">[wv]</span> no host allowlist on that WebView
+<span class="dim">[wv]</span> method list not printed here
+
+mitsec@lab.sample.app:</pre>
+      <h2 id="what-androscope-is-allowed-to-say">AndroScope ne söyleyebilir</h2>
+      <p>33. modül arayüzün adını ve belge adresini saldırganın etkileyip etkilemediğini listeler. Java metot imzalarını veya JS parçası yazmaz. Bir metot dosyalara, intent'lere veya eval benzeri API'lere ulaşıyorsa bunu çağrı sırası olarak değil, etki türü olarak yaz.</p>
+      <div class="call">Tür: yetkili köprü + sabitlenmemiş belge. Nesne kod başlatabiliyor veya depoya yazabiliyorsa bu uygulama içi RCE'dir. Bu sayfada arayüz dökümü yok.</div>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Arayüzü yalnızca adres izin listende olduktan sonra bağla.</li>
+        <li><code>loadUrl</code> değerini extra'dan, deep link'ten veya sabitlemediğin bir yönlendirmeden alma.</li>
+        <li>WebView'leri ayır: biri kendi sayfaların, biri geri kalan her şey için; ikincisinde köprü olmasın.</li>
+        <li>API 17 ve üstünde annotation zorunlu. Bu bir kaynak denetimi değildir.</li>
+      </ul>

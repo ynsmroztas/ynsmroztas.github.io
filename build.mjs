@@ -63,6 +63,7 @@ function cover(slug, kind) {
 for (const t of Object.keys(themes)) for (const d of ['maps', 'img']) fs.mkdirSync(`assets/t/${t}/${d}`, { recursive: true });
 cases.forEach((c) => cover(c.slug, c.surface));
 for (const t of Object.keys(themes)) for (const d of ['maps', 'img']) fs.mkdirSync(`assets/t/${t}/${d}`, { recursive: true });
+for (const f of fs.readdirSync('src/img').filter((x) => x.startsWith('console-'))) fs.copyFileSync('src/img/' + f, 'assets/img/' + f);
 for (const f of fs.readdirSync('src/img').filter((x) => x.endsWith('.svg'))) {
   if (f === 'icon.svg') { fs.writeFileSync('assets/img/icon.svg', recolour(read('src/img/icon.svg'), 'carbon')); continue; }
   for (const t of Object.keys(themes)) fs.writeFileSync(`assets/t/${t}/img/${f}`, f.startsWith('wallet-home') || f.startsWith('wallet-splash') ? read('src/img/' + f) : recolour(read('src/img/' + f), t));
@@ -80,7 +81,7 @@ const NAV = [['index', 'Home'], ['androscope', 'AndroScope'], ['tools', 'Tools']
 const href = (p) => (p === 'index' ? './' : p + '.html');
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'";
 /* ---------- Turkish pages: the finished English page, with every text looked up in src/tr.mjs ---------- */
-const TRPAGES = ['index', 'androscope', 'tools', 'writeups', 'research', 'live-session'], missing = new Map();
+const TRPAGES = ['index', 'androscope', 'tools', 'writeups', 'research', 'live-session', ...cases.filter((c) => c.slug !== 'androscope').map((c) => c.slug)], missing = new Map();
 const MON = { Jan: 'Oca', Feb: 'Şub', Mar: 'Mar', Apr: 'Nis', May: 'May', Jun: 'Haz', Jul: 'Tem', Aug: 'Ağu', Sep: 'Eyl', Sept: 'Eyl', Oct: 'Eki', Nov: 'Kas', Dec: 'Ara' };
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 function say(raw, where) {
@@ -88,20 +89,24 @@ function say(raw, where) {
   let o = TR.text[s];
   if (o === undefined) { const d = s.match(/^(\d{1,2}) (\w{3,4}) (\d{4})$/); if (d && MON[d[2]]) o = `${d[1]} ${MON[d[2]]} ${d[3]}`; }
   if (o === undefined) for (const [re, to] of TR.rules) if (re.test(s)) { o = s.replace(re, to); break; }
-  if (o === undefined && s.startsWith('What a result looks like: ') && TR.text[s.slice(26)]) o = 'Sonuç şöyle görünür: ' + TR.text[s.slice(26)];
+  if (o === undefined && s.startsWith('What a result looks like: ')) { const x = TR.text[s[26].toUpperCase() + s.slice(27)]; if (x) o = 'Sonuç şöyle görünür: ' + (/^(\p{Lu}{2}|Keystore|WebView|React)/u.test(x) ? x : x[0].toLocaleLowerCase('tr') + x.slice(1)); }
   if (o === undefined && /[.] /.test(s) && s.length > 120) { const p = s.split(/(?<=[.]) /).join('\u0004').split('\u0004'), q = []; for (let i = 0; i < p.length;) { let n = p.length, hit; for (; n > i; n--) { const x = p.slice(i, n).join(' '); hit = TR.text[x] ?? (TR.text[x.replace(/[.]$/, '')] && TR.text[x.replace(/[.]$/, '')] + '.') ?? undefined; if (hit) break; } if (!hit) { q.length = 0; break; } q.push(hit); i = n; } if (q.length) o = q.join(' '); }
   if (o === undefined) { if (!TR.keep.some((k) => (k instanceof RegExp ? k.test(s) : k === s))) missing.set(s, where); return raw; }
   return raw.replace(s, () => o);
 }
-const sayDeep = (v, w) => (typeof v === 'string' ? say(v, w) : Array.isArray(v) ? v.map((x) => sayDeep(x, w)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ['id', 'need', 'k'].includes(k) ? x : sayDeep(x, w)])) : v);
+const sayDeep = (v, w) => (typeof v === 'string' ? say(v, w) : Array.isArray(v) ? v.map((x) => sayDeep(x, w)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ['id', 'd', 'r', 'k'].includes(k) ? x : sayDeep(x, w)])) : v);
+// text that is already Turkish, or stays as it is, passes through say() untouched
+const done = (s) => `\u0005${s}\u0006`;
 function turkish(html, file) {
   const own = [];
+  html = html.replace(/\u0005([\s\S]*?)\u0006/g, (_, s) => { own.push(s); return `\u0001${own.length - 1}\u0002`; });
   html = html.replace(/<article class="x-p[\s\S]*?<\/article>|<span class="repo-d"[\s\S]*?<\/span>|<noscript><style[\s\S]*?<\/noscript>/g, (m) => {
     if (m.startsWith('<article')) m = m.replace(/(<p class="x-d">)([\s\S]*?)(<\/p>)|(<p class="x-f">)([\s\S]*?)(<\/p>)/g, (q) => q.replace(/>([^<>]+)</g, (_, s) => '>' + say(s, file) + '<')).replace('class="x-t"', 'class="x-t" lang="en"');
     if (m.startsWith('<span')) m = m.replace('>Read the writeup<', '>Yazıyı oku<');
     own.push(m); return `\u0001${own.length - 1}\u0002`;
   });
   for (const [a, z] of TR.html) if (html.includes(a)) { own.push(z); html = html.split(a).join(`\u0001${own.length - 1}\u0002`); }
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (m) => { own.push(m); return `\u0001${own.length - 1}\u0002`; });
   html = html.replace(/<script type="application\/json"([^>]*)>([\s\S]*?)<\/script>/g, (m, a, j) => { own.push(/core-lion/.test(a) ? m : `<script type="application/json"${a}>${JSON.stringify(sayDeep(JSON.parse(j), file)).replace(/</g, '\\u003c')}</script>`); return `\u0001${own.length - 1}\u0002`; });
   html = html.replace(/>([^<>\u0001\u0002]+)</g, (_, s) => '>' + esc(say(unesc(s), file)).replace(/&quot;/g, '"') + '<');
   html = html.replace(/ (aria-label|placeholder|alt|data-d|title)="([^"]+)"/g, (_, k, s) => ` ${k}="${esc(say(unesc(s), file))}"`).replace(/(<meta (?:name|property)="(?:description|og:title|og:description)" content=")([^"]+)"/g, (_, k, s) => k + esc(say(unesc(s), file)) + '"');
@@ -111,12 +116,12 @@ function turkish(html, file) {
     .replace(/href="([\w-]+)\.html(#[\w-]+)?"/g, (m, p, h = '') => (TRPAGES.includes(p) ? `href="tr/${p}.html${h}"` : m)).replace(/href="\.\/"/g, 'href="tr/"').replace(/href="#([\w-]+)"/g, `href="${here}#$1"`)
     .replace('<script src="' + v('assets/js/main.js'), '<script src="' + v('assets/js/tr.js') + '" defer></script>\n<script src="' + v('assets/js/main.js'));
 }
-function page({ file, title, desc, active, main, scripts = [], og = 'default', ld, article }) {
+function page({ file, title, desc, active, main, scripts = [], og = 'default', ld, article, tr }) {
   const url = site.url + '/' + (file === 'index' ? '' : file + '.html');
   const nav = NAV.map(([p, l], i) => `<a href="${href(p)}"${active === p ? ' aria-current="page"' : ''}>${l}<kbd>${i + 1}</kbd></a>`).join('');
   const two = TRPAGES.includes(file), path = file === 'index' ? '' : file + '.html', alt = two ? `<link rel="alternate" hreflang="en" href="${site.url}/${path}">\n<link rel="alternate" hreflang="tr" href="${site.url}/tr/${path}">\n` : '';
   const lang = (to) => `<a class="lang" href="${to === 'tr' ? `tr/${two ? path : 'writeups.html'}` : path || './'}" hreflang="${to}" lang="${to}" title="${to === 'tr' ? 'Türkçe' : 'English'}">${to.toUpperCase()}</a>`;
-  const html = `<!doctype html>
+  const draw = ({ title, desc, main, ld }) => `<!doctype html>
 <html lang="en" data-page="${file}">
 <head>
 <meta charset="utf-8">
@@ -175,10 +180,11 @@ ${scripts.map((s) => `<script src="${v(s)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
+  const html = draw({ title, desc, main, ld });
   fs.writeFileSync(file + '.html', html);
   if (!two) return;
   fs.mkdirSync('tr', { recursive: true });
-  fs.writeFileSync('tr/' + file + '.html', turkish(html.replace(lang('tr'), '\u0003'), file).replace('\u0003', lang('en')).replaceAll(url + '">', `${site.url}/tr/${path}">`).replace(alt.trim().replaceAll(url + '">', `${site.url}/tr/${path}">`), alt.trim()));
+  fs.writeFileSync('tr/' + file + '.html', turkish((tr ? draw(tr) : html).replace(lang('tr'), '\u0003'), file).replace('\u0003', lang('en')).replaceAll(url + '">', `${site.url}/tr/${path}">`).replace(alt.trim().replaceAll(url + '">', `${site.url}/tr/${path}">`), alt.trim()));
 }
 
 /* ---------- shared pieces ---------- */
@@ -292,9 +298,9 @@ function dims(src) {
   if (src.endsWith('.svg')) { const s = read(src), m = s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); if (m) return [m[1], m[2]]; }
   return { 'assets/t/carbon/img/hud.webp': [784, 1168], 'assets/t/carbon/img/pipeline.webp': [1168, 784], 'assets/t/carbon/img/surface.webp': [1168, 784] }[src] || [];
 }
-function prose(slug) {
+function prose(slug, src = body[slug]) {
   const toc = [];
-  let h = body[slug].replace(/assets\/img\/(hud|pipeline|surface)\.jpg/g, 'assets/t/carbon/img/$1.webp').replace(/assets\/img\/([\w-]+\.svg)/g, 'assets/t/carbon/img/$1');
+  let h = src.replace(/assets\/img\/(hud|pipeline|surface)\.jpg/g, 'assets/t/carbon/img/$1.webp').replace(/assets\/img\/([\w-]+\.svg)/g, 'assets/t/carbon/img/$1');
   h = h.replace(/<img src="([^"]+)"([^>]*?)\/?>/g, (_, s, r) => { const [w, y] = dims(s); return `<img src="${s}"${r.trimEnd()}${w ? ` width="${w}" height="${y}"` : ''} loading="lazy">`; });
   h = h.replace(/<h2(?: id="([^"]+)")?>([\s\S]*?)<\/h2>/g, (_, id, t) => {
     const text = plain(t); id = id || text.toLowerCase().replace(/&\w+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -303,7 +309,7 @@ function prose(slug) {
   h = h.replace(/<table( class="\w+")?>/g, '<div class="tbl"><table$1>').replace(/<\/table>/g, '</table></div>');
   return { h: tokenise(h), toc };
 }
-function facts(c) {
+function facts(c, d = (x) => x) {
   const f = [['Published', `<time datetime="${c.date}">${day(c.date)}</time>`], ['Surface', SURFACE[c.surface]]];
   if (c.cve) f.push(['CVE', c.cve]);
   for (const x of c.facts) {
@@ -318,7 +324,7 @@ function facts(c) {
   const seen = f.map((y) => y[1]);
   const tags = c.tags.filter((t) => !seen.includes(t));
   if (tags.length) f.push(['Tags', tags.map(esc).join(', ')]);
-  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${['Published', 'Surface', 'Test account'].includes(a) ? b : d(b)}</dd></div>`).join('')}</dl>`;
 }
 const stepsHtml = (c) => (c.steps.length ? `<ol class="steps4">${c.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join('')}</ol>` : '');
 const sign = (c) => { const p = c.signoff.split('·').map((s) => s.trim()).slice(2).filter((s) => !s.includes('@')).map((s) => s.toLowerCase()); return `<p class="sign">${site.name}, mitsec.${p.length ? ' ' + p.map((s) => s[0].toUpperCase() + s.slice(1) + '.').join(' ') : ''}</p>`; };
@@ -336,24 +342,32 @@ function lensed(slug) {
 `;
 }
 const wire = cases.filter((c) => c.slug !== 'androscope');
+// a Turkish body has to carry the same code, links and headings as the English one
+const META = JSON.parse(read('src/content/tr/meta.json'));
+function same(slug, a, z) {
+  const parts = (h) => [/<pre[\s\S]*?<\/pre>/g, /<code>[\s\S]*?<\/code>/g, /href="[^"]*"/g, /src="[^"]*"/g, /CVE-\d+-\d+/g].map((re) => (h.match(re) || []).sort().join('\n'));
+  const x = parts(a), y = parts(z); x.forEach((s, i) => { if (s !== y[i]) { console.error('src/content/tr/' + slug + '.html differs from the English text in ' + ['pre', 'code', 'links', 'images', 'CVE numbers'][i]); process.exitCode = 1; } });
+}
 wire.forEach((c, i) => {
-  const { h, toc } = prose(c.slug), p = wire[i - 1], n = wire[i + 1];
-  page({
-    file: c.slug, active: 'writeups', article: true, og: c.slug, title: `${c.h1} | mitsec`, desc: c.desc, scripts: LENSED[c.slug] ? ['assets/js/lens.js'] : [],
-    ld: { '@context': 'https://schema.org', '@type': 'TechArticle', headline: c.h1, description: c.desc, datePublished: c.date, author: { '@type': 'Person', name: site.name, url: site.url }, image: `${site.url}/assets/og/${c.slug}.png` },
-    main: `<article class="note">
+  const p = wire[i - 1], n = wire[i + 1], m = META[c.slug], own = read(`src/content/tr/${c.slug}.html`); same(c.slug, body[c.slug], own);
+  const ld = (x, u) => ({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: x.h1, description: x.desc, inLanguage: u ? 'tr' : 'en', datePublished: c.date, author: { '@type': 'Person', name: site.name, url: site.url }, image: `${site.url}/assets/og/${c.slug}.png` });
+  const main = (x, { h, toc }, d) => `<article class="note">
 <header class="note-h">
-  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>${esc(c.h1)}</h1><p class="big">${c.lead}</p></div>
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>${d(esc(x.h1))}</h1><p class="big">${d(x.lead)}</p></div>
   ${map(c.slug, 'big')}
 </header>
-${facts(c)}
-${stepsHtml(c)}
-${lensed(c.slug)}<div class="note-b">${tocHtml(toc)}<div class="prose">
-${h}
+${facts(c, d)}
+${d(stepsHtml(x))}
+${lensed(c.slug)}<div class="note-b">${d(tocHtml(toc)).replace('On this page', d === done ? 'Bu sayfada' : 'On this page')}<div class="prose">
+${d(h)}
 ${sign(c)}
 </div></div>
 <nav class="pn" aria-label="More writeups">${p ? `<a href="${p.slug}.html" rel="prev"><span>Previous</span>${esc(p.title)}</a>` : '<span></span>'}${n ? `<a class="n" href="${n.slug}.html" rel="next"><span>Next</span>${esc(n.title)}</a>` : `<a class="n" href="androscope.html"><span>Next</span>AndroScope</a>`}</nav>
-</article>`,
+</article>`;
+  page({
+    file: c.slug, active: 'writeups', article: true, og: c.slug, title: `${c.h1} | mitsec`, desc: c.desc, scripts: LENSED[c.slug] ? ['assets/js/lens.js'] : [], ld: ld(c),
+    main: main(c, prose(c.slug), (s) => s),
+    tr: { title: done(`${m.h1} | mitsec`), desc: done(m.desc), main: main({ steps: [], ...m }, prose(c.slug, own), done), ld: ld(m, 1) },
   });
 });
 
@@ -362,11 +376,12 @@ const inert = (id, o) => `<script type="application/json" id="${id}">${JSON.stri
 {
   const c = bySlug.androscope, { h, toc } = prose('androscope');
   const VER = '12.9.66', plan = JSON.parse(read('src/androscope/plan.json'));
-  const TRACKS = ['Ground', 'Doors', 'Login', 'Traffic', 'Code', 'Depth'], PRI = ['Critical', 'High', 'Medium', 'Low', 'Skip'];
+  const MODS = new Set(plan.steps.flatMap((s) => s.m)).size, TRACKS = ['Ground', 'Doors', 'Login', 'Traffic', 'Code', 'Depth'], PRI = ['Critical', 'High', 'Medium', 'Low', 'Skip'];
   const FW = ['Kotlin or Java', 'React Native', 'Flutter', '.NET MAUI'];
-  const TRAITS = { scheme: 'Custom link scheme', links: 'Web links', provider: 'Open provider', receiver: 'Open receiver', push: 'Push messages', native: 'Native libraries', biometric: 'Fingerprint prompt', passkey: 'Passkeys', defense: 'Tamper protection', sdk: 'SDK entry points', media: 'Media decoder', model: 'Generative AI', api37: 'Android 17 target' };
-  const ON = ['scheme', 'links', 'provider', 'push'], act = (k) => ON.includes(k) || k === 'fw0';
-  const now = plan.steps.map((s) => { let x = s.need.length && !s.need.some(act) ? [4, ''] : s.b; if (x[0] < 4) for (const k in s.on) if (act(k) && s.on[k][0] <= x[0]) x = s.on[k]; return { ...s, p: x[0], why: x[1] }; }).sort((a, b) => a.p - b.p || a.k - b.k || (a.id < b.id ? -1 : 1));
+  const TRAITS = { scheme: 'Custom link scheme', links: 'Web links', provider: 'Exported provider', receiver: 'Exported receiver', push: 'Push messages', native: 'Native libraries', tabs: 'Custom Tabs', webkit: 'WebView origin rules', passkey: 'Passkeys', biometric: 'Fingerprint prompt', defense: 'Tamper protection', sdk: 'SDK entry points', lottie: 'Lottie animations', media: 'Bundled FFmpeg', model: 'Generative AI', api37: 'Targets Android 17' };
+  const ON = ['scheme', 'links', 'provider', 'push'];
+  const now = plan.steps.map((s) => { const [p, why] = s.v[s.r[s.d.map((k) => (k === 'fw' ? 0 : +ON.includes(k))).join('')]]; return { ...s, p, why }; }).sort((a, b) => a.p - b.p || a.k - b.k || (a.id < b.id ? -1 : 1));
+  const SHOTS = [['live', 'Live flow', 'The session as it happens. When something changes the plan, the step and the reason appear on the right.'], ['plan', 'Plan', 'Every step with its priority, the reason for this app, its modules, and what to look for.'], ['http', 'HTTP history', 'Requests seen from inside the app. Marked when they carry a token or follow a read from storage.']];
   const FLOW = [
     ['Patch', 'The agent goes into an authorized lab copy, so the phone stays stock. Split bundles are merged into one app first.'],
     ['Map', 'Framework, open doors, links, libraries and protections. If something cannot be read, it says so instead of showing zero.'],
@@ -389,7 +404,7 @@ const inert = (id, o) => `<script type="application/json" id="${id}">${JSON.stri
   <ol>${FLOW.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
 </section>
 <section class="sec as-plan" id="plan" data-plan>
-  <div class="sec-h"><h2>Describe an app, get its plan</h2><p>A small model with ${plan.steps.length} checks, made for this page. The real planner stays private.</p></div>
+  <div class="sec-h"><h2>Describe an app, get its plan</h2><p>${plan.steps.length} steps and ${MODS} modules, with the priorities of version ${VER}. The code behind them stays private.</p></div>
   <div class="as-g">
     <div class="as-app">
       <fieldset><legend>Built with</legend><div class="chips">${FW.map((t, i) => `<button type="button" data-fw="${i}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div></fieldset>
@@ -400,14 +415,19 @@ const inert = (id, o) => `<script type="application/json" id="${id}">${JSON.stri
     <div class="as-out">
       <p class="as-sum" aria-live="polite" data-sum></p>
       <div class="as-strip" aria-hidden="true" data-strip style="--n:${plan.steps.length}"></div>
-      <ol data-steps>${now.map((s, n) => `<li data-id="${s.id}" data-p="${s.p}"${s.p === 4 || n > 11 ? ' hidden' : ''}><button type="button" aria-expanded="false"><b>${PRI[s.p]}</b><em>${TRACKS[s.k]}</em><span>${esc(s.t)}</span><small>${esc(s.why)}</small></button><div hidden><p>What a result looks like: ${esc(s.l[0].toLowerCase() + s.l.slice(1))}</p></div></li>`).join('')}</ol>
+      <ol data-steps>${now.map((s, n) => `<li data-id="${s.id}" data-p="${s.p}"${s.p === 4 || n > 11 ? ' hidden' : ''}><button type="button" aria-expanded="false"><b>${PRI[s.p]}</b><em>${TRACKS[s.k]}</em><span>${esc(s.t)}</span><small>${esc(s.why)}</small><i>${s.m.join(', ')}</i></button><div hidden><p>What a result looks like: ${esc(s.l[0].toLowerCase() + s.l.slice(1))}</p></div></li>`).join('')}</ol>
       <noscript><style>[data-steps] li[hidden]:not([data-p="4"]){display:block}</style></noscript>
-      <p class="as-more"><button type="button" class="btn alt" data-more>Show every check</button></p>
+      <p class="as-more"><button type="button" class="btn alt" data-more>Show every step</button></p>
       <p class="as-skip" data-skip></p>
     </div>
   </div>
 </section>
-${inert('plan-data', { plan: plan.steps.map(({ id, k, b, on, need }) => ({ id, k, b, on, need })), events: plan.events })}
+<section class="sec as-con" data-shots>
+  <div class="sec-h"><h2>The console</h2><p>Real screens from version ${VER}, fed with an invented lab app.</p></div>
+  <div class="chips" role="group" aria-label="Console screen">${SHOTS.map(([k, t, d], i) => `<button type="button" data-shot="${k}" data-d="${esc(d)}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
+  <figure><div class="as-shot" tabindex="0" role="region" aria-label="Console screenshot, scrolls sideways on small screens"><img src="${v('assets/img/console-live.webp')}" width="2304" height="1440" alt="AndroScope web console" loading="lazy"></div><figcaption data-cap>${SHOTS[0][2]}</figcaption></figure>
+</section>
+${inert('plan-data', { plan: plan.steps.map(({ id, k, d, v, r }) => ({ id, k, d, v, r })), events: plan.events })}
 <article class="note"><div class="note-b">${tocHtml(toc)}<div class="prose">
 ${h}
 ${sign(c)}
@@ -425,7 +445,7 @@ ${sign(c)}
       <p class="ls-n" data-n>1 of ${SESSION.length}</p>
       <h2 data-h>${SESSION[0][0]}</h2>
       <p class="big" data-p>${SESSION[0][1]}</p>
-      <ol class="ls-f" data-feed aria-live="polite" aria-label="What the agent sees">${SESSION[0][3].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+      <ol class="ls-f" data-feed aria-live="polite" aria-label="What the agent sees">${SESSION[0][3].map(([a, b, , , , m]) => `<li><b>${a}</b><span>${b}${m ? `<code>${m}</code>` : ''}</span></li>`).join('')}</ol>
     </div>
   </div>
   <div class="ls-c"><button type="button" class="btn" data-play>Play</button><button type="button" class="btn alt" data-prev>Back</button><button type="button" class="btn alt" data-next>Next</button>

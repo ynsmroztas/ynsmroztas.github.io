@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr" data-page="keycloak-reset">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Şifre sıfırlamada hesap ele geçirme | mitsec</title>
+<meta name="description" content="CVE-2026-18963 saha notu. Keycloak şifre sıfırlama. Bağlanmamış seçici ve doğrulanmamış e-posta adımı. Yalnızca açık türü.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/keycloak-reset.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/keycloak-reset.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/keycloak-reset.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Şifre sıfırlamada hesap ele geçirme | mitsec">
+<meta property="og:description" content="CVE-2026-18963 saha notu. Keycloak şifre sıfırlama. Bağlanmamış seçici ve doğrulanmamış e-posta adımı. Yalnızca açık türü.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/keycloak-reset.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/keycloak-reset.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Şifre sıfırlamada hesap ele geçirme","description":"CVE-2026-18963 saha notu. Keycloak şifre sıfırlama. Bağlanmamış seçici ve doğrulanmamış e-posta adımı. Yalnızca açık türü.","inLanguage":"tr","datePublished":"2026-09-06","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/keycloak-reset.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/keycloak-reset.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="keycloak-reset.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Şifre sıfırlamada hesap ele geçirme</h1><p class="big">Keycloak şifremi unuttum akışı bağlanmamış bir seçiciyi kabul ediyor, sonra kullanıcı kimliği tokenı olmadan e-posta adımını başarılı sayıyordu. Şifre formu e-posta tıklanmadan açılıyordu. Bu sayfa açık türünü anlatıyor, hazır exploit vermiyor.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/keycloak-reset.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-09-06">6 Eyl 2026</time></dd></div><div><dt>Alan</dt><dd>Platform</dd></div><div><dt>CVE</dt><dd>CVE-2026-18963</dd></div><div><dt>Zayıflık</dt><dd>CWE-640</dd></div><div><dt>CVSS</dt><dd>9.1</dd></div><div><dt>Etiketler</dt><dd>Keycloak, Red Hat SSO</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/keycloak-reset.html#summary">Özet</a></li><li><a href="tr/keycloak-reset.html#the-two-defects">İki hata</a></li><li><a href="tr/keycloak-reset.html#confirm-signal-class">Doğrulama işareti (tür)</a></li><li><a href="tr/keycloak-reset.html#phases-on-the-still">Görüntüdeki aşamalar</a></li><li><a href="tr/keycloak-reset.html#affected-lines">Etkilenen sürümler</a></li><li><a href="tr/keycloak-reset.html#fix">Çözüm</a></li><li><a href="tr/keycloak-reset.html#repo">Depo</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+      <p>CVE-2026-18963, Keycloak / Red Hat SSO üzerinde girişsiz hesap ele geçirme açığı. Aynı şifre sıfırlama yolunda iki hata var. Birlikte, kullanıcı adını bilen birinin ürünün vaat ettiği e-posta kanıtı olmadan <code>UPDATE_PASSWORD</code> adımına ulaşmasını sağlıyorlar.</p>
+      <p>Konu “şifremi unuttum var” değil. Şifremi unuttum bir özelliktir. Bulgu, e-posta adımının oturumu tasarımın söylediği gibi bağlamamasıdır.</p>
+
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/keysniper-term.svg" alt="Gizlenmiş KeySniper oturumu: ATO türü, yürütme kimlikleri kısaltıldı, şifreler çıkarıldı" width="920" height="540" loading="lazy">
+        <figcaption>Laboratuvar görüntüsü kayıttan yeniden çizildi. Sunucu sso.lab.local. Kullanıcılar, e-postalar, tokenlar ve yeni şifre kapatıldı.</figcaption>
+      </figure>
+
+      <h2 id="the-two-defects">İki hata</h2>
+      <ul>
+        <li><code>tryAnotherWay</code>, geçerli yürütme kimliğine <strong>bağlı olmayan</strong> genel bir seçici notu saklıyordu.</li>
+        <li><code>ResetCredentialEmail.action()</code>, <code>ACTION_TOKEN_USER_ID</code> değerine <strong>bakmadan</strong> <code>context.success()</code> çağırıyordu.</li>
+      </ul>
+      <p>Zincir, bağlanmamış durum ile doğrulanmamış başarı işaretinden oluşuyor. Kalıcılık (“şifre artık başka bir şey”) sonraki adımdır. Kök neden olarak sonraki adımı değil, zinciri raporla.</p>
+
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="şifre sıfırlama türü">
+        <rect width="860" height="250" fill="var(--x-0A103C)" rx="18"/>
+        <rect x="36" y="40" width="240" height="92" rx="12" fill="var(--x-131C60)" stroke="var(--x-C79BFF)"/>
+        <text x="52" y="78" fill="var(--x-C79BFF)" class="m" font-size="13">seçici notu</text>
+        <text x="52" y="102" fill="var(--x-E6EBFF)" class="s" font-size="14">kimliğe bağlı değil</text>
+        <rect x="310" y="40" width="240" height="92" rx="12" fill="var(--x-131C60)" stroke="var(--x-FFE45C)"/>
+        <text x="326" y="78" fill="var(--x-FFE45C)" class="m" font-size="13">e-posta adımı</text>
+        <text x="326" y="102" fill="var(--x-A3AFE6)" class="s" font-size="14">success() denetimsiz</text>
+        <rect x="584" y="40" width="240" height="92" rx="12" fill="var(--x-131C60)" stroke="var(--x-FF7A8F)"/>
+        <text x="600" y="78" fill="var(--x-FF7A8F)" class="m" font-size="13">UPDATE_PASSWORD</text>
+        <text x="600" y="102" fill="var(--x-A3AFE6)" class="s" font-size="14">e-posta tıklanmadı</text>
+        <text x="36" y="180" fill="var(--x-FFE45C)" class="m" font-size="13">çözüm</text>
+        <text x="80" y="180" fill="var(--x-A3AFE6)" class="s" font-size="14">26.7.2 / 26.6.6 / 26.4.15. Sunucu yamalanana kadar Şifremi Unuttum kapalı kalsın.</text>
+      </svg>
+
+      <h2 id="confirm-signal-class">Doğrulama işareti (tür)</h2>
+      <p>Dürüst bir doğrulama, giriş sayfasının 200 dönmesi değildir. İzinli laboratuvarda üç şeyin birlikte olması arandı:</p>
+      <ul>
+        <li>seçici formu ilk sıfırlama adresinde geri geldi</li>
+        <li><code>execution=</code> UUID değeri ilk seçici ile geçiş arasında değişti</li>
+        <li>yanıt <code>kc-passwd-update-form</code> taşıdı</li>
+      </ul>
+      <p>Güncelleme formu olmadan seçici sızıntısı bu CVE değildir. O yol atlanır.</p>
+
+      <pre class="term"><span class="hi">CVE-2026-18963</span>  Keycloak / Red Hat SSO
+<span class="dim">class</span>            CWE-640  weak password recovery
+<span class="dim">impact</span>           unauthenticated account takeover
+<span class="dim">auth</span>             none
+<span class="ok">patched</span>          26.7.2 · 26.6.6 · 26.4.15
+<span class="bad">lab</span>              sso.lab.local · realm=master
+
+<span class="dim">detect is the default mode · no password body on this page</span>
+
+mitsec@keycloak:</pre>
+
+      <h2 id="phases-on-the-still">Görüntüdeki aşamalar</h2>
+      <p>Kayıt izinli bir laboratuvardan. İstek listesi değil, aşamalar:</p>
+      <ol>
+        <li><strong>Yoklama</strong>: Keycloak adresi, alan çalışıyor, sürüm çoğu zaman gizli.</li>
+        <li><strong>Sıfırlamaya erişim</strong>: o alanda şifremi unuttum açık.</li>
+        <li><strong>Bağlanmamış seçici</strong>: not tek bir yürütme kimliğine bağlı değil.</li>
+        <li><strong>Geçiş</strong>: yürütme UUID'si değişiyor. Sızıntı budur.</li>
+        <li><strong>UPDATE_PASSWORD türü</strong>: e-posta tıklanmadan form geliyor. Sonuç <code>VULN</code>.</li>
+        <li><strong>ATO türü</strong>: şifre gerçekten yazılıyor. Bu ayrı ve yıkıcı bir kiptir. Açık araçta varsayılan kip tespittir.</li>
+      </ol>
+      <div class="call">Sahibi olmadığın sunucuda yıkıcı kipi çalıştırma. Tespit soruyu yanıtlar. Şifre değiştirmek ekran görüntüsü değil, olaydır.</div>
+
+      <h2 id="affected-lines">Etkilenen sürümler</h2>
+      <p>26.7.2 altı ve 26.6 / 26.4 dallarında 26.6.6 ile 26.4.15 altı etkileniyor. Üreticinin düzeltmesi bu sürümlerde (Keycloak PR 51844). Yönettiğin sunucuda doğrula.</p>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Önce güncelle.</li>
+        <li>Sunucu düzeltilmiş sürüme geçene kadar her alanda Şifremi Unuttum'u kapat.</li>
+        <li>Sunucu erişilebilir durumdaysa o dönemdeki sıfırlama oturumlarını güvenilmez say ve o hesapları yenile.</li>
+      </ul>
+
+      <h2 id="repo">Depo</h2>
+      <p>KeySniper GitHub'da duruyor. Bu sayfa betiği, varsayılan yeni şifreyi veya toplu çalıştırma yolunu kopyalamıyor.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/KeySniper" target="_blank" rel="me noopener">github.com/ynsmroztas/KeySniper adresini aç →</a></p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Yalnızca izinli test.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/msa-deeplink.html" rel="prev"><span>Önceki</span>Sahipsiz ms-msa şeması</a><a class="n" href="tr/artifactory-join.html" rel="next"><span>Sonraki</span>Boş katılım anahtarı, yönetici tokenı</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

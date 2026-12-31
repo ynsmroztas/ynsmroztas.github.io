@@ -1,0 +1,23 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code> yardım ve ödeme sayfaları için WebView kullanıyordu. <code>shouldOverrideUrlLoading</code> gelen adresi alıp <code>Intent.parseUri</code> çağırıyor, sonucu <code>startActivity</code> ile başlatıyordu. <code>intent://</code> reddedilmiyordu. Dosyadan dosyaya erişim kapalıydı; o ayrı bir türdür. Bu tür, belge adresinden uygulamalar arası çağrıya giden köprüdür.</p>
+      <p>WebView'in göstereceği bir sayfa (açık yönlendirme, ele geçirilmiş CDN veya kullanıcının beklemediği uygulama içi sekme) artık portalın içindeki bir bileşeni adıyla çağırabilir. WebView süreci portalın kendisi olduğu için dışa kapalı ekranlara ulaşılır.</p>
+      <div class="call">Tür: WebView adresi → parseUri → startActivity. Dışa açık deep link kapısından farklı. Bu sayfada intent:// içeriği yok.</div>
+      <figure class="media-full"><img src="assets/img/webview-intent-term.svg" alt="Gizlenmiş WebView gözlemi"/><figcaption>Çağrı noktası yazıldı. Adresin içeriği yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[webview]</span> shouldOverrideUrlLoading
+<span class="bad">[webview]</span> Intent.parseUri(url) → startActivity
+<span class="bad">[webview]</span> scheme intent:// accepted
+<span class="hi">[webview]</span> file-from-file / universal access: off
+
+<span class="dim">no intent:// body on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-this-is-not-just-a-deeplink">Bu neden “sadece bir deep link” değil</h2>
+      <p>Diğer yazıdaki dışa açık kapı, başka bir paketten gelen Intent ister. Bu çağrı ise WebView'in yükleyeceği bir adres ister. Kaynağı uygulamanın zaten izlediği bir yönlendirme olabilir. Saldırganın intent-filter yarışını kazanması gerekmez.</p>
+      <p><code>parseUri</code> extra değerlerini, bayrakları ve bileşeni yeniden kurar. Şema denetimi atlanınca <code>https</code> için konmuş sunucu izin listesi uygulanmaz.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Override içinde yalnızca <code>https</code> (ve App Link sunucun) kabul edilsin. false döndür veya kendin yükle.</li>
+        <li>Belge adresini asla <code>parseUri</code> ile çözüp <code>startActivity</code> çağrısına verme.</li>
+        <li>JS'ten uygulama ekranı açman gerekiyorsa sabit yazılmış açık bir bileşen ve türü belli bir köprü kullan. Adres kullanma.</li>
+        <li>Dosyadan dosyaya ve genel erişimi kapalı tut. Bu zaten temel gereklilik, bu bulgu değil.</li>
+      </ul>

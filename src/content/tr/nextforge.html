@@ -1,0 +1,92 @@
+<h2 id="summary">Özet</h2>
+      <p>Next.js yıllar önce tek bir yüzey olmaktan çıktı. App Router, Pages Router, middleware, Turbopack, Server Actions, RSC Flight ve artımlı önbelleğin her birinin ayrı ayrıştırıcısı ve ayrı CVE yılı var. Her sunucuyu aynı şekilde tarayan bir betik ya doğru türü kaçırır ya da raporu 404 gürültüsüyle doldurur.</p>
+      <p>NextForge bu yapı için hazırlanmış bir tarama. Önce profil, sonra tablo, sonra kanıt. Açık araç GitHub'da. Bu sayfa açık türlerini anlatıyor: neye bakıyor, neyi bulgu saymıyor ve gizlenmiş bir laboratuvar oturumu ne yazdırıyor.</p>
+      <p>Bu sayfada istek gövdesi, canlı bulut sunucusu veya IMDS gizli bilgisi yok. Aşağıdaki görüntü, <code>lab.nextforge.local</code> adlı izinli laboratuvardan bir sınıflandırma kaydı.</p>
+      <figure class="media-full">
+        <img src="assets/img/nextforge-term.svg" alt="Gizlenmiş NextForge oturumu"/>
+        <figcaption>Laboratuvar görüntüsü. Gerçek sunucu adı, özet baytları ve bulut bilgileri kapatıldı. Yalnızca --full. Kabuk hiç açılmadı.</figcaption>
+      </figure>
+      <h2 id="what-the-tool-is">Araç nedir</h2>
+      <p>Tek bir Python dosyası. Arka planda çalışan servis yok, bulut hizmeti yok. Yazılı izin aldığın bir adresi verirsin.</p>
+      <pre class="term"><span class="hi">python3 nextforge.py -t https://lab.nextforge.local --full</span>
+<span class="dim">profile → matching class → curl snippet → report block</span>
+<span class="dim">--auto   operator mode. shell only after a closed hit.</span>
+<span class="dim">--pipe   subfinder | httpx | nextforge. shell never opens.</span></pre>
+      <p><code>--full</code> rapor taramasıdır. Uyan teknikler çalışır, kabuk açılmaz. <code>--auto</code> kullanıcı taramasıdır: bir tür doğrulanırsa oturum sana bir komut satırı verebilir. <code>--pipe</code> bilerek yalnızca tespit yapar.</p>
+      <p>CVE-2026-64649 (Server Action host başlığıyla SSRF) dışarıdan dinleyen bir sunucu ister. <code>--oast</code> verilmezse araç türü hazır diye işaretler ama denemez. Raporları öldüren şey kör SSRF gürültüsüdür.</p>
+      <h2 id="fingerprint-before-fire">Denemeden önce tanı</h2>
+      <p>İlk paketler exploit değil, profildir:</p>
+      <ul>
+        <li>App Router ve Pages Router ayrımı: başlıklar ve HTML izleri.</li>
+        <li>Middleware var mı (<code>x-middleware-*</code>, yeniden yazma izleri).</li>
+        <li>Turbopack mi webpack mi, derleme izleri.</li>
+        <li>RSC Flight adresleri ve action-id sızıntısı.</li>
+        <li>Windows veya POSIX önbellek düzeni; 75604'ün geçerli olup olmadığını bu belirler.</li>
+      </ul>
+      <p>Sürüm bilgisi açık değilse NextForge uydurmaz. Doğrulanmış ayrıştırıcı isteyen türler yalnızca izi varsa yanar.</p>
+      <figure class="media-full">
+        <img src="assets/img/nextforge-matrix.svg" alt="NextForge açık türleri tablosu"/>
+        <figcaption>Dört grup. Hangisinin yanacağına tanıma karar verir. Diğerleri kapalı kalır.</figcaption>
+      </figure>
+      <h2 id="the-matrix-class-not-recipe">Tablo (tür, tarif değil)</h2>
+      <p>Aşağıdakiler herkese açık CVE türleridir. Bu sayfada istek gövdesi, gadget zinciri veya Flight içeriği yok.</p>
+      <ul>
+        <li><strong>RCE / Flight</strong>: CVE-2025-55182 ve ilgili Flight ters serileştirme türü (66478 aralığı). Doğrulama HTTP 500 değildir. Doğrulama, izinli laboratuvarda <code>uid=</code> / <code>gid=</code> gibi bir işareti çözen özettir.</li>
+        <li><strong>WS yükseltmesinde SSRF</strong>: CVE-2026-44578. Kendi sunucunda çalışan yükseltme yolu. Bulut ön yüzleri denemeyi çoğu zaman yutar.</li>
+        <li><strong>Middleware / ön yükleme / i18n</strong>: CVE-2025-29927 ve 2026'daki akrabaları 44573–44575. İşaret, korumalı bir yolun kapı yokmuş gibi yanıt vermesidir. Herkese açık bir 200 bu işaret değildir.</li>
+        <li><strong>Action-id + Host SSRF</strong>: CVE-2026-64643 / 64649. Action-id sızması bir bulgudur. Host başlığıyla SSRF, OAST bağlanana kadar beklemede kalır.</li>
+        <li><strong>Kaynak sızıntısı</strong>: CVE-2025-55183 türü. Canlı sunucuda kaynak haritası veya server-reference dosyaları.</li>
+        <li><strong>Windows artımlı önbellek gezinmesi</strong>: CVE-2026-75604. Aşağıdaki yanlış pozitif kuralına bak.</li>
+      </ul>
+      <h2 id="the-75604-rule">75604 kuralı</h2>
+      <p>En gürültülü tür Windows önbellek gezinmesidir. Kodlanmış <code>..\</code> ve 404 bir bulgu değildir. NextForge 75604'ü yalnızca şunların hepsi doğruysa kapatır:</p>
+      <ul>
+        <li>Önbellek yolunda HTTP 200; 404 / 403 / 500 değil.</li>
+        <li>Gövdede <code>encryptionKey</code>, <code>server-reference-manifest</code> veya <code>win.ini</code> gibi Windows'a özgü bir iz var.</li>
+        <li>Profil, sunucunun Windows artımlı önbellek düzenine benzediğini zaten söylemiş.</li>
+      </ul>
+      <pre class="term"><span class="warn">404 + %5c..%5c     ignored</span>
+<span class="ok">200 + encryptionKey  class closed</span>
+<span class="dim">do not file 75604 on a path list</span></pre>
+      <h2 id="redacted-lab-pass">Gizlenmiş laboratuvar çalışması</h2>
+      <p>İzinli laboratuvar. Sunucu adı değiştirildi. Bulut bilgileri ve özet baytları çıkarıldı. Kip <code>--full</code> idi.</p>
+      <pre class="term"><span class="hi">NextForge v2.1</span>  target https://lab.nextforge.local
+<span class="dim">fingerprint</span>     App Router · RSC Flight · x-nextjs-*
+<span class="dim">middleware</span>      header present
+<span class="dim">turbopack</span>       absent
+
+<span class="warn">class 55182 / 66478</span>  Flight RCE
+<span class="ok">confirm</span>             digest resolved uid=1001
+<span class="bad">HIT</span>                 RCE class closed · host [REDACTED]
+
+<span class="dim">class 75604</span>         Win cache
+<span class="dim">paths</span>               404 + encoded traversal  ignored
+<span class="dim">confirm rule</span>        200 + marker only
+
+<span class="dim">class 44578</span>         WS-upgrade SSRF · no OAST this pass
+<span class="dim">class 64649</span>         Host SSRF · ready, not fired (--oast off)
+
+<span class="ok">mode</span>                --full · report only · shell never opened
+mitsec@nextforge:</pre>
+      <p>RCE türü, durum satırı 500 olduğu için değil, Flight özeti süreç işareti taşıdığı için doğrulandı. WAF her alışılmadık Content-Type için 500 döndürüyorsa bu ayrım önemlidir.</p>
+      <h2 id="waf-and-parser-notes">WAF ve ayrıştırıcı notları</h2>
+      <p>Yönetilen ön yüzler Flight ve multipart isteklerini, bulgu yokmuş gibi görünecek şekilde değiştirir. NextForge engellenen denemeyi <code>safe</code> değil <code>edge-ate</code> diye işaretler. Safe, türe ulaşıldı ve ayrıştırıcı reddetti demektir. Edge-ate, uygulamayla hiç konuşamadın demektir.</p>
+      <p>Aracın içinde izinli bulut laboratuvarları için IMDS denemeleri var. Bu sayfa o adresleri veya elde edilen anahtarları yazmıyor.</p>
+      <h2 id="what-this-page-will-not-do">Bu sayfanın yapmayacakları</h2>
+      <ul>
+        <li>Flight gadget'ı, proto-then gövdesi veya kopyalanıp çalıştırılacak RCE yok.</li>
+        <li>Canlı AWS / GCP sunucu adı yok.</li>
+        <li>Sahibi olmadığın veya yazılı izin almadığın bir sunucuda çalıştırman için yönerge yok.</li>
+      </ul>
+      <p>Araç dosyası lazımsa açık depoda. Bulgu lazımsa NextForge'un zaten yazdırdığı curl parçasını ve bu yazıdaki doğrulama kuralını ekle.</p>
+      <h2 id="fix-posture-defenders">Çözüm (savunanlar için)</h2>
+      <ul>
+        <li>Yukarıdaki App Router / Flight / middleware uyarılarını izle ve güncel kal.</li>
+        <li>55182 / 64649 için üreticinin önlemleri olmadan Server Actions veya RSC adreslerini dışa açma.</li>
+        <li>Windows sunucular: artımlı önbellek klasörleri herkese açık belge kökü değildir.</li>
+        <li>Canlı ortamdan kaynak haritalarını ve server-reference listelerini çıkar.</li>
+        <li>SSRF engellense bile action-id sızmasını bulgu say.</li>
+      </ul>
+      <h2 id="repo">Depo</h2>
+      <p>NextForge GitHub'da duruyor. Yalnızca sınıflandırma modeli. Yazılı kapsam ve kendi laboratuvarın için.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/NextForge" target="_blank" rel="me noopener">github.com/ynsmroztas/NextForge adresini aç →</a></p>

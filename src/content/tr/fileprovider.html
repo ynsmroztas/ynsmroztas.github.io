@@ -1,0 +1,23 @@
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code>, <code>${applicationId}.files</code> adını <code>grantUriPermissions=true</code> ile FileProvider olarak tanımlamıştı. Yol dosyasında <code>&lt;root-path name="root" path="." /&gt;</code> vardı. Uygulamadaki paylaş işlemi bu authority altında bir <code>content://</code> adresi kurup okuma izniyle birlikte paylaşım ekranına veriyordu.</p>
+      <p><code>root-path</code> “resimler klasörü” değil, provider'ın gördüğü haliyle cihazın dosya sistemidir. İzinle birleşince, adresi saklayan alıcı uygulama portaldan kendi kimliğinin açabildiği dosyaları açmasını isteyebilir. Buna portalın özel klasörü de dahildir ve provider'ın dışa açık olması gerekmez.</p>
+      <div class="call">Tür: fazla geniş FileProvider + izin. Provider'ın dışa açık olması gerekmez. Bu sayfa dosya okumuyor.</div>
+      <figure class="media-full"><img src="assets/img/fileprovider-term.svg" alt="Gizlenmiş FileProvider gözlemi"/><figcaption>Yol listesi yazıldı. Baytlar yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[provider]</span> ${applicationId}.files
+<span class="bad">[provider]</span> paths.xml → root-path name="root" path="."
+<span class="bad">[provider]</span> grantUriPermissions=true
+<span class="hi">[provider]</span> share sheet builds content:// … under that authority
+
+<span class="dim">no file read on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-export-false-is-not-the-fix">export=false neden çözüm değil</h2>
+      <p>Android, yabancı bir uygulama provider ile doğrudan konuşunca provider izinlerini denetler. Portalın kendi ürettiği adrese eklenmiş izin başka bir kapıdır. Portal kendi provider'ının istemcisidir. Yabancı uygulama yalnızca adresi tutar.</p>
+      <p><code>files-path</code> ve <code>cache-path</code> için de dar bir <code>path</code> gerekir. <code>external-path</code> ortak depolamadır, <code>root-path</code> için bahane değildir.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li><code>root-path</code> satırını sil. Tek bir alt klasör tanımla.</li>
+        <li>Yalnızca az önce ürettiğin adrese izin ver. Paylaşım bitince geri al.</li>
+        <li>Tanımlı ağacın altına shared_prefs, veritabanı veya token dosyası koyma.</li>
+        <li>Yol dosyası sıradan hale gelene kadar paylaşım iznini yetki sızıntısı say.</li>
+      </ul>

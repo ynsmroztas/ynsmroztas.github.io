@@ -1,0 +1,39 @@
+<h2 id="summary">Özet</h2>
+      <p>Kablosuz hata ayıklama, eşleştirme adımı olan yerel ağ üzerinden ADB'dir. 2026 türü, <code>adbd</code> içindeki bir kimlik doğrulama eksikliği: aynı yerel ağdaki bir cihaz zaten güvenilir sayılabiliyor. Etkisi, cihazda shell kullanıcısı. Özellik açıldıktan sonra ek dokunuş gerekmiyor.</p>
+      <p>Bu <code>com.vulnapp</code> değil, cihazın durumu. AndroScope yine de önemser: kablosuz hata ayıklaması açık, ortak bir ağdaki laboratuvar kopyası kirlenmiş bir oturumdur.</p>
+      <div class="call">Tür: adbd kablosuz hata ayıklama güveni. Kaynak: Mobile Hacker, Mayıs 2026. Bu sayfada bağlanma komutu, eşleştirme anlatımı veya içerik yok.</div>
+
+      <h2 id="lab-frame">Laboratuvar görüntüsü</h2>
+      <p>Yalnızca gözlem çıktısı. Adresler ve eşleştirme bilgileri çıkarıldı.</p>
+      <figure class="media-full">
+        <img src="assets/img/adb-term.svg" alt="Gizlenmiş hata ayıklama yüzeyi gözlemi"/>
+        <figcaption>Savunma listesi: hata ayıklama yüzeyi açık, shell açılmadı</figcaption>
+      </figure>
+
+      <h2 id="what-has-to-be-true">Doğru olması gerekenler</h2>
+      <ul>
+        <li>Kablosuz hata ayıklama açık ve yerel ağdan erişilebilir.</li>
+        <li>Cihaz ömründe en az bir kez eşleştirilmiş.</li>
+        <li>Yama düzeyi 2026-05-01'den eski.</li>
+      </ul>
+      <p>Bu sayfanın yazacağı ön koşulların tamamı bu. Servisle nasıl konuşulduğu sitede yok.</p>
+
+      <h2 id="why-androscope-logs-it">AndroScope bunu neden kaydeder</h2>
+      <p>PREPARE <em>uygulamayı</em> haritalar. RUNTIME yine <em>cihazı</em> devralır. Açık kablosuz hata ayıklama yüzeyi, o oturumdaki bulguların yanlış katmana yazılabileceği anlamına gelir. Gözlemci üç soruyu yanıtlar ve durur:</p>
+      <pre class="term"><span class="ok">[debug]</span> wireless debugging: ON
+<span class="ok">[debug]</span> adbd on the local network
+<span class="bad">[debug]</span> prior pairing record present
+<span class="hi">[debug]</span> patch level older than 2026-05-01
+
+<span class="dim">no connect · no shell</span>
+<span class="ok">mitsec@lab.device:</span></pre>
+
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>2026-05-01 veya sonrası güvenlik yaması olan bir sürüm yayımla / kur.</li>
+        <li>Kablosuz hata ayıklamayı, sana ait laboratuvar ağı dışında kapalı tut.</li>
+        <li>“Bu telefonu geçen yıl eşleştirmiştim” cümlesini unutulmuş bir ayar değil, süren bir güven kaydı say.</li>
+      </ul>
+
+      <h2 id="credit">Kaynak</h2>
+      <p>Türün açık anlatımı: <a href="https://www.mobile-hacker.com/2026/05/12/android-rce-via-wireless-debugging-from-network-access-to-shell/" rel="noopener" target="_blank">Mobile Hacker — Android RCE via Wireless Debugging</a> (Mayıs 2026). Bu sayfa mitsec'in kendi diliyle yazılmış bir durum notu; yeniden basım veya exploit kılavuzu değil.</p>

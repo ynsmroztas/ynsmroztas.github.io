@@ -1,0 +1,35 @@
+<h2 id="the-trick">İşin özü</h2>
+      <p>Android <code>ContentProvider.query</code> bir API gibi görünür. Altında SQLite vardır. Kod, <code>selectionArgs</code> kullanmak yerine <code>selection</code> veya <code>sortOrder</code> değerini cümleye yapıştırıyorsa, o adrese ulaşan herkes provider'ın kimliğiyle SQL konuşur.</p>
+      <p>Laboratuvar paketi <code>lab.sample.app</code>. Authority <code>lab.sample.notes</code>. Dışa açık. Okuma izni yok. Platformdaki rehber benzeri depolar da, yardımcı kod parametre bağlamak yerine yapıştırınca aynı şekilde bozulur.</p>
+      <svg class="diag" viewBox="0 0 860 240" role="img" aria-label="selection yolu">
+        <rect width="860" height="240" fill="#0A103C" rx="18"/>
+        <rect x="36" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="52" y="96" fill="#A3AFE6" class="m" font-size="13">çağıran query()</text>
+        <rect x="330" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="348" y="86" fill="#FF7A8F" class="m" font-size="13">selection +</text>
+        <text x="348" y="108" fill="#A3AFE6" class="s" font-size="13">metin yapıştırma</text>
+        <rect x="624" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="640" y="96" fill="#54E6FF" class="m" font-size="13">SQLite</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">çözüm</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">yalnızca selectionArgs. projection için izin listesi. dışa kapat veya izin iste.</text>
+      </svg>
+      <pre class="term"><span class="dim">B</span>  APP ATTACK SURFACE
+<span class="ok">13</span>  Content Provider Probe          <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[prov]</span> authority lab.sample.notes · exported
+<span class="bad">[prov]</span> query() selection concatenated
+<span class="dim">[prov]</span> selectionArgs unused on that path
+<span class="dim">[prov]</span> no rows printed on this page
+
+mitsec@lab.sample.app:</pre>
+      <h2 id="what-androscope-is-allowed-to-say">AndroScope ne söyleyebilir</h2>
+      <p>İzinli laboratuvar kopyasında 13. modül: authority, dışa açık mı, <code>selection</code> ham mı iletiliyor. Tablo dökümü yazmaz. Boş cursor, yapıştırmanın güvenli olduğunu değil, o adrese uğramadığını gösterir.</p>
+      <div class="call">Tür: dışa açık provider üzerinden CWE-89. Yardımcılar parametre bağlamayı atlayınca platformdaki rehber hatalarıyla aynı biçim. Burada hazır SQL kalıbı yok.</div>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Değişen her koşul bir <code>?</code> ve <code>selectionArgs</code> olsun.</li>
+        <li>projection sütunları için izin listesi kullan. Ayrıştırmadıysan çağıranın <code>sortOrder</code> değerini yok say.</li>
+        <li>Provider'ı dışa kapat veya signature / dangerous düzeyinde bir izin koy.</li>
+        <li>Not, rehber veya dosya listesi adresini cihazdaki her uygulamaya açma.</li>
+      </ul>

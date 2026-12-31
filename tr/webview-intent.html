@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr" data-page="webview-intent">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WebView, intent:// | mitsec</title>
+<meta name="description" content="Saha notu: WebView shouldOverrideUrlLoading intent:// adresini çözüp startActivity çağırdı.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/webview-intent.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/webview-intent.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/webview-intent.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="WebView, intent:// | mitsec">
+<meta property="og:description" content="Saha notu: WebView shouldOverrideUrlLoading intent:// adresini çözüp startActivity çağırdı.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/webview-intent.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/webview-intent.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=2f58875e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WebView, intent://","description":"Saha notu: WebView shouldOverrideUrlLoading intent:// adresini çözüp startActivity çağırdı.","inLanguage":"tr","datePublished":"2026-08-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/webview-intent.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/webview-intent.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="webview-intent.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>WebView, intent://</h1><p class="big">shouldOverrideUrlLoading adresi Intent olarak çözüp başlatıyordu. https şartı yoktu.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/webview-intent.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-08-31">31 Ağu 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Laboratuvar hedefi</dt><dd>com.vulnapp.portal</dd></div><div><dt>Etiketler</dt><dd>AndroScope, WebView, intent://, lab</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>WebView içindeki bir sayfa, uygulamadan Intent başlatmasını isteyebiliyordu.</p></li><li><h2>Yöntem</h2><p>İzinli laboratuvar kopyasında istemcinin override metodunu izle.</p></li><li><h2>Kanıt</h2><p>Intent.parseUri(url) → startActivity. intent:// kabul edildi.</p></li><li><h2>Sonuç</h2><p>Yalnızca https kabul et. Belge adresini asla parseUri ile startActivity'ye verme.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/webview-intent.html#summary">Özet</a></li><li><a href="tr/webview-intent.html#what-androscope-printed">AndroScope ne yazdırdı</a></li><li><a href="tr/webview-intent.html#why-this-is-not-just-a-deeplink">Bu neden “sadece bir deep link” değil</a></li><li><a href="tr/webview-intent.html#fix">Çözüm</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+      <p>Laboratuvar paketi <code>com.vulnapp.portal</code> yardım ve ödeme sayfaları için WebView kullanıyordu. <code>shouldOverrideUrlLoading</code> gelen adresi alıp <code>Intent.parseUri</code> çağırıyor, sonucu <code>startActivity</code> ile başlatıyordu. <code>intent://</code> reddedilmiyordu. Dosyadan dosyaya erişim kapalıydı; o ayrı bir türdür. Bu tür, belge adresinden uygulamalar arası çağrıya giden köprüdür.</p>
+      <p>WebView'in göstereceği bir sayfa (açık yönlendirme, ele geçirilmiş CDN veya kullanıcının beklemediği uygulama içi sekme) artık portalın içindeki bir bileşeni adıyla çağırabilir. WebView süreci portalın kendisi olduğu için dışa kapalı ekranlara ulaşılır.</p>
+      <div class="call">Tür: WebView adresi → parseUri → startActivity. Dışa açık deep link kapısından farklı. Bu sayfada intent:// içeriği yok.</div>
+      <figure class="media-full"><img src="assets/t/carbon/img/webview-intent-term.svg" alt="Gizlenmiş WebView gözlemi" width="1280" height="520" loading="lazy"><figcaption>Çağrı noktası yazıldı. Adresin içeriği yazılmadı.</figcaption></figure>
+      <h2 id="what-androscope-printed">AndroScope ne yazdırdı</h2>
+      <pre class="term"><span class="ok">[webview]</span> shouldOverrideUrlLoading
+<span class="bad">[webview]</span> Intent.parseUri(url) → startActivity
+<span class="bad">[webview]</span> scheme intent:// accepted
+<span class="hi">[webview]</span> file-from-file / universal access: off
+
+<span class="dim">no intent:// body on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-this-is-not-just-a-deeplink">Bu neden “sadece bir deep link” değil</h2>
+      <p>Diğer yazıdaki dışa açık kapı, başka bir paketten gelen Intent ister. Bu çağrı ise WebView'in yükleyeceği bir adres ister. Kaynağı uygulamanın zaten izlediği bir yönlendirme olabilir. Saldırganın intent-filter yarışını kazanması gerekmez.</p>
+      <p><code>parseUri</code> extra değerlerini, bayrakları ve bileşeni yeniden kurar. Şema denetimi atlanınca <code>https</code> için konmuş sunucu izin listesi uygulanmaz.</p>
+      <h2 id="fix">Çözüm</h2>
+      <ul>
+        <li>Override içinde yalnızca <code>https</code> (ve App Link sunucun) kabul edilsin. false döndür veya kendin yükle.</li>
+        <li>Belge adresini asla <code>parseUri</code> ile çözüp <code>startActivity</code> çağrısına verme.</li>
+        <li>JS'ten uygulama ekranı açman gerekiyorsa sabit yazılmış açık bir bileşen ve türü belli bir köprü kullan. Adres kullanma.</li>
+        <li>Dosyadan dosyaya ve genel erişimi kapalı tut. Bu zaten temel gereklilik, bu bulgu değil.</li>
+      </ul>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Yalnızca laboratuvar kopyası.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/fileprovider.html" rel="prev"><span>Önceki</span>FileProvider, root-path</a><a class="n" href="tr/sdk-proxy.html" rel="next"><span>Sonraki</span>Vekili SDK dışa açmış</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=9208537a" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

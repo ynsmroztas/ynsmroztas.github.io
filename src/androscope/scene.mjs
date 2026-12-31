@@ -86,24 +86,24 @@ export const spots = [
   ['send', 408, 631, 'Send button', 'A fingerprint prompt. Under it, no key, so the prompt only looks like a lock.'],
   ['bell', 516, 112, 'Notification bell', 'A red dot. Under it, a push message that can open a screen with no tap.'],
 ];
-// tag, text, lens position, 1 = the plan moves
+// tag, text, lens position, 1 = the plan moves, module names
 export const steps = [
   ['Read the package', 'Nothing runs yet. The file alone shows how the app is built and where it can be entered.', 'icon', [
-    ['Map', 'Kotlin app, nine native libraries', 400, 372], ['Map', 'Seven doors open to other apps', 300, 330], ['Map', 'One custom link scheme, labwallet', 240, 250], ['Native', 'One library handles files from outside', 610, 500]]],
+    ['Map', 'Kotlin app, nine native libraries', 400, 372, 0, 'kotlin_names'], ['Map', 'Seven doors open to other apps', 300, 330, 0, 'surface_census'], ['Map', 'One custom link scheme, labwallet', 240, 250, 0, 'deeplink_fuzzer'], ['Native', 'One library handles files from outside', 610, 500, 0, 'native_risk']]],
   ['Build the lab copy', 'The agent goes into a copy made for testing. The phone stays stock, without root.', 'icon', [
     ['Patch', 'Six split files merged into one app', 400, 340], ['Patch', 'Agent placed, app code untouched', 400, 400], ['Patch', 'Signed, then alignment checked again', 330, 420]]],
   ['Get the plan', 'The app opens and stops at its first screen. The plan is written before it moves on.', 'wait', [
-    ['Plan', 'Critical: login returns on a scheme others can use', 400, 350], ['Plan', 'High: links, the open provider, stored tokens', 600, 270], ['Plan', 'Dropped: checks for React Native and Flutter', 400, 350]]],
+    ['Plan', 'Critical: login returns on a scheme others can use', 400, 350, 0, 'pkce_probe'], ['Plan', 'High: links, the open provider, stored tokens', 600, 270, 0, 'dl_params, provider_sqli, token_dumper'], ['Plan', 'Dropped: checks for React Native and Flutter', 400, 350, 0, 'rn_surface, rn_js_agent']]],
   ['Sign in', 'You use the app like anyone would. The agent writes down what each tap sets in motion.', 'login', [
-    ['Traffic', 'POST /v1/login, answered with 200', 420, 327], ['Traffic', 'The host can be read without a proxy', 640, 327], ['Login', 'LabID returns a code on labwallet://auth', 400, 420], ['Raised', 'PKCE check is now critical: the code can be caught', 262, 424, 1]]],
+    ['Traffic', 'POST /v1/login, answered with 200', 420, 327, 0, 'request_interceptor'], ['Traffic', 'The host can be read without a proxy', 640, 327, 0, 'nsc_map'], ['Login', 'LabID returns a code on labwallet://auth', 400, 420, 0, 'command_center'], ['Raised', 'PKCE check is now critical: the code can be caught', 262, 424, 1, 'pkce_probe']]],
   ['Open the home screen', 'The first screen after login says the most about where the session lives.', 'home', [
-    ['Storage', 'Token written to a preferences file', 230, 160], ['Raised', 'Token storage is now critical: it is plain text', 270, 176, 1], ['Traffic', 'The same token goes out with the next request', 480, 184]]],
+    ['Storage', 'Token written to a preferences file', 230, 160, 0, 'token_dumper'], ['Raised', 'Token storage is now critical: it is plain text', 270, 176, 1, 'token_dumper'], ['Traffic', 'The same token goes out with the next request', 480, 184, 0, 'request_interceptor']]],
   ['Follow a link', 'A link from outside carries a marked value. If the mark turns up in the page, the path is real.', 'web', [
-    ['Link', 'labwallet://offers sent with canary 7f3a', 240, 230], ['Page', 'The host check only looks at the ending', 400, 112], ['Verified', 'Canary 7f3a loaded as a page', 390, 226, 1], ['Raised', 'Bridge check is now high: this page can call it', 420, 457, 1]]],
+    ['Link', 'labwallet://offers sent with canary 7f3a', 240, 230, 0, 'deeplink_fuzzer'], ['Page', 'The host check only looks at the ending', 400, 112, 0, 'webview_allowlist'], ['Verified', 'Canary 7f3a loaded as a page', 390, 226, 1, 'chain_pilot'], ['Raised', 'Bridge check is now high: this page can call it', 420, 457, 1, 'webview_bridge_deep']]],
   ['Scan a bill', 'The scanner hands a photo to native code. That is the library the map had marked.', 'scan', [
-    ['Native', 'Photo bytes enter decode()', 560, 280], ['Native', 'The length is used as given', 400, 295], ['Raised', 'Native check is now critical: outside data got in', 340, 330, 1]]],
+    ['Native', 'Photo bytes enter decode()', 560, 280, 0, 'native_tracer'], ['Native', 'The length is used as given', 400, 295, 0, 'native_overflow'], ['Raised', 'Native check is now critical: outside data got in', 340, 330, 1, 'native_surface']]],
   ['Look for gaps', 'The session also keeps the list of what nobody touched.', 'home', [
-    ['Gaps', 'Six of seven doors were reached', 400, 403], ['Gaps', 'Left: the screen a push message opens', 516, 112], ['Gaps', 'The next step is printed, not sent', 516, 112]]],
+    ['Gaps', 'Six of seven doors were reached', 400, 403, 0, 'coverage'], ['Gaps', 'Left: the screen a push message opens', 516, 112, 0, 'push_surface'], ['Gaps', 'The next step is printed, not sent', 516, 112, 0, 'coverage']]],
   ['Write it down', 'Verified and unproven findings are kept apart. The evidence stays with you.', 'done', [
     ['Report', 'Two findings verified, with evidence', 400, 227], ['Report', 'Two candidates left to confirm by hand', 400, 395], ['Report', 'Compared with the last session: one is new', 640, 240]]],
 ];

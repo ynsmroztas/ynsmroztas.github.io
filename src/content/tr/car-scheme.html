@@ -1,0 +1,34 @@
+<figure class="media-full">
+        <img src="assets/img/car-term.svg" alt="Gizlenmiş AndroScope dönüş kaydı"/>
+        <figcaption>AndroScope görüntüsü. Giriş dönüşünde Intent.getData. Kodun üstü kapatıldı.</figcaption>
+      </figure>
+      <h2 id="what-was-tested">Ne test edildi</h2>
+      <p>Hedef, bağlantılı araçlar için bir Android uygulaması; laboratuvar paketi <code>com.car.app</code>, mağazadaki güncel sürüm. Kimlik sağlayıcı, üreticinin kendi OIDC adresi. Bildirilen sorun uygulamada, kimlik sağlayıcıda hesap açılmasında değil. Test hesabı araştırmacının kendi hesabıydı. Başkasının verisine dokunulmadı.</p>
+      <p>Ortam: root yapılmamış telefon, Termux, laboratuvar kopyasında Frida gadget ile AndroScope. Denetim modülü, normal bir giriş sırasında <code>Intent.getData</code> ve <code>onNewIntent</code> çağrılarını izledi.</p>
+      <h2 id="what-the-session-saw">Oturum ne gördü</h2>
+      <pre class="term"><span class="hi">oauth auditor</span>  attached
+<span class="dim">login</span>           genuine IdP page, own account
+<span class="warn">callback</span>        carapp://redirect/login/?state=[REDACTED]&code=eyJ***[REDACTED]
+<span class="dim">scheme</span>          carapp    custom — no OS ownership
+<span class="dim">state</span>           present
+<span class="bad">iss</span>             absent   RFC 9207 not in use
+<span class="dim">app links</span>       not verified</pre>
+      <p>Aynı davranış o gün daha önceki bir oturumda da görüldü. Her girişte tekrarlanıyor.</p>
+      <figure class="media-full">
+        <img src="assets/img/car-flow.svg" alt="Giriş, yönlendirme, uygulama seçici, kod"/>
+        <figcaption>Giriş → özel şemaya yönlendirme → uygulama seçici → kod asıl uygulamanın dışına çıkıyor.</figcaption>
+      </figure>
+      <h2 id="why-the-scheme-is-the-bug">Hata neden şemada</h2>
+      <p>Android'de özel şemanın sahibi yoktur. Her uygulama <code>carapp://redirect</code> tanımlayabilir. Sistem o uygulamayı ya seçicide gösterir ya da adresi doğrudan ona verir. Doğrulanmış App Link (<code>https</code> + <code>autoVerify</code> + <code>assetlinks.json</code>) bunun tersidir: adresi yalnızca alan adının sahibi olan imza sertifikası alır.</p>
+      <p>Kodun kendisi RS256 imzalı bir JWT. Onu alan herkes, kullanmadan da <code>sub</code> değerini, hedef kitleyi, güvence düzeyini ve yetki listesini okuyabilir. Bu istemcinin yetkileri arasında kimlik alanları ve araç alanları (<code>vin</code>, <code>mileage</code>, <code>cars</code>) var. Geçerlilik süresi 300 saniye.</p>
+      <h2 id="proof-kept-small">Kanıt, küçük tutuldu</h2>
+      <p>Hiç izni olmayan 12 KB'lık bir laboratuvar uygulaması, <code>com.lab.interceptor</code>, aynı şemayı kaydetti. Gerçek kimlik sağlayıcı sayfasında normal bir girişten sonra Android seçiciyi gösterdi. Laboratuvar uygulaması seçilince dönen adres ekrana geldi. Asıl araç uygulaması kodu hiç almadı, bu yüzden gerçek giriş tamamlanmadı.</p>
+      <p>Gösterilen kısım budur. Kodun araç sunucusunda tokena çevrilmesi ayrı bir adımdır ve bu sayfada tekrarlanmadı.</p>
+      <h2 id="pkce-does-not-close-it">PKCE bunu kapatmıyor</h2>
+      <p>Uygulama PKCE (S256) kullanıyor. PKCE kodu, yetki isteğini <em>başlatana</em> bağlar. Dönüşü <em>alanın</em> kim olduğunu doğrulamaz.</p>
+      <ul>
+        <li><strong>Pasif yakalama.</strong> Girişi asıl uygulama başlattı. PKCE yalnızca token adresi eksik veya yanlış doğrulayıcıyı reddediyorsa işe yarar.</li>
+        <li><strong>Saldırganın başlattığı giriş.</strong> Laboratuvar uygulaması gerçek kimlik sağlayıcıyı herkese açık istemci kimliği, kendi doğrulayıcısı ve sahipsiz şemayla açar. Kullanıcı gerçek alan adını görür. PKCE koşulu sağlanır. RFC 8252 §8.6 bunu anlatır. Çözüm, sistemin asıl uygulamaya bağlayabildiği bir dönüş adresidir.</li>
+      </ul>
+      <h2 id="fix">Çözüm</h2>
+      <p>Dönüşü doğrulanmış bir Android App Link'e taşı. <code>carapp://redirect</code> intent-filter kaydını kaldır. Uygulamanın kendi kod değişim adresinde PKCE'yi zorunlu tut. Dönüşü yalnızca uygulamanın kendi başlattığı istek için kabul et. Kimlik sağlayıcıda özel şemayı kaldırmak ek bir önlemdir, asıl çözüm değildir.</p>
