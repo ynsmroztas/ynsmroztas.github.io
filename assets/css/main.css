@@ -455,11 +455,11 @@ dialog::backdrop{background:var(--x-040720-_82)}
 .core-v .map{position:absolute;right:var(--edge);top:50%;width:min(420px,38vw);transform:translateY(-50%)}
 .core.on .map{display:none}
 .core.on .core-v{cursor:grab}.core.on .core-v.hot{cursor:pointer}.core.on .core-v.drag{cursor:grabbing}
-.core-in{position:relative;display:flex;flex-direction:column;min-height:min(860px,96vh);padding:clamp(48px,6vw,84px) var(--edge);pointer-events:none}
+.core-in{position:relative;display:flex;flex-direction:column;min-height:min(600px,86vh);padding:clamp(36px,4vw,56px) var(--edge);pointer-events:none}
 .core-in>*{max-width:min(500px,42vw)}
 .core-in a,.core-in button{pointer-events:auto}
 .core h2{font-size:clamp(2rem,4.6vw,3.9rem)}
-.core-p{margin-top:auto;min-height:232px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.core-p{margin-top:auto;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
 .core-p h3{font-size:clamp(1.4rem,2.5vw,2.15rem)}
 .core-p h3 a{color:var(--text);text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:.16em}
 .core-p h3 a:hover{color:var(--yellow)}
@@ -491,11 +491,11 @@ dialog::backdrop{background:var(--x-040720-_82)}
 .xf .btn.alt{background:none}
 @media (max-width:900px){
   .foot-lion{position:static;width:120px;margin-bottom:26px}
-  .core-v{position:relative;height:min(108vw,520px);margin-top:92px}
+  .core-v{position:relative;height:min(92vw,440px);margin-top:92px}
   .core-v .map{right:auto;left:50%;transform:translate(-50%,-50%);width:60vw}
   .core-in{min-height:0;padding:0 var(--pad) 44px}
   .core-in>*{max-width:none}
-  .core h2{position:absolute;top:calc(-1*min(108vw,520px) - 56px)}
+  .core h2{position:absolute;top:calc(-1*min(92vw,440px) - 56px)}
   .core-p{min-height:0;margin-top:24px}
   .core-c{flex-wrap:wrap}
   .xf-in{grid-template-columns:1fr}

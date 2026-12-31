@@ -248,7 +248,7 @@ page({
       <button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-play aria-pressed="true">Pause</button>
       <span data-pos></span>
     </div>
-    <p class="core-k">Each layer is one writeup, drawn from its own bytes. Open one and the lion stands up out of them.</p>
+    <p class="core-k">The ring holds every writeup. Turn it or pick one, and its bytes fly up and become the lion.</p>
   </div>
   <script type="application/json" data-core-lion>"${LION.cells}"</script>
   <script type="application/json" data-core-data>${JSON.stringify([lead, ...cases.filter((c) => c !== lead)].map((c) => [c.slug, c.title, c.blurb, c.cve || c.tag, SURFACE[c.surface]])).replace(/</g, '\\u003c')}</script>

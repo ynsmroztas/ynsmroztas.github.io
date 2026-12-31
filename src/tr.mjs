@@ -14,7 +14,7 @@ const text = {
 'Writeups, CVE research and detection tools for web, platform and Android targets. Hosts, tokens and names are redacted.': 'Web, platform ve Android hedefleri için yazılar, CVE araştırmaları ve tespit araçları. Sunucu, token ve isimler gizlendi.',
 'Read the writeups': 'Yazıları oku', 'See AndroScope': "AndroScope'a bak", 'See the public record': 'Herkese açık kayda bak',
 'Previous': 'Önceki', 'Next': 'Sonraki', 'Pause': 'Duraklat', 'Play': 'Oynat', 'Back': 'Geri',
-'Each layer is one writeup, drawn from its own bytes. Open one and the lion stands up out of them.': 'Her katman bir yazı ve kendi baytlarından çizildi. Birini açınca aslan o baytlardan yükseliyor.',
+'The ring holds every writeup. Turn it or pick one, and its bytes fly up and become the lion.': 'Halkada bütün yazılar var. Çevir veya birini seç; baytları uçup gelir ve aslana dönüşür.',
 'Open on X': "X'te aç", 'Pinned': 'Sabitlendi', 'Follow on X': "X'te takip et", 'Posts from X': 'X paylaşımları',
 'A phone with a banking app. A round lens shows what each part of the screen does underneath.': 'Bankacılık uygulaması açık bir telefon. Yuvarlak mercek, ekranın her parçasının altında ne olduğunu gösteriyor.',
 'A rootless Android pentest framework. It reads an app, writes a test plan for it, and runs that plan from inside an authorized lab build.': 'Root istemeyen bir Android sızma testi aracı. Uygulamayı okur, ona özel bir test planı yazar ve planı izinli bir laboratuvar kopyasının içinden uygular.',
