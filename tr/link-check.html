@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr" data-page="link-check">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Android manifesti için deep link denetleyici | mitsec</title>
+<meta name="description" content="Android manifestini yapıştır, her linki kimin alabileceğini gör: sahipsiz özel şemalar, hiç doğrulanmayan App Links ve hatalı assetlinks.json dosyaları. Tarayıcıda çalışır.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/link-check.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/link-check.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/link-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Android manifesti için deep link denetleyici | mitsec">
+<meta property="og:description" content="Android manifestini yapıştır, her linki kimin alabileceğini gör: sahipsiz özel şemalar, hiç doğrulanmayan App Links ve hatalı assetlinks.json dosyaları. Tarayıcıda çalışır.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/link-check.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/link-check.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d59c4362">
+</head>
+<body class="p-link-check">
+<a class="skip" href="tr/link-check.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html" aria-current="page">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="link-check.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+</header>
+<main id="main">
+<section class="head lk-top"><h1>Deep linklerin kime gidiyor?</h1><p class="big">Android manifestini yapıştır. İçindeki her link için sahibinin uygulama mı olduğunu, yoksa başka bir uygulamanın da alabileceğini gör. Metnin bu sayfada kalır, hiçbir yere istek gönderilmez.</p></section>
+<section class="sec lk" data-links>
+  <div class="lk-g">
+    <div class="lk-i"><div>
+      <label for="lk-src">AndroidManifest.xml veya yalnızca intent-filter kısmı</label>
+      <textarea id="lk-src" data-src rows="19" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+      <p class="lk-c" data-hint hidden>Örnek olarak uydurma bir cüzdan uygulaması. Üzerine kendi manifestini yapıştır.</p>
+      <div class="lk-b"><label class="btn alt"><input type="file" data-file accept=".xml,text/xml,application/xml">Dosya aç</label><button type="button" class="btn alt" data-ex>Örneği yükle</button><button type="button" class="btn alt" data-clear>Temizle</button></div>
+      <label for="lk-pkg">Paket adı, manifestte yoksa</label>
+      <input id="lk-pkg" data-pkg type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <label for="lk-fp">İmza sertifikasının SHA-256 parmak izi</label>
+      <input id="lk-fp" data-fp type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <p class="lk-e" data-fperr role="status"></p>
+      <p class="lk-c">APK'dan şu komutla okunur: <code>apksigner verify --print-certs app.apk</code></p>
+    </div></div>
+    <div class="lk-o">
+      <p class="lk-sum" aria-live="polite" data-sum>Bu araç için JavaScript gerekli.</p>
+      <ol data-out></ol>
+      <p class="lk-side" data-side></p>
+      <p class="lk-r"><button type="button" class="btn alt" data-report>Sonucu kopyala</button><span role="status" data-said></span></p>
+    </div>
+  </div>
+</section>
+<section class="sec lk-m"><div class="sec-h"><h2>Yanıtlar ne anlama geliyor</h2></div>
+  <dl><div data-v="open"><dt>Sahipsiz</dt><dd>myapp:// gibi özel bir şema. Aynısını her uygulama tanımlayabilir, linkin taşıdığı her şey oraya gidebilir.</dd></div><div data-v="off"><dt>Doğrulanmamış</dt><dd>Uygulamanın istediği ama alan adının onaylamadığı bir https linki. Android 12'den beri tarayıcıda açılır.</dd></div><div data-v="ask"><dt>Henüz kanıtlanmadı</dt><dd>Manifest doğru. Sonuç artık o alan adının assetlinks.json dosyasına bağlı.</dd></div><div data-v="ok"><dt>Doğrulandı</dt><dd>Alan adı bu paketi ve bu sertifikayı belirtiyor. Başka bir uygulama linki ancak alan adı veya kullanıcı izin verirse alır.</dd></div></dl>
+</section>
+<section class="sec lk-n2"><div class="sec-h"><h2>Neyi göremez</h2></div>
+  <ul><li>Link geldikten sonra uygulamanın onunla ne yaptığını. Doğrulanmış bir link de kötü bir değer taşıyabilir.</li><li>Sunucunun dosyayı nasıl verdiğini. Yanıt https üzerinden, yönlendirme olmadan ve application/json olarak gelmeli.</li><li>Derleme sırasında kütüphanelerin eklediği kayıtları. Onlar için bitmiş uygulamadan çıkan birleşik manifesti yapıştır.</li></ul>
+  <p>Kesin sonuç telefonda: <code>adb shell pm get-app-links lab.wallet.app</code> komutu, Android 12 ve üstünde her alan adını durumuyla listeler. Bu sayfadaki kuralların kaynağı: <a href="https://developer.android.com/training/app-links/verify-applinks" rel="noopener" target="_blank">Android belgeleri</a>.</p>
+</section>
+<section class="sec"><div class="sec-h"><h2>Linkin sahibi olmayınca ne olur</h2></div><div class="rows"><a class="row" href="tr/oauth-scheme.html" data-surface="mobile" data-text="custom scheme, no pkce mobile unverified oauth redirect plus no code_challenge. özel şema, pkce yok doğrulanmamış oauth dönüşü ve eksik code_challenge.">
+  <img class="map " src="assets/t/carbon/maps/oauth-scheme.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Özel şema, PKCE yok<em>mercekli</em></span>
+  <span class="row-b">Doğrulanmamış OAuth dönüşü ve eksik code_challenge.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="tr/car-scheme.html" data-surface="mobile" data-text="unclaimed car-app scheme oauth login callback on carapp://. no os ownership. 12 kb lab app received the code. tokens stripped. cwe-939 android oauth androscope sahipsiz araç uygulaması şeması giriş kodu carapp:// üzerinden dönüyor. android şemanın sahibini denetlemiyor. kodu 12 kb'lık bir laboratuvar uygulaması aldı.">
+  <img class="map " src="assets/t/carbon/maps/car-scheme.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Sahipsiz araç uygulaması şeması</span>
+  <span class="row-b">Giriş kodu carapp:// üzerinden dönüyor. Android şemanın sahibini denetlemiyor. Kodu 12 KB'lık bir laboratuvar uygulaması aldı.</span>
+  <span class="row-m"><span>oauth</span><span>Mobil</span></span>
+</a>
+<a class="row" href="tr/scheme-token.html" data-surface="mobile" data-text="bearer token on an unverified scheme oauth server 302 to a custom scheme carrying the access token. chooser hijack. vendor stripped. doğrulanmamış şemada erişim tokenı sunucu, erişim tokenını özel bir şemaya 302 ile gönderiyor. uygulama seçicide araya girilebiliyor. üretici adı gizlendi.">
+  <img class="map " src="assets/t/carbon/maps/scheme-token.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Doğrulanmamış şemada erişim tokenı</span>
+  <span class="row-b">Sunucu, erişim tokenını özel bir şemaya 302 ile gönderiyor. Uygulama seçicide araya girilebiliyor. Üretici adı gizlendi.</span>
+  <span class="row-m"><span>oauth</span><span>Mobil</span></span>
+</a></div></section>
+<script type="application/json" id="link-example">{"manifest":"\u003cmanifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    package=\"lab.wallet.app\">\n  \u003capplication>\n\n    \u003cactivity android:name=\".LoginReturnActivity\" android:exported=\"true\">\n      \u003cintent-filter>\n        \u003caction android:name=\"android.intent.action.VIEW\" />\n        \u003ccategory android:name=\"android.intent.category.DEFAULT\" />\n        \u003ccategory android:name=\"android.intent.category.BROWSABLE\" />\n        \u003cdata android:scheme=\"labwallet\" android:host=\"auth\" android:path=\"/callback\" />\n      \u003c/intent-filter>\n    \u003c/activity>\n\n    \u003cactivity android:name=\".MainActivity\" android:exported=\"true\">\n      \u003cintent-filter android:autoVerify=\"true\">\n        \u003caction android:name=\"android.intent.action.VIEW\" />\n        \u003ccategory android:name=\"android.intent.category.DEFAULT\" />\n        \u003ccategory android:name=\"android.intent.category.BROWSABLE\" />\n        \u003cdata android:scheme=\"https\" />\n        \u003cdata android:host=\"www.lab.example\" />\n        \u003cdata android:host=\"pay.lab.example\" />\n      \u003c/intent-filter>\n\n      \u003cintent-filter android:autoVerify=\"true\">\n        \u003caction android:name=\"android.intent.action.VIEW\" />\n        \u003ccategory android:name=\"android.intent.category.DEFAULT\" />\n        \u003ccategory android:name=\"android.intent.category.BROWSABLE\" />\n        \u003cdata android:scheme=\"https\" />\n        \u003cdata android:scheme=\"labwallet\" />\n        \u003cdata android:host=\"go.lab.example\" />\n      \u003c/intent-filter>\n    \u003c/activity>\n\n  \u003c/application>\n\u003c/manifest>","file":"[{\n  \"relation\": [\"delegate_permission/common.handle_all_urls\"],\n  \"target\": {\n    \"namespace\": \"android_app\",\n    \"package_name\": \"lab.wallet.app\",\n    \"sha256_cert_fingerprints\": [\"1A:2B:3C:4D:5E:6F:70:81:92:A3:B4:C5:D6:E7:F8:09:1A:2B:3C:4D:5E:6F:70:81:92:A3:B4:C5:D6:E7:F8:09\"]\n  }\n}]","host":"www.lab.example","fp":"1A:2B:3C:4D:5E:6F:70:81:92:A3:B4:C5:D6:E7:F8:09:1A:2B:3C:4D:5E:6F:70:81:92:A3:B4:C5:D6:E7:F8:09"}</script>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=492d62f6" defer></script>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+<script src="assets/js/link-check.js?v=1878d5a4" defer></script>
+</body>
+</html>

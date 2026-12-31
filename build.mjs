@@ -81,7 +81,7 @@ const NAV = [['index', 'Home'], ['androscope', 'AndroScope'], ['tools', 'Tools']
 const href = (p) => (p === 'index' ? './' : p + '.html');
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'";
 /* ---------- Turkish pages: the finished English page, with every text looked up in src/tr.mjs ---------- */
-const TRPAGES = ['index', 'androscope', 'tools', 'writeups', 'research', 'live-session', ...cases.filter((c) => c.slug !== 'androscope').map((c) => c.slug)], missing = new Map();
+const TRPAGES = ['index', 'androscope', 'tools', 'writeups', 'research', 'live-session', 'link-check', ...cases.filter((c) => c.slug !== 'androscope').map((c) => c.slug)], missing = new Map();
 const MON = { Jan: 'Oca', Feb: 'Şub', Mar: 'Mar', Apr: 'Nis', May: 'May', Jun: 'Haz', Jul: 'Tem', Aug: 'Ağu', Sep: 'Eyl', Sept: 'Eyl', Oct: 'Eki', Nov: 'Kas', Dec: 'Ara' };
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 function say(raw, where) {
@@ -107,7 +107,7 @@ function turkish(html, file) {
   });
   for (const [a, z] of TR.html) if (html.includes(a)) { own.push(z); html = html.split(a).join(`\u0001${own.length - 1}\u0002`); }
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (m) => { own.push(m); return `\u0001${own.length - 1}\u0002`; });
-  html = html.replace(/<script type="application\/json"([^>]*)>([\s\S]*?)<\/script>/g, (m, a, j) => { own.push(/core-lion/.test(a) ? m : `<script type="application/json"${a}>${JSON.stringify(sayDeep(JSON.parse(j), file)).replace(/</g, '\\u003c')}</script>`); return `\u0001${own.length - 1}\u0002`; });
+  html = html.replace(/<script type="application\/json"([^>]*)>([\s\S]*?)<\/script>/g, (m, a, j) => { own.push(/core-lion|link-example/.test(a) ? m : `<script type="application/json"${a}>${JSON.stringify(sayDeep(JSON.parse(j), file)).replace(/</g, '\\u003c')}</script>`); return `\u0001${own.length - 1}\u0002`; });
   html = html.replace(/>([^<>\u0001\u0002]+)</g, (_, s) => '>' + esc(say(unesc(s), file)).replace(/&quot;/g, '"') + '<');
   html = html.replace(/ (aria-label|placeholder|alt|data-d|title)="([^"]+)"/g, (_, k, s) => ` ${k}="${esc(say(unesc(s), file))}"`).replace(/(<meta (?:name|property)="(?:description|og:title|og:description)" content=")([^"]+)"/g, (_, k, s) => k + esc(say(unesc(s), file)) + '"');
   html = html.replace(/\u0001(\d+)\u0002/g, (_, i) => own[i]);
@@ -116,7 +116,7 @@ function turkish(html, file) {
     .replace(/href="([\w-]+)\.html(#[\w-]+)?"/g, (m, p, h = '') => (TRPAGES.includes(p) ? `href="tr/${p}.html${h}"` : m)).replace(/href="\.\/"/g, 'href="tr/"').replace(/href="#([\w-]+)"/g, `href="${here}#$1"`)
     .replace('<script src="' + v('assets/js/main.js'), '<script src="' + v('assets/js/tr.js') + '" defer></script>\n<script src="' + v('assets/js/main.js'));
 }
-function page({ file, title, desc, active, main, scripts = [], og = 'default', ld, article, tr }) {
+function page({ file, title, desc, active, main, scripts = [], og = 'default', ld, article, tr, csp = CSP }) {
   const url = site.url + '/' + (file === 'index' ? '' : file + '.html');
   const nav = NAV.map(([p, l], i) => `<a href="${href(p)}"${active === p ? ' aria-current="page"' : ''}>${l}<kbd>${i + 1}</kbd></a>`).join('');
   const two = TRPAGES.includes(file), path = file === 'index' ? '' : file + '.html', alt = two ? `<link rel="alternate" hreflang="en" href="${site.url}/${path}">\n<link rel="alternate" hreflang="tr" href="${site.url}/tr/${path}">\n` : '';
@@ -126,7 +126,7 @@ function page({ file, title, desc, active, main, scripts = [], og = 'default', l
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -348,6 +348,7 @@ function same(slug, a, z) {
   const parts = (h) => [/<pre[\s\S]*?<\/pre>/g, /<code>[\s\S]*?<\/code>/g, /href="[^"]*"/g, /src="[^"]*"/g, /CVE-\d+-\d+/g].map((re) => (h.match(re) || []).sort().join('\n'));
   const x = parts(a), y = parts(z); x.forEach((s, i) => { if (s !== y[i]) { console.error('src/content/tr/' + slug + '.html differs from the English text in ' + ['pre', 'code', 'links', 'images', 'CVE numbers'][i]); process.exitCode = 1; } });
 }
+const LINKED = ['oauth-scheme', 'car-scheme', 'scheme-token', 'deeplink-auth', 'msa-deeplink'];
 wire.forEach((c, i) => {
   const p = wire[i - 1], n = wire[i + 1], m = META[c.slug], own = read(`src/content/tr/${c.slug}.html`); same(c.slug, body[c.slug], own);
   const ld = (x, u) => ({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: x.h1, description: x.desc, inLanguage: u ? 'tr' : 'en', datePublished: c.date, author: { '@type': 'Person', name: site.name, url: site.url }, image: `${site.url}/assets/og/${c.slug}.png` });
@@ -360,7 +361,7 @@ ${facts(c, d)}
 ${d(stepsHtml(x))}
 ${lensed(c.slug)}<div class="note-b">${d(tocHtml(toc)).replace('On this page', d === done ? 'Bu sayfada' : 'On this page')}<div class="prose">
 ${d(h)}
-${sign(c)}
+${LINKED.includes(c.slug) ? `<p class="try"><a class="btn alt" href="link-check.html">Check the links in your own manifest</a></p>\n` : ''}${sign(c)}
 </div></div>
 <nav class="pn" aria-label="More writeups">${p ? `<a href="${p.slug}.html" rel="prev"><span>Previous</span>${esc(p.title)}</a>` : '<span></span>'}${n ? `<a class="n" href="${n.slug}.html" rel="next"><span>Next</span>${esc(n.title)}</a>` : `<a class="n" href="androscope.html"><span>Next</span>AndroScope</a>`}</nav>
 </article>`;
@@ -462,6 +463,8 @@ const picks = [['androscope', 'AndroScope', 'Reads an Android app, orders up to 
 page({
   file: 'tools', active: 'tools', title: 'Tools, mitsec', desc: 'Open-source security tools by mitsec: AndroScope, WPSniper, NextForge, GitLabSniper, KeySniper, AndroHunter and more.',
   main: `<section class="head"><h1>Tools</h1><p class="big">AndroScope comes first. The rest is public on GitHub. Use them only on systems you own or have written permission to test.</p></section>
+<section class="sec"><div class="sec-h"><h2>In your browser</h2></div>
+  <div class="rows"><a class="row" href="link-check.html">${map('oauth-scheme')}<span class="row-t">Deep link check</span><span class="row-b">Paste an Android manifest and see which links have no owner.</span><span class="row-m"><span>Android</span></span></a></div></section>
 <section class="sec"><div class="sec-h"><h2>With a writeup</h2></div>
   <div class="rows">${picks.map(([s, t, d, k]) => `<a class="row" href="${s}.html">${map(s)}<span class="row-t">${t}</span><span class="row-b">${esc(d)}</span><span class="row-m"><span>${k}</span></span></a>`).join('')}</div></section>
 <section class="sec"><div class="sec-h"><h2>On GitHub</h2><p data-repos-note>Public repositories, most recently updated first.</p></div>
@@ -486,6 +489,53 @@ ${site.cves.map(([id, y, s, t, n]) => `<tr><td>${id}</td><td>${t}</td><td>${n}</
 <p class="plat">Bug bounty platforms: ${['HackerOne', 'Bugcrowd', 'Intigriti'].map((n) => `<a href="${site.profiles.find((p) => p[0] === n)[1]}" rel="me noopener" target="_blank">${n}</a>`).join(', ')} and YesWeHack.</p></section>`,
 });
 
+/* ---------- deep link check ---------- */
+{
+  const ex = { manifest: read('src/link-check/example.xml').trim(), file: read('src/link-check/assetlinks.json').trim(), host: 'www.lab.example', fp: JSON.parse(read('src/link-check/assetlinks.json'))[0].target.sha256_cert_fingerprints[0] };
+  const MEAN = [
+    ['open', 'No owner', 'A custom scheme such as myapp://. Any app can declare the same one, so whatever the link carries can end up there.'],
+    ['off', 'Not verified', 'An https link that the app asks for but the domain does not confirm. Since Android 12 the browser takes it.'],
+    ['ask', 'Not proven yet', 'The manifest is right. The answer now depends on the assetlinks.json file of that domain.'],
+    ['ok', 'Verified', 'The domain names this package and this certificate. Another app only gets the link if the domain or the user allows it.'],
+  ];
+  page({
+    file: 'link-check', active: 'tools', og: 'link-check', title: 'Deep link check for Android manifests | mitsec', desc: 'Paste an Android manifest and see who can receive each link: custom schemes without an owner, App Links that never get verified, and wrong assetlinks.json files. Runs in the browser.', scripts: ['assets/js/link-check.js'],
+    csp: CSP.replace(' https://api.github.com', ''),
+    main: `<section class="head lk-top"><h1>Who gets your deep links?</h1><p class="big">Paste an Android manifest. For every link it declares, you see whether the app owns it or another app can take it. Your text stays on this page, no request is made with it.</p></section>
+<section class="sec lk" data-links>
+  <div class="lk-g">
+    <div class="lk-i"><div>
+      <label for="lk-src">AndroidManifest.xml, or only the part with the intent filters</label>
+      <textarea id="lk-src" data-src rows="19" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+      <p class="lk-c" data-hint hidden>An invented wallet app, as an example. Paste your own manifest over it.</p>
+      <div class="lk-b"><label class="btn alt"><input type="file" data-file accept=".xml,text/xml,application/xml">Open a file</label><button type="button" class="btn alt" data-ex>Load the example</button><button type="button" class="btn alt" data-clear>Clear</button></div>
+      <label for="lk-pkg">Package name, if the manifest does not say it</label>
+      <input id="lk-pkg" data-pkg type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <label for="lk-fp">SHA-256 fingerprint of the signing certificate</label>
+      <input id="lk-fp" data-fp type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <p class="lk-e" data-fperr role="status"></p>
+      <p class="lk-c">Read it from the APK with <code>apksigner verify --print-certs app.apk</code></p>
+    </div></div>
+    <div class="lk-o">
+      <p class="lk-sum" aria-live="polite" data-sum>This tool needs JavaScript.</p>
+      <ol data-out></ol>
+      <p class="lk-side" data-side></p>
+      <p class="lk-r"><button type="button" class="btn alt" data-report>Copy the result</button><span role="status" data-said></span></p>
+    </div>
+  </div>
+</section>
+<section class="sec lk-m"><div class="sec-h"><h2>What the answers mean</h2></div>
+  <dl>${MEAN.map(([v, t, d]) => `<div data-v="${v}"><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+</section>
+<section class="sec lk-n2"><div class="sec-h"><h2>What it cannot see</h2></div>
+  <ul><li>What the app does with a link after it arrives. A verified link can still carry a bad value.</li><li>How the server sends the file. It has to answer over https, without a redirect, as application/json.</li><li>Entries that a library adds during the build, unless you paste the merged manifest from the finished app.</li></ul>
+  <p>The last word is on the phone: <code>adb shell pm get-app-links lab.wallet.app</code> lists each domain and its state on Android 12 and up. The rules on this page follow the <a href="https://developer.android.com/training/app-links/verify-applinks" rel="noopener" target="_blank">Android documentation</a>.</p>
+</section>
+<section class="sec"><div class="sec-h"><h2>What happens when nobody owns the link</h2></div><div class="rows">${LINKED.slice(0, 3).map((s) => row(bySlug[s])).join('\n')}</div></section>
+${inert('link-example', ex)}`,
+  });
+}
+
 /* ---------- small pages ---------- */
 page({ file: '404', title: 'Page not found, mitsec', desc: 'This page does not exist.', main: `<section class="head"><h1>Nothing at this address</h1><p class="big">The page moved or never existed. Every writeup is listed on one page.</p><p class="acts"><a class="btn" href="writeups.html">Open writeups</a><a class="btn alt" href="./">Go home</a></p></section>` });
 fs.writeFileSync('404.html', read('404.html').replace('<head>', '<head>\n<base href="/">').replace(/<link rel="canonical"[^>]*>\n/, ''));
@@ -493,7 +543,7 @@ fs.writeFileSync('stats.html', `<!doctype html><html lang="en"><meta charset="ut
 
 /* ---------- search, feed, sitemap ---------- */
 fs.writeFileSync('assets/data/search.json', JSON.stringify([
-  ...NAV.map(([p, l]) => ({ t: l, d: 'Page', u: href(p) })), { t: 'Live session', d: 'AndroScope walkthrough', u: 'live-session.html' },
+  ...NAV.map(([p, l]) => ({ t: l, d: 'Page', u: href(p) })), { t: 'Live session', d: 'AndroScope walkthrough', u: 'live-session.html' }, { t: 'Deep link check', d: 'Tool in the browser', u: 'link-check.html', k: 'app links assetlinks.json manifest custom scheme autoVerify android' },
   ...Object.entries(themes).map(([n, t]) => ({ t: t.label + ' theme', d: 'Theme', th: n, k: 'colour color dark switch' })),
   ...cases.map((c) => ({ t: c.title, d: c.cve || c.tag, u: c.slug + '.html', k: [c.blurb, ...c.tags, SURFACE[c.surface]].join(' ') })),
   ...site.cves.map(([id, , , t, n]) => ({ t: id, d: t, u: 'research.html', k: n })),
@@ -506,7 +556,7 @@ fs.writeFileSync('feed.xml', `<?xml version="1.0" encoding="utf-8"?>
 ${recent.map((c) => `<item><title>${esc(c.title)}</title><link>${site.url}/${c.slug}.html</link><guid>${site.url}/${c.slug}.html</guid><pubDate>${new Date(c.date).toUTCString()}</pubDate><description>${esc(c.blurb)}</description></item>`).join('\n')}
 </channel></rss>\n`);
 fs.writeFileSync('assets/data/search-tr.json', JSON.stringify(JSON.parse(read('assets/data/search.json')).map((x) => ({ ...x, t: /github|Profile/i.test(x.d) ? x.t : say(x.t, 'search'), d: say(x.d, 'search'), k: [x.k, x.t].filter(Boolean).join(' '), u: x.u && (x.u === './' ? 'tr/' : TRPAGES.includes(x.u.replace('.html', '')) ? 'tr/' + x.u : x.u) }))));
-const urls = ['', ...TRPAGES.map((p) => 'tr/' + (p === 'index' ? '' : p + '.html')), 'androscope.html', 'tools.html', 'writeups.html', 'research.html', 'live-session.html', ...wire.map((c) => c.slug + '.html')];
+const urls = ['', ...TRPAGES.map((p) => 'tr/' + (p === 'index' ? '' : p + '.html')), 'androscope.html', 'tools.html', 'writeups.html', 'research.html', 'live-session.html', 'link-check.html', ...wire.map((c) => c.slug + '.html')];
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log('built', urls.length + 2, 'pages');
