@@ -1,0 +1,40 @@
+:root{--x-070B2E:#0E0E0F;--x-1A2570:#2D2E30;--x-26359E:#424345;--x-2B62A6:#5E5F61;--x-6B6446:#6A2521;--x-443C94:#48494C;--x-7C4566:#733B37;--x-5A6FE8:#797A7D;--x-93A8FF:#AAABAD;--x-54E6FF:#F4F4F4;--x-FFE45C:#FF4B3E;--x-B9A2FF:#9A9A9A;--x-FF7A8F:#FF7A6E;--x-2D46CD:#56585B;--x-1C2CA8:#3F4043;--x-A78BFF:#9A9A9A;--x-C3CCF7:#CBCBCC;--x-E6EBFF:#E8E8E9;--x-A9B6EE:#B5B6B8;--x-FF7A90:#FFB3AB;--x-0D1445:#18191A;--x-131C60:#242426;--x-25318A:#3B3C3E;--x-A3AFE6:#AFAFB1;--x-5A68C9:#6F7073;--x-7F8BD0:#8D8E90;--x-18237A:#2E2F31;--x-C3D0FF:#CECFD0;--x-0A103C:#141416;--x-2C3A9E:#454649;--x-3A48A8:#515254;--x-3A48B4:#535457;--x-070B2E-_14:rgba(14,14,15,.14);--x-040720-_82:rgba(8,8,9,.82);--x-54E6FF-_42:rgba(244,244,244,.42);--x-54E6FF-_07:rgba(244,244,244,.07);--x-3A1250:#432624;--x-8FB4FF:#B1B2B4;--x-C79BFF:#9A9A9A;--x-2F3D9E:#47484B}
+[data-theme=thermal]{--x-070B2E:#1C0817;--x-1A2570:#491E3E;--x-26359E:#682B59;--x-2B62A6:#7E5071;--x-6B6446:#725526;--x-443C94:#6A385C;--x-7C4566:#7B323A;--x-5A6FE8:#A86194;--x-93A8FF:#D09BC0;--x-54E6FF:#FF8A4C;--x-FFE45C:#FFD23F;--x-B9A2FF:#E8579F;--x-FF7A8F:#FF6B6B;--x-2D46CD:#873973;--x-1C2CA8:#692359;--x-A78BFF:#E8579F;--x-C3CCF7:#E0C6D7;--x-E6EBFF:#F4E8F0;--x-A9B6EE:#D0ADC5;--x-FF7A90:#FF5A5A;--x-0D1445:#2C0F24;--x-131C60:#3D1633;--x-25318A:#5C294F;--x-A3AFE6:#C8A7BE;--x-5A68C9:#965D86;--x-7F8BD0:#AB829F;--x-18237A:#4D1C41;--x-C3D0FF:#E5C8DC;--x-0A103C:#250C1F;--x-2C3A9E:#6A305B;--x-3A48A8:#763E67;--x-3A48B4:#7C3D6C;--x-070B2E-_14:rgba(28,8,23,.14);--x-040720-_82:rgba(19,5,15,.82);--x-54E6FF-_42:rgba(255,138,76,.42);--x-54E6FF-_07:rgba(255,138,76,.07);--x-3A1250:#4E1E29;--x-8FB4FF:#D4A4C5;--x-C79BFF:#E8579F;--x-2F3D9E:#6B335D}
+[data-theme=phosphor]{--x-070B2E:#02150A;--x-1A2570:#073A23;--x-26359E:#075333;--x-2B62A6:#416D54;--x-6B6446:#625323;--x-443C94:#24583D;--x-7C4566:#6C3F33;--x-5A6FE8:#468E67;--x-93A8FF:#8BBB9E;--x-54E6FF:#7CFFB2;--x-FFE45C:#FFB84D;--x-B9A2FF:#5BC8A8;--x-FF7A8F:#FF7A6B;--x-2D46CD:#036C42;--x-1C2CA8:#005130;--x-A78BFF:#5BC8A8;--x-C3CCF7:#BED5C7;--x-E6EBFF:#E4EFE8;--x-A9B6EE:#A4C2AF;--x-FF7A90:#FF7A6B;--x-0D1445:#032213;--x-131C60:#01301B;--x-25318A:#0F4A2E;--x-A3AFE6:#9DBBA8;--x-5A68C9:#498161;--x-7F8BD0:#759B84;--x-18237A:#003D22;--x-C3D0FF:#C0D9C9;--x-0A103C:#021C0F;--x-2C3A9E:#145637;--x-3A48A8:#276243;--x-3A48B4:#226644;--x-070B2E-_14:rgba(2,21,10,.14);--x-040720-_82:rgba(2,14,6,.82);--x-54E6FF-_42:rgba(124,255,178,.42);--x-54E6FF-_07:rgba(124,255,178,.07);--x-3A1250:#3A2B1F;--x-8FB4FF:#95C1A7;--x-C79BFF:#5BC8A8;--x-2F3D9E:#195839}
+.sw-carbon{background:linear-gradient(135deg,#47484C 50%,#FF4B3E 50%)}.sw-thermal{background:linear-gradient(135deg,#722D61 50%,#FFD23F 50%)}.sw-phosphor{background:linear-gradient(135deg,#005B36 50%,#FFB84D 50%)}
+/* Everything that moves. Loaded only when the visitor wants motion: the system setting decides, the switch in the footer overrides it. */
+html{scroll-behavior:smooth}
+.lens .xw{animation:wire 1s linear infinite}@keyframes wire{to{stroke-dashoffset:-11}}
+@view-transition{navigation:auto}
+.top{view-transition-name:top}
+.nav a[aria-current]{view-transition-name:nav-on}
+.note-h .map{view-transition-name:map}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:print .46s steps(18,end) both}
+::view-transition-old(map),::view-transition-new(map){image-rendering:pixelated;height:100%;width:100%}
+.vt-theme::view-transition-new(root){animation-duration:.75s;animation-timing-function:steps(34,end)}
+.vt-local::view-transition-new(root){animation:none}
+.vt-local::view-transition-old(root){display:none}
+
+/* selection fills in cell by cell, the way a cursor drags */
+.row,.btn,.nav a:not([aria-current]),.chips button:not([aria-pressed=true]){background-image:linear-gradient(var(--fill,var(--raise2)),var(--fill,var(--raise2)));background-repeat:no-repeat;background-size:0 100%;transition:background-size .26s steps(12,end),color .12s,border-color .12s}
+.row:hover,.btn:hover,.nav a:not([aria-current]):hover,.chips button:not([aria-pressed=true]):hover:hover{background-size:100% 100%}
+.row:hover,.nav a:not([aria-current]):hover{background-color:transparent}
+.btn{--fill:var(--text)}.btn:hover{background-color:var(--yellow)}
+.btn.alt{--fill:var(--raise2)}.btn.alt:hover{background-color:var(--ground)}
+.row{box-shadow:none!important}
+.row-t{transition:transform .26s steps(6,end)}
+.row:hover .row-t{transform:translateX(10px)}
+.btn:active{transform:translateY(2px)}
+
+.hof i{transform-origin:0 50%}
+.fx .hof i{transform:scaleX(0)}
+.fx .hof .grow i{transform:none;transition:transform 1s steps(40,end)}
+.scope figure{position:relative;overflow:hidden;transition:transform .35s ease-out}
+.scope figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--x-54E6FF-_42),var(--x-54E6FF-_07) 22%,transparent 46%);border-bottom:2px solid var(--cyan);transform:translateY(-101%)}
+.scope figure.scan::after{animation:scan 2.3s cubic-bezier(.5,0,.4,1) .15s 1 both}
+dialog[open]{animation:open .2s steps(7,end)}
+dialog[open]::backdrop{animation:dim .2s}
+.nav.open{animation:open .22s steps(8,end)}
+.as-out li.hit{animation:hit 1.1s steps(12,end)}

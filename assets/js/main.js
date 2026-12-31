@@ -73,7 +73,7 @@
       none.hidden = n > 0;
     };
     const pick = (v) => { f = v; chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.f === v)); run(); };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+    const calm = window.mitsecCalm, root = document.documentElement;
     chips.forEach((c) => c.addEventListener('click', () => {
       if (calm || !document.startViewTransition) return pick(c.dataset.f);
       rows.forEach((r) => { r.style.viewTransitionName = 'w-' + r.getAttribute('href').replace(/^tr\/|\.html$/g, ''); }); root.classList.add('vt-local');

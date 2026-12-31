@@ -70,7 +70,7 @@ for (const f of fs.readdirSync('src/img').filter((x) => x.endsWith('.svg'))) {
 }
 for (const j of ['hero', 'core', 'fx', 'theme', 'lens', 'scope', 'intro']) need(read(`assets/js/${j}.js`));
 {
-  const css = { main: tokenise(read('src/css/main.css')) };
+  const css = { main: tokenise(read('src/css/main.css')), motion: tokenise(read('src/css/motion.css')) };
   Object.values(body).forEach(tokenise);
   for (const [n, s] of Object.entries(css)) fs.writeFileSync(`assets/css/${n}.css`, vars() + '\n' + s);
 }
@@ -147,6 +147,7 @@ ${alt}<meta property="og:type" content="${article ? 'article' : 'website'}">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${v('assets/js/theme.js')}"></script>
 <link rel="stylesheet" href="${v('assets/css/main.css')}">
+<link rel="stylesheet" href="${v('assets/css/motion.css')}" media="(prefers-reduced-motion:no-preference)" data-moves>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="p-${article ? 'note' : file}">
 <a class="skip" href="#main">Skip to content</a>
@@ -168,8 +169,10 @@ ${main}
   </div>
   <ul class="foot-links">${site.profiles.map(([n, u]) => `<li><a href="${u}" rel="me noopener" target="_blank">${n}</a></li>`).join('')}</ul>
   ${themeSwitch}
+  <p class="mo"><button type="button" data-motion="on" hidden>Turn motion on</button><button type="button" data-motion="off" hidden>Turn motion off</button></p>
   <p class="foot-end"><span>© 2026 ${site.name}, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
-</footer>
+</footer>${file === 'index' ? `
+<div class="still" role="region" aria-label="Motion" data-still hidden><p>Your system asks for less motion, so this page stands still.</p><button type="button" class="btn" data-motion="on">Turn motion on</button><button type="button" data-motion="off">Keep it still</button></div>` : ''}
 <dialog class="pal" id="pal" aria-label="Search the site">
   <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
   <ul></ul>

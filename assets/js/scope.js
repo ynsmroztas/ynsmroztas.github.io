@@ -3,7 +3,7 @@
   'use strict';
   const T = (s, ...a) => ((window.mitsecTR || {})[s] || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, col = (h) => (window.mitsecColour ? window.mitsecColour(h) : h);
+  const calm = window.mitsecCalm, col = (h) => (window.mitsecColour ? window.mitsecColour(h) : h);
   const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
 
   /* each step looks up its priority and reason from the traits it depends on */

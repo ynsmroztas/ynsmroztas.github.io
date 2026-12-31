@@ -22,6 +22,7 @@ No dependencies. Commit the result and GitHub Pages publishes `main`.
 | `src/repos.json` | Tool list shown when the GitHub API cannot be reached |
 | `src/og.py` | Renders share images into `assets/og/` (run after adding a writeup) |
 | `src/css/`, `assets/js/` | Design and behaviour. `assets/css/` is generated |
+| `src/css/motion.css` | Everything that moves. Loaded when the system or the visitor allows motion |
 | `src/themes.mjs` | The three themes (Carbon, Thermal, Phosphor) and how the source palette maps to them |
 | `src/img/`, `src/photos.py` | Drawings and photos before tinting; output goes to `assets/t/<theme>/` |
 | `src/lion.json` | The lion mark |

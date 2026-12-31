@@ -5,7 +5,7 @@
   const T = (s, ...a) => ((window.mitsecTR || {})[s] || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const root = document.querySelector('[data-core]'); if (!root) return;
   const view = root.querySelector('[data-core-view]'), panel = root.querySelector('[data-core-panel]'), ctl = root.querySelector('[data-core-controls]'), pos = root.querySelector('[data-pos]'), play = root.querySelector('[data-play]');
-  const data = JSON.parse(root.querySelector('[data-core-data]').textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const data = JSON.parse(root.querySelector('[data-core-data]').textContent), calm = window.mitsecCalm;
   const boot = new IntersectionObserver((e) => {
     if (!e[0].isIntersecting) return; boot.disconnect();
     const s = document.createElement('script'); s.src = 'assets/js/vendor/three.r128.min.js'; s.onload = () => { try { start(); } catch (err) { root.classList.remove('on'); ctl.hidden = true; } }; document.head.append(s);
@@ -109,7 +109,7 @@
     root.querySelector('[data-prev]').addEventListener('click', () => go(active - 1, true));
     root.querySelector('[data-next]').addEventListener('click', () => go(active + 1, true));
     const setPlay = (p) => { playing = p; play.textContent = T(p ? 'Pause' : 'Play'); play.setAttribute('aria-pressed', p); hold = performance.now(); };
-    play.addEventListener('click', () => setPlay(!playing));
+    play.addEventListener('click', () => { if (calm) window.mitsecMotion(true); else setPlay(!playing); });
     panel.addEventListener('focusin', () => setPlay(false));
 
     addEventListener('themechange', () => {

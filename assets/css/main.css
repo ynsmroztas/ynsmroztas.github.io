@@ -17,7 +17,7 @@
   --edge:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--text);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden}
 ::selection{background:var(--yellow);color:var(--ground)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
@@ -68,6 +68,9 @@ h2{font-size:clamp(1.5rem,2.7vw,2.3rem)}
 .foot .themes{margin:26px 0 0;gap:6px 26px;flex-wrap:wrap}
 .foot .themes button{padding:0 2px}
 .foot .themes [aria-pressed=true]{font-weight:650}
+.mo{margin-top:14px}.mo button{min-height:44px;padding:0;background:none;border:0;border-bottom:1px solid var(--mute)}.mo button:hover{border-color:var(--yellow);color:var(--yellow)}
+.still{position:fixed;z-index:60;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:14px 20px;width:max-content;max-width:calc(100vw - 32px);padding:14px 16px 14px 20px;background:var(--raise);border:1px solid var(--x-5A68C9);border-top:3px solid var(--yellow);line-height:1.4}.still[hidden]{display:none}.still p{max-width:30em}.still button{min-height:44px;padding:8px 16px;white-space:nowrap}.still [data-motion=off]{background:none;border:1px solid var(--x-5A68C9)}
+@media (max-width:700px){.still{flex-wrap:wrap;width:auto;left:16px;right:16px;bottom:16px;transform:none}}
 
 /* hero */
 .hero{position:relative;height:calc(100svh - 60px);min-height:600px;max-height:1040px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-bottom:1px solid var(--line);cursor:crosshair}
@@ -260,7 +263,6 @@ figcaption{margin-top:10px;color:var(--mute);font-size:1rem;line-height:1.45}
 .lens .xt{font:400 16px var(--mono);font-stretch:75%;letter-spacing:-.6px;fill:var(--x-C3CCF7)}.lens .xk{fill:var(--x-FFE45C);font-weight:600}.lens .xn~text.xk{fill:var(--x-FFE45C)}
 .lens .xw{fill:none;stroke:var(--x-54E6FF);stroke-width:2;stroke-dasharray:6 5}.lens .xd{fill:var(--x-54E6FF)}
 .lens .lo{fill:none;stroke:var(--x-070B2E);stroke-width:12;opacity:.45}.lens .lr{fill:none;stroke:var(--x-FFE45C);stroke-width:7}.lens .lt{fill:none;stroke:var(--x-E6EBFF);stroke-width:2.4;stroke:var(--x-7F8BD0)}
-@media (prefers-reduced-motion:no-preference){.lens .xw{animation:wire 1s linear infinite}@keyframes wire{to{stroke-dashoffset:-11}}}
 /* lens inside a writeup */
 .note-x{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,70px);align-items:center;margin-block:clamp(40px,5vw,72px);padding-block:clamp(24px,3vw,40px);border-block:1px solid var(--line)}
 .note-x h2{font-size:clamp(1.5rem,2.6vw,2.2rem)}.note-xi{color:var(--mute);margin-top:10px}
@@ -445,7 +447,6 @@ dialog::backdrop{background:var(--x-040720-_82)}
   .chips button{padding-inline:13px}
   .prose pre{padding:16px;font-size:.76rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.top,.foot,.toc,.pn{display:none}body{background:#fff;color:#000}}
 
 /* writeup stack */
@@ -506,41 +507,6 @@ dialog::backdrop{background:var(--x-040720-_82)}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--yellow);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  .top{view-transition-name:top}
-  .nav a[aria-current]{view-transition-name:nav-on}
-  .note-h .map{view-transition-name:map}
-  ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
-  ::view-transition-old(root){animation:none}
-  ::view-transition-new(root){animation:print .46s steps(18,end) both}
-  ::view-transition-old(map),::view-transition-new(map){image-rendering:pixelated;height:100%;width:100%}
-  .vt-theme::view-transition-new(root){animation-duration:.75s;animation-timing-function:steps(34,end)}
-  .vt-local::view-transition-new(root){animation:none}
-  .vt-local::view-transition-old(root){display:none}
-
-  /* selection fills in cell by cell, the way a cursor drags */
-  .row,.btn,.nav a:not([aria-current]),.chips button:not([aria-pressed=true]){background-image:linear-gradient(var(--fill,var(--raise2)),var(--fill,var(--raise2)));background-repeat:no-repeat;background-size:0 100%;transition:background-size .26s steps(12,end),color .12s,border-color .12s}
-  .row:hover,.btn:hover,.nav a:not([aria-current]):hover,.chips button:not([aria-pressed=true]):hover:hover{background-size:100% 100%}
-  .row:hover,.nav a:not([aria-current]):hover{background-color:transparent}
-  .btn{--fill:var(--text)}.btn:hover{background-color:var(--yellow)}
-  .btn.alt{--fill:var(--raise2)}.btn.alt:hover{background-color:var(--ground)}
-  .row{box-shadow:none!important}
-  .row-t{transition:transform .26s steps(6,end)}
-  .row:hover .row-t{transform:translateX(10px)}
-  .btn:active{transform:translateY(2px)}
-
-  .hof i{transform-origin:0 50%}
-  .fx .hof i{transform:scaleX(0)}
-  .fx .hof .grow i{transform:none;transition:transform 1s steps(40,end)}
-  .scope figure{position:relative;overflow:hidden;transition:transform .35s ease-out}
-  .scope figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--x-54E6FF-_42),var(--x-54E6FF-_07) 22%,transparent 46%);border-bottom:2px solid var(--cyan);transform:translateY(-101%)}
-  .scope figure.scan::after{animation:scan 2.3s cubic-bezier(.5,0,.4,1) .15s 1 both}
-  dialog[open]{animation:open .2s steps(7,end)}
-  dialog[open]::backdrop{animation:dim .2s}
-  .nav.open{animation:open .22s steps(8,end)}
-  .as-out li.hit{animation:hit 1.1s steps(12,end)}
-}
 @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes scan{to{transform:translateY(101%)}}

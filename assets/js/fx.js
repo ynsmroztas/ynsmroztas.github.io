@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.mitsecCalm) return;
   document.documentElement.classList.add('fx');
 
   /* text resolves from its own hex codes; the face is monospaced so nothing reflows */

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = (s, ...a) => ((window.mitsecTR || {})[s] || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width:700px)');
+  const calm = window.mitsecCalm, small = matchMedia('(max-width:700px)');
   function Lens(svg) {
     const ring = svg.querySelector('[data-ring]'), clip = svg.querySelector('[data-clip]');
     let x = +clip.getAttribute('cx'), y = +clip.getAttribute('cy'), tx = x, ty = y, run = 0, was = 0, vx = x, vy = y;

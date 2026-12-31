@@ -4,7 +4,7 @@
   'use strict';
   const host = document.querySelector('[data-hero]'); if (!host) return;
   const cv = host.querySelector('canvas'), ctx = cv.getContext('2d'), offEl = host.querySelector('[data-off]'), ascEl = host.querySelector('[data-ascii]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = window.mitsecCalm;
   const C = window.mitsecColour; let G, DIM, LIT;
   function ink() { G = C('#070B2E'); DIM = [C('#1A2570'), C('#26359E'), C('#2B62A6'), C('#6B6446'), C('#443C94'), C('#7C4566')]; LIT = [C('#5A6FE8'), C('#93A8FF'), C('#54E6FF'), C('#FFE45C'), C('#B9A2FF'), C('#FF7A8F')]; }
   const cls = (c) => (c <= 32 ? 0 : c >= 97 && c <= 122 ? 1 : c >= 65 && c <= 90 ? 2 : c >= 48 && c <= 57 ? 3 : c === 60 || c === 62 || c === 47 || c === 58 ? 5 : 4);
