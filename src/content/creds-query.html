@@ -1,0 +1,43 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.labnet.console</code> sent login as <code>POST</code> but put <code>email</code> and the plaintext password in the query string. TLS was on. The secret still landed in logs and in a third-party error SDK breadcrumb.</p>
+      <div class="call">Class: secret in URL query. AndroScope saw it on the RN bridge before TLS. Fix: move fields into the POST body.</div>
+
+      <h2>Lab frames</h2>
+      <p>Rebuilt from the device captures. Same layout — status bar, yellow RN lines, keychain block, soft keyboard. Account and vendor host replaced.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/img/creds-bridge.svg" alt="Redacted AndroScope bridge capture"/>
+          <figcaption>Frame 1 — Sentry breadcrumb + keychain, password redacted</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/creds-url.svg" alt="Redacted login URL capture"/>
+          <figcaption>Frame 2 — POST login URL with password=[REDACTED]</figcaption>
+        </figure>
+      </div>
+
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="dim">[RN-native]</span> NetworkingModule
+  POST  https://login.labnet.example/session/login<span class="bad">?email=lab.user%40example.com&password=[REDACTED]</span>
+
+<span class="dim">[RN-native]</span> error-sdk.Breadcrumb
+  url=…/session/login<span class="bad">?email=…&password=[REDACTED]</span>
+
+<span class="ok">[keychain]</span> setGenericPassword
+  arg0=lab.user@example.com
+  arg2=<span class="bad">[REDACTED]</span>
+
+mitsec@com.labnet.console:</pre>
+
+      <h2>Why the URL is the wrong place</h2>
+      <p>The request already declared JSON content-type. The body was unused. Query strings are copied into access logs, WAF events, and HTTP breadcrumbs.</p>
+      <h2>Two consumers</h2>
+      <ol>
+        <li>Error-monitoring SDK breadcrumb <code>url</code> held the raw login URL.</li>
+        <li>Cookie helper received the same URL.</li>
+      </ol>
+      <h2>Fix</h2>
+      <ul>
+        <li>Move email, password, remember_user into the POST body.</li>
+        <li>Scrub the login path in the error SDK.</li>
+        <li>Purge historical URL logs that stored the parameter.</li>
+      </ul>

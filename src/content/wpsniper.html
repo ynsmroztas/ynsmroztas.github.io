@@ -1,0 +1,58 @@
+<figure class="media-full">
+        <img src="assets/img/wpsniper-banner.svg" alt="WPSniper wordmark"/>
+        <figcaption>Operator mark. Detect-only. Authorized lab.</figcaption>
+      </figure>
+      <h2>Summary</h2>
+      <p>CVE-2026-87902 sits in page-template resolution. WordPress builds <code>page-{$pagename}.php</code> from a URL-derived, url-decoded query variable and <code>locate_template()</code> includes the result. On affected builds the path is not forced to stay inside an allowed theme directory.</p>
+      <p>A closed include needs two preconditions: a top-level theme folder whose name starts with <code>page-</code> (the documented <code>page-templates/</code> layout), and a readable <code>.php</code> target for the web-server account. RCE is a possible follow-on. That follow-on is not on this page and not in the public helper.</p>
+      <p>Finder on the CVE: Robert (ressl), WordPress HackerOne. Patch window starts at 7.1.2 with backports to 4.7.37. This note is the class and the classifier.</p>
+      <figure class="media-full">
+        <img src="assets/img/wpsniper-term.svg" alt="Redacted WPSniper session"/>
+        <figcaption>Lab still. Host is lab.wordpress.local. Probe query painted out. No write gadget.</figcaption>
+      </figure>
+      <h2>What the operator does</h2>
+      <figure class="media-full">
+        <img src="assets/img/wpsniper-flow.svg" alt="WPSniper detect flow"/>
+        <figcaption>Fingerprint → page_id → theme dir → PEAR vs baseline.</figcaption>
+      </figure>
+      <ol>
+        <li>Home HTML + generator + <code>/feed/</code> — WordPress, version, theme slug.</li>
+        <li>REST <code>/wp-json/wp/v2/pages</code> or <code>page_id=</code> in HTML — a published page so the template path actually runs.</li>
+        <li><code>GET /wp-content/themes/{slug}/page-templates/</code> — 200 / 401 / 403 means the directory exists.</li>
+        <li>Baseline <code>?page_id=N</code> versus the include probe. Confirm is digest mismatch plus unique strong PEAR tokens.</li>
+      </ol>
+      <h2>Confirm rule</h2>
+      <p>A marketing page that mentions “pearcmd” is not a hit.</p>
+      <ul>
+        <li><strong>VULN</strong> — probe digest ≠ baseline, and at least one strong token is unique to the probe (<code>PEAR Version:</code>, <code>Usage: pear</code>, <code>PEAR_Config</code>, <code>Commands for pear</code>).</li>
+        <li><strong>INFO</strong> — affected version and/or <code>page-templates</code> directory, include not closed. Do not file critical on INFO.</li>
+        <li><strong>SAFE</strong> — patched branch, or include identical to baseline.</li>
+        <li><strong>SKIP</strong> — not WordPress.</li>
+      </ul>
+      <pre class="term"><span class="warn">weak token pearcmd already in baseline HTML     FP</span>
+<span class="ok">unique PEAR Version: + Usage: pear + Δlen        VULN</span>
+<span class="dim">locate_template appends .php · raw /etc/passwd is the wrong oracle</span></pre>
+      <h2>Redacted lab pass</h2>
+      <pre class="term"><span class="hi">WPSniper v1.3</span>  CVE-2026-87902
+<span class="dim">target</span>          https://lab.wordpress.local
+<span class="dim">generator</span>       6.8.3
+<span class="dim">theme</span>           twentytwelve
+<span class="warn">status</span>          affected
+<span class="dim">page_id</span>         2
+<span class="dim">theme dir</span>       /wp-content/themes/twentytwelve/page-templates/ → 403
+
+<span class="bad">VULN</span>            unique=['PEAR Version:','Usage: pear'] Δlen=+18420
+
+<span class="ok">patched</span>         7.1.2 · 7.0.6 · 6.8.10 · backports to 4.7.37
+mitsec@wordpress:</pre>
+      <h2>What this page will not do</h2>
+      <ul>
+        <li>No webshell, no <code>pearcmd config-create</code>, no OS exec.</li>
+        <li>No live customer hostname.</li>
+        <li>No instruction to run this against a host you do not own or have in writing.</li>
+      </ul>
+      <h2>Fix</h2>
+      <p>Upgrade to <strong>7.1.2</strong> or the backport for the branch: 7.0.6 · 6.9.9 · 6.8.10 … down to 4.7.37. The patch requires the resolved template path to stay inside an allowed theme directory. That is the fix, not a WAF rule.</p>
+      <h2>Repo</h2>
+      <p>WPSniper stays on GitHub. Classifier model. Written scope. Own lab.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/WPSniper" target="_blank" rel="me noopener">Open github.com/ynsmroztas/WPSniper →</a></p>

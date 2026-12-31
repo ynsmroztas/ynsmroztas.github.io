@@ -1,0 +1,60 @@
+<h2>Summary</h2>
+      <p>On a public Android client I call <code>com.vulnapp.portal</code> (lab build 5.4.4), the OAuth 2.0 authorization-code flow returned to a custom scheme: <code>vulnauth://oauth-callback/app</code>. Android does not prove who owns a custom scheme. A second package on the same device can register the same scheme and receive the returning intent.</p>
+      <p>The authorization request carried no <code>code_challenge</code>. Without PKCE, an authorization code is not bound to the client that started the login. That combination is the finding. Names, hosts, and tokens from the original program are not published here.</p>
+      <div class="call">Class: unverified custom-scheme redirect + public client without PKCE. Impact class: account takeover of the app’s identity provider session — if the token endpoint accepts the code alone.</div>
+
+      <h2>Lab frame</h2>
+      <p>Reconstructed from the live session. Original vendor chrome removed. Prompt is <code>mitsec@com.vulnapp.portal</code>.</p>
+      <div class="poc" aria-label="Redacted lab capture">
+        <div class="poc-ui">
+          <div class="bar">← Profile</div>
+          <h3>VulnApp account</h3>
+          <div class="poc-card">
+            <span class="poc-btn">SIGN IN</span>
+            <div class="poc-or">or</div>
+            <div class="poc-link">More information</div>
+          </div>
+          <p class="poc-hint">Sign in to use portal services on this device.</p>
+        </div>
+        <pre class="poc-term"><span class="dim">38</span>  Response tamper (client-trust)
+<span class="ok">39</span>  OAuth + PKCE observer          <span class="hi">★</span>
+<span class="dim">40</span>  WebSocket interceptor
+<span class="ok">D</span>  NATIVE & RUNTIME
+<span class="ok">48</span>  FULL AUTO (surface-aware)      <span class="hi">★</span>
+<span class="ok">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer           <span class="hi">★</span>
+
+<span class="hi">★ start-here for this app</span>
+<span class="ok">48</span>  surface-aware loadout
+<span class="ok">39</span>  OAuth + PKCE observer
+<span class="ok">14</span>  intent / deeplink capture
+
+mitsec@com.vulnapp.portal:</pre>
+      </div>
+
+      <h2>What AndroScope saw</h2>
+      <p>Rootless session. Intent hook on the lab process while the operator tapped Sign in. Two <code>Intent.getData</code> rows mattered:</p>
+      <ol>
+        <li>An HTTPS authorize URL on the IdP, with <code>response_type=code</code>, a <code>state</code>, and <code>redirect_uri=vulnauth://oauth-callback/app</code>. No <code>code_challenge</code> / <code>code_challenge_method</code>.</li>
+        <li>The custom-scheme return: <code>vulnauth://oauth-callback/app?code=[REDACTED]&state=[REDACTED]</code>.</li>
+      </ol>
+      <p>No Digital Asset Links check for that scheme. Tokens did not appear in the app sandbox before the code came back — the code is the portable secret in this flow.</p>
+
+      <h2>Why the two bugs stack</h2>
+      <p><strong>Custom schemes</strong> are an intent filter. They are not App Links. Any package can claim <code>vulnauth</code>. When the browser hands the redirect to Android, the resolver may show a chooser — or deliver to a default handler.</p>
+      <p><strong>PKCE</strong> (RFC 7636) is the control that still saves a public client if that intent is stolen. The client keeps a <code>code_verifier</code>. The server stored a challenge. The token request must prove the verifier. No challenge in the authorize URL means the code is not bound to the app that started login.</p>
+      <p>This page does not include a second APK, a receiver activity, or a token-endpoint request. Those belong in a private report, not a public writeup.</p>
+
+      <h2>Impact (class)</h2>
+      <p>If the token endpoint issues an access token (and a refresh token) for that code without a verifier, the holder of the code holds the user’s portal session. Scope depends on what the IdP actually grants — profile, documents, payments. Treat it as full account takeover of that identity, not a cosmetic deeplink bug.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Require PKCE S256 on the authorization server for every public client. Reject token requests with no matching verifier.</li>
+        <li>Move the redirect to a verified Android App Link (HTTPS + Digital Asset Links). Do not keep an unverified custom scheme as the primary callback.</li>
+        <li>Allowlist <code>redirect_uri</code> exactly. Do not accept a cousin scheme.</li>
+        <li>Re-test the mobile authorize URL until <code>code_challenge</code> is visible in the session transcript.</li>
+      </ul>
+
+      <h2>References</h2>
+      <p>RFC 8252 (OAuth 2.0 for Native Apps), RFC 7636 (PKCE), RFC 6749, Android App Links. Testing notes: Android 13, unrooted, AndroScope gadget-in-target. Original program identifiers removed under disclosure rules.</p>

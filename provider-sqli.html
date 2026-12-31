@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-page="provider-sqli">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Provider selection is SQL | mitsec</title>
+<meta name="description" content="AndroScope field note: exported ContentProvider concatenates selection. No payload on this page.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/provider-sqli.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Provider selection is SQL | mitsec">
+<meta property="og:description" content="AndroScope field note: exported ContentProvider concatenates selection. No payload on this page.">
+<meta property="og:url" content="https://ynsmroztas.github.io/provider-sqli.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/provider-sqli.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Provider selection is SQL","description":"AndroScope field note: exported ContentProvider concatenates selection. No payload on this page.","datePublished":"2026-08-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/provider-sqli.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>Provider selection is SQL</h1><p class="big">The exported provider took the caller's selection string and glued it into the query. Bind args never saw it.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/provider-sqli.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-08-31">31 Aug 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>AndroScope module</dt><dd>B13</dd></div><div><dt>Tags</dt><dd>AndroScope, CWE-89, ContentProvider, lab only</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#the-trick">The trick</a></li><li><a href="#what-androscope-is-allowed-to-say">What AndroScope is allowed to say</a></li><li><a href="#fix">Fix</a></li></ul></nav><div class="prose">
+<h2 id="the-trick">The trick</h2>
+      <p>Android <code>ContentProvider.query</code> looks like an API. Under it is SQLite. If the implementation concatenates <code>selection</code> or <code>sortOrder</code> into the statement instead of using <code>selectionArgs</code>, every caller who can reach that URI is speaking SQL with the provider's UID.</p>
+      <p>Lab package <code>lab.sample.app</code>. Authority <code>lab.sample.notes</code>. Exported. No read permission. Contacts-style stores on the platform fail the same way when a helper concatenates instead of binding.</p>
+      <svg class="diag" viewBox="0 0 860 240" role="img" aria-label="selection path">
+        <rect width="860" height="240" fill="var(--x-0A103C)" rx="18"/>
+        <rect x="36" y="50" width="200" height="80" rx="12" fill="var(--x-131C60)" stroke="var(--x-2F3D9E)"/>
+        <text x="52" y="96" fill="var(--x-A3AFE6)" class="m" font-size="13">caller query()</text>
+        <rect x="330" y="50" width="200" height="80" rx="12" fill="var(--x-131C60)" stroke="var(--x-FF7A8F)"/>
+        <text x="348" y="86" fill="var(--x-FF7A8F)" class="m" font-size="13">selection +</text>
+        <text x="348" y="108" fill="var(--x-A3AFE6)" class="s" font-size="13">string glue</text>
+        <rect x="624" y="50" width="200" height="80" rx="12" fill="var(--x-131C60)" stroke="var(--x-54E6FF)"/>
+        <text x="640" y="96" fill="var(--x-54E6FF)" class="m" font-size="13">SQLite</text>
+        <text x="36" y="180" fill="var(--x-FFE45C)" class="m" font-size="13">fix</text>
+        <text x="80" y="180" fill="var(--x-A3AFE6)" class="s" font-size="14">selectionArgs only. projection allowlist. un-export or perm-gate.</text>
+      </svg>
+      <pre class="term"><span class="dim">B</span>  APP ATTACK SURFACE
+<span class="ok">13</span>  Content Provider Probe          <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[prov]</span> authority lab.sample.notes · exported
+<span class="bad">[prov]</span> query() selection concatenated
+<span class="dim">[prov]</span> selectionArgs unused on that path
+<span class="dim">[prov]</span> no rows printed on this page
+
+mitsec@lab.sample.app:</pre>
+      <h2 id="what-androscope-is-allowed-to-say">What AndroScope is allowed to say</h2>
+      <p>Module 13 on an authorized lab build: authority, exported flag, whether <code>selection</code> is forwarded raw. It does not print table dumps. Empty cursor means you did not hit that URI, not that the glue is safe.</p>
+      <div class="call">Class: CWE-89 through an exported provider. Same shape as platform contact-store bugs when helpers skip bind args. No tautology kit here.</div>
+      <h2 id="fix">Fix</h2>
+      <ul>
+        <li>Every dynamic clause is a <code>?</code> plus <code>selectionArgs</code>.</li>
+        <li>Allowlist projection columns. Ignore caller <code>sortOrder</code> unless you parsed it.</li>
+        <li>Un-export the provider, or put a signature / dangerous permission on it.</li>
+        <li>Do not expose a notes / contacts / file-index URI to every UID on the device.</li>
+      </ul>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Lab build only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="artifactory-join.html" rel="prev"><span>Previous</span>Empty join key, admin token</a><a class="n" href="dex-load.html" rel="next"><span>Next</span>DEX from a writable path</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

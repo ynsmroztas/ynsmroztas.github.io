@@ -1,0 +1,76 @@
+<h2>Summary</h2>
+      <p>CVE-2026-18963 is an unauthenticated account-takeover class on Keycloak / Red Hat SSO. Two defects sit on the same reset-credentials path. Together they let a caller with a known username reach <code>UPDATE_PASSWORD</code> without the email proof the product advertised.</p>
+      <p>This is not “forgot password exists.” Forgot password existing is a feature. The finding is that the email step does not bind the session the way the design claims.</p>
+
+      <figure class="media-full">
+        <img src="assets/img/keysniper-term.svg" alt="Redacted KeySniper session: ATO class, execution ids truncated, passwords stripped"/>
+        <figcaption>Lab still rebuilt from the operator capture. Host is sso.lab.local. Users, emails, tokens and the new password painted out.</figcaption>
+      </figure>
+
+      <h2>The two defects</h2>
+      <ul>
+        <li><code>tryAnotherWay</code> stored a generic selector note that was <strong>not scoped</strong> to the current execution id.</li>
+        <li><code>ResetCredentialEmail.action()</code> called <code>context.success()</code> <strong>without</strong> checking <code>ACTION_TOKEN_USER_ID</code>.</li>
+      </ul>
+      <p>Unscoped state plus an unverified success flag is the chain. Persistence (“the password is now something else”) is the follow-on. Report the chain, not the follow-on, as the root cause.</p>
+
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="reset credentials class">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#C79BFF"/>
+        <text x="52" y="78" fill="#C79BFF" class="m" font-size="13">selector note</text>
+        <text x="52" y="102" fill="#E6EBFF" class="s" font-size="14">not bound to exec id</text>
+        <rect x="310" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="78" fill="#FFE45C" class="m" font-size="13">email action</text>
+        <text x="326" y="102" fill="#A3AFE6" class="s" font-size="14">success() unchecked</text>
+        <rect x="584" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="600" y="78" fill="#FF7A8F" class="m" font-size="13">UPDATE_PASSWORD</text>
+        <text x="600" y="102" fill="#A3AFE6" class="s" font-size="14">no email click</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">fix</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">26.7.2 / 26.6.6 / 26.4.15. Then keep Forgot Password off until the box is patched.</text>
+      </svg>
+
+      <h2>Confirm signal (class)</h2>
+      <p>A honest confirm is not a 200 on the login page. On an authorized lab the operator still looked for three things together:</p>
+      <ul>
+        <li>the selector form came back on the original reset URL</li>
+        <li>the <code>execution=</code> UUID rotated between the first selector and the pivot</li>
+        <li>the response carried <code>kc-passwd-update-form</code></li>
+      </ul>
+      <p>Selector leak without the update form is not this CVE. That path is a skip.</p>
+
+      <pre class="term"><span class="hi">CVE-2026-18963</span>  Keycloak / Red Hat SSO
+<span class="dim">class</span>            CWE-640  weak password recovery
+<span class="dim">impact</span>           unauthenticated account takeover
+<span class="dim">auth</span>             none
+<span class="ok">patched</span>          26.7.2 · 26.6.6 · 26.4.15
+<span class="bad">lab</span>              sso.lab.local · realm=master
+
+<span class="dim">detect is the default mode · no password body on this page</span>
+
+mitsec@keycloak:</pre>
+
+      <h2>Phases on the still</h2>
+      <p>The capture is an authorized lab tape. Phases, not a request list:</p>
+      <ol>
+        <li><strong>Probe</strong> — Keycloak origin, realm live, version often hidden.</li>
+        <li><strong>Reset reachable</strong> — forgot-password is enabled on that realm.</li>
+        <li><strong>Unscoped selector</strong> — the note is not tied to one execution id.</li>
+        <li><strong>Pivot</strong> — execution UUID changes. That is the leak.</li>
+        <li><strong>UPDATE_PASSWORD class</strong> — form present without the email click. This is <code>VULN</code>.</li>
+        <li><strong>ATO class</strong> — password actually written. That is a separate, destructive mode. Default on the public helper is detect.</li>
+      </ol>
+      <div class="call">Do not run a destructive mode on a host you do not own. Detect answers the question. Changing a password is an incident, not a screenshot.</div>
+
+      <h2>Affected lines</h2>
+      <p>Vulnerable below 26.7.2, and on the 26.6 / 26.4 trains below 26.6.6 and 26.4.15. Vendor fix is in those builds (Keycloak PR 51844). Confirm on the box you administer.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Upgrade first.</li>
+        <li>Until the box is on a fixed build, disable Forgot Password on every realm.</li>
+        <li>If the instance was reachable, treat reset sessions from the vulnerable window as untrusted and rotate those accounts.</li>
+      </ul>
+
+      <h2>Repo</h2>
+      <p>KeySniper stays on GitHub. This page does not mirror the script, the default new password, or a mass pipeline.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/KeySniper" target="_blank" rel="me noopener">Open github.com/ynsmroztas/KeySniper →</a></p>

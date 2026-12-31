@@ -1,0 +1,23 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> used a WebView as the help / checkout surface. <code>shouldOverrideUrlLoading</code> took the incoming URL, called <code>Intent.parseUri</code>, and <code>startActivity</code> on the result. <code>intent://</code> was not rejected. File-from-file access was off — that is a different class. This class is the bridge from document URL to IPC.</p>
+      <p>A page the WebView will render — open redirect, compromised CDN, or an in-app tab the user did not expect — can now name a component inside the portal. Non-exported activities become reachable because the WebView process is the portal.</p>
+      <div class="call">Class: WebView URL → parseUri → startActivity. Distinct from the exported deeplink gate. No intent:// body on this page.</div>
+      <figure class="media-full"><img src="assets/img/webview-intent-term.svg" alt="Redacted WebView observer"/><figcaption>Sink printed. URL body not.</figcaption></figure>
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[webview]</span> shouldOverrideUrlLoading
+<span class="bad">[webview]</span> Intent.parseUri(url) → startActivity
+<span class="bad">[webview]</span> scheme intent:// accepted
+<span class="hi">[webview]</span> file-from-file / universal access: off
+
+<span class="dim">no intent:// body on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2>Why this is not “just a deeplink”</h2>
+      <p>The exported gate in the other note needs an implicit Intent from another package. This sink needs a URL the WebView will load. Origin can be a redirect the app already follows. The attacker does not have to win the intent-filter race.</p>
+      <p><code>parseUri</code> rebuilds extras, flags, and a component. A host allowlist on <code>https</code> does not apply after the scheme check is skipped.</p>
+      <h2>Fix</h2>
+      <ul>
+        <li>Override: allow <code>https</code> (and your App Link host) only. Return false / load yourself.</li>
+        <li>Never <code>parseUri</code> a document URL into <code>startActivity</code>.</li>
+        <li>If you must open a native screen from JS, use an explicit, hard-coded component and a typed bridge. Not a URL.</li>
+        <li>Keep file-from-file and universal access off. That is table stakes, not this finding.</li>
+      </ul>

@@ -1,0 +1,75 @@
+<h2>01 — Two clocks on the same phone</h2>
+      <p>A modern image advertises two patch dates. One is the Android Security Update. The other is a Google Play System Update that refreshes Mainline modules without an OTA. Conscrypt — the default Java TLS provider since Android 9, BoringSSL underneath — lives in that second stream. The CA list can move while the rest of the build number stays still.</p>
+      <svg class="diag" viewBox="0 0 860 240" role="img" aria-label="ASU vs GPSU">
+        <rect width="860" height="240" fill="#0A103C" rx="18"/>
+        <rect x="40" y="48" width="360" height="144" rx="14" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="60" y="88" fill="#54E6FF" class="m" font-size="13">ASU</text>
+        <text x="60" y="118" fill="#E6EBFF" class="s" font-size="16">Android Security Update</text>
+        <text x="60" y="148" fill="#A3AFE6" class="s" font-size="13">system image · slow clock</text>
+        <rect x="460" y="48" width="360" height="144" rx="14" fill="#131C60" stroke="#54E6FF"/>
+        <text x="480" y="88" fill="#54E6FF" class="m" font-size="13">GPSU</text>
+        <text x="480" y="118" fill="#E6EBFF" class="s" font-size="16">Play System Update</text>
+        <text x="480" y="148" fill="#A3AFE6" class="s" font-size="13">Mainline APEX · Conscrypt</text>
+      </svg>
+
+      <h2>02 — Two stores, one winner</h2>
+      <p>Classic intercept assumed one bag of roots: <code>/system/etc/security/cacerts</code>, plus a user store the app opted into. From Android 14 the Conscrypt APEX ships its own <code>cacerts</code>. If that folder is present, it wins. A user cert sitting only in the old path is invisible to the TrustManager the process actually constructed.</p>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="store priority">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <rect x="40" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="56" y="78" fill="#A3AFE6" class="m" font-size="12">user CA</text>
+        <text x="56" y="102" fill="#7F8BD0" class="s" font-size="13">settings · user store</text>
+        <rect x="310" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="326" y="78" fill="#A3AFE6" class="m" font-size="12">/system/.../cacerts</text>
+        <text x="326" y="102" fill="#7F8BD0" class="s" font-size="13">image roots</text>
+        <rect x="580" y="40" width="240" height="90" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="596" y="78" fill="#54E6FF" class="m" font-size="12">apex conscrypt</text>
+        <text x="596" y="102" fill="#E6EBFF" class="s" font-size="13">wins if present</text>
+        <text x="40" y="190" fill="#FFE45C" class="m" font-size="13">process TrustManager</text>
+        <text x="40" y="220" fill="#A3AFE6" class="s" font-size="14">loads the APEX list first. private /apex mount per app. sibling processes do not share your edit.</text>
+      </svg>
+
+      <h2>03 — Why the lab session looks empty</h2>
+      <p>You installed a user CA. Network Security Config on a lab build even allows user CAs. The handshake still dies. AndroScope traffic + defense modules on an authorized lab process answer the only question that matters: which provider, which store path, which NSC flag. They do not publish a mount kit.</p>
+      <pre class="term"><span class="dim">C</span>  TRAFFIC & SECRETS
+<span class="ok">35</span>  Request intelligence           <span class="hi">★</span>
+<span class="dim">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer           <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[tls]</span> provider: Conscrypt
+<span class="ok">[tls]</span> store class: APEX cacerts present
+<span class="bad">[tls]</span> user CA: installed, not in the loaded list
+<span class="dim">[tls]</span> NSC user-ca flag: on — still not the APEX bag
+<span class="dim">[nsc]</span> cleartext: off · domain pin: none
+
+mitsec@lab.sample.app:</pre>
+
+      <h2>04 — Walk the class on the lab build</h2>
+      <div class="steps">
+        <article><b>1 · Attach</b><p>Authorized lab variant. Traffic module + TLS observer. No second Play app. No other UID.</p></article>
+        <article><b>2 · Name the provider</b><p>Print the default SSLContext provider. Conscrypt means the APEX path is in play on current images.</p></article>
+        <article><b>3 · Name the store</b><p>Does the process see an APEX cacerts bag? If yes, that list is the one the handshake uses. The user store is a spectator.</p></article>
+        <article><b>4 · Read NSC</b><p>networkSecurityConfig can allow user CAs and still lose to the APEX list. Record both facts. Do not collapse them.</p></article>
+        <article><b>5 · Watch one request</b><p>Trigger login or a sync. Request intelligence logs the failure class: pin, unknown CA, or expired. Empty log means you did not hit TLS yet.</p></article>
+        <article><b>6 · Stop</b><p>The public note ends at store identity. Overlay, rbind, zygote remount, and module names stay off this page.</p></article>
+      </div>
+
+      <h2>05 — Older images, same idea</h2>
+      <p>Mainline back-ported an updatable CA bag onto 11–13 via Play System Updates. The Java side still fell back to <code>/system</code> below 14 in several builds. Treat “I copied a cert into /system” as incomplete evidence. Ask the process. AndroScope prints what that process loaded, not what the host overlay claims.</p>
+
+      <h2>06 — What this is not</h2>
+      <ul>
+        <li>Not a Magisk / KernelSU cookbook.</li>
+        <li>Not a TrustAll SSLSocketFactory.</li>
+        <li>Not a promise that pinning, RASP, or Integrity fall because the store moved.</li>
+        <li>Not a report against a live customer. Demo target is <code>lab.sample.app</code>.</li>
+      </ul>
+      <div class="call">AndroScope reports provider + store class + NSC. It does not ship the remount recipe on this site.</div>
+
+      <h2>Fix, on the app side</h2>
+      <ul>
+        <li>Do not treat “user CA allowed” as “we control trust.” Pin what you mean, in NSC or in the stack you actually call.</li>
+        <li>If you pin, pin the leaf or the intermediate you own. A store swap should fail closed.</li>
+        <li>On the operator side, write the store path into the evidence pack. “Proxy cert installed” is not a finding.</li>
+      </ul>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+  <rect width="1280" height="560" fill="#021C0F"/>
+  <rect width="1280" height="36" fill="#01301B"/>
+  <circle cx="18" cy="18" r="6" fill="#FF7A6B"/>
+  <circle cx="38" cy="18" r="6" fill="#FFB84D"/>
+  <circle cx="58" cy="18" r="6" fill="#7CFFB2"/>
+  <text x="84" y="23" fill="#759B84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">mitsec — intent // deeplink</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+    <text x="24" y="80" fill="#759B84">C  SURFACE</text>
+    <text x="24" y="108" fill="#7CFFB2">14  intent / deeplink capture           ★</text>
+    <text x="24" y="148" fill="#FFB84D">session — com.vulnapp.portal</text>
+    <text x="24" y="180" fill="#7CFFB2">[intent] exported: .LinkGate</text>
+    <text x="24" y="208" fill="#7CFFB2">[intent] scheme=vulnapp host=* pathPrefix=/auth</text>
+    <text x="24" y="236" fill="#FF7A6B">[intent] host allowlist: none</text>
+    <text x="24" y="264" fill="#FF7A6B">[intent] forwarded → .AuthFlow (not exported)</text>
+    <text x="24" y="292" fill="#FFB84D">[intent] extra next=[REDACTED]</text>
+    <text x="24" y="332" fill="#759B84">no second APK · no token grab on this page</text>
+    <text x="24" y="372" fill="#7CFFB2">mitsec@com.vulnapp.portal:</text>
+  </g>
+</svg>

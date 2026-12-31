@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <rect width="720" height="420" rx="22" fill="#131C60"/>
+  <rect x="80" y="150" width="560" height="230" rx="28" fill="#131C60"/>
+  <text x="360" y="188" text-anchor="middle" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="18">Open with</text>
+  <circle cx="200" cy="260" r="36" fill="#131C60"/>
+  <text x="200" y="266" text-anchor="middle" fill="#A3AFE6" font-size="18">A</text>
+  <text x="200" y="318" text-anchor="middle" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="12">Scheme PoC</text>
+  <text x="200" y="336" text-anchor="middle" fill="#7F8BD0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">neutral</text>
+  <circle cx="360" cy="260" r="36" fill="#131C60" stroke="#54E6FF" stroke-width="2"/>
+  <text x="360" y="266" text-anchor="middle" fill="#54E6FF" font-size="16">L</text>
+  <text x="360" y="318" text-anchor="middle" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="12">LearnApp</text>
+  <text x="360" y="336" text-anchor="middle" fill="#7F8BD0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">lab package</text>
+  <circle cx="520" cy="260" r="36" fill="#131C60"/>
+  <text x="520" y="266" text-anchor="middle" fill="#FF7A8F" font-size="16">L</text>
+  <text x="520" y="318" text-anchor="middle" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="12">LearnApp</text>
+  <text x="520" y="336" text-anchor="middle" fill="#FF7A8F" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">masquerade</text>
+  <text x="160" y="358" fill="#A3AFE6" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="12">Just once</text>
+  <text x="500" y="358" fill="#A3AFE6" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="12">Always</text>
+  <text x="360" y="48" text-anchor="middle" fill="#7F8BD0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">accounts.google.com · continue to learnapp.lab</text>
+  <text x="360" y="80" text-anchor="middle" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="22">Choose an account</text>
+  <text x="360" y="112" text-anchor="middle" fill="#A3AFE6" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="13">researcher@lab.local</text>
+</svg>

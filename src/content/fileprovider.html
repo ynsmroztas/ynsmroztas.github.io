@@ -1,0 +1,23 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> declared <code>${applicationId}.files</code> as a FileProvider with <code>grantUriPermissions=true</code>. The path file contained <code>&lt;root-path name="root" path="." /&gt;</code>. A share action in the app built a <code>content://</code> URI under that authority and handed it to an implicit sheet with read-grant flags.</p>
+      <p><code>root-path</code> is the device filesystem as the provider sees it, not “the pictures folder.” Combined with a grant, a receiving app that keeps the URI can ask the portal to open files the portal’s UID can open — including its own private tree — without the provider being exported.</p>
+      <div class="call">Class: over-broad FileProvider + grant. The provider does not need to be exported. This page does not read a file.</div>
+      <figure class="media-full"><img src="assets/img/fileprovider-term.svg" alt="Redacted FileProvider observer"/><figcaption>Path set printed. Bytes not.</figcaption></figure>
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[provider]</span> ${applicationId}.files
+<span class="bad">[provider]</span> paths.xml → root-path name="root" path="."
+<span class="bad">[provider]</span> grantUriPermissions=true
+<span class="hi">[provider]</span> share sheet builds content:// … under that authority
+
+<span class="dim">no file read on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2>Why export=false is not the fix</h2>
+      <p>Android checks provider permissions when a foreign UID talks to the provider directly. A grant attached to a URI the portal itself minted is a different door. The portal is the client of its own provider. The foreign app only holds the URI.</p>
+      <p><code>files-path</code> and <code>cache-path</code> still need a tight <code>path</code>. <code>external-path</code> is shared storage, not an excuse for <code>root-path</code>.</p>
+      <h2>Fix</h2>
+      <ul>
+        <li>Delete <code>root-path</code>. Map one subdirectory.</li>
+        <li>Grant only for the URI you just created. Revoke when the sheet is done.</li>
+        <li>Do not put shared_prefs, databases, or token files under a mapped tree.</li>
+        <li>Treat a share-sheet grant as a capability leak until the path file is boring.</li>
+      </ul>

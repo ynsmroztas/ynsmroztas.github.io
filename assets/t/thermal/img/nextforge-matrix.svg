@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" role="img" aria-label="NextForge class matrix">
+  <rect width="860" height="320" fill="#250C1F" rx="18"/>
+  <text x="28" y="36" fill="#FF8A4C" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">PROFILE</text>
+  <text x="28" y="58" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14">App / Pages · middleware · Turbopack · Flight</text>
+  <rect x="28" y="78" width="190" height="72" rx="12" fill="#3D1633" stroke="#FF8A4C"/>
+  <text x="44" y="108" fill="#FF8A4C" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">RCE</text>
+  <text x="44" y="130" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="13">55182 · 66478</text>
+  <rect x="232" y="78" width="190" height="72" rx="12" fill="#3D1633" stroke="#FFD23F"/>
+  <text x="248" y="108" fill="#FFD23F" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">SSRF</text>
+  <text x="248" y="130" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="13">44578 · 64649</text>
+  <rect x="436" y="78" width="190" height="72" rx="12" fill="#3D1633" stroke="#D4A4C5"/>
+  <text x="452" y="108" fill="#D4A4C5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">MIDDLEWARE</text>
+  <text x="452" y="130" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="13">29927 · 44573–75</text>
+  <rect x="640" y="78" width="192" height="72" rx="12" fill="#3D1633" stroke="#FF6B6B"/>
+  <text x="656" y="108" fill="#FF6B6B" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">LEAK</text>
+  <text x="656" y="130" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="13">75604 · 55183 · 64643</text>
+  <text x="28" y="188" fill="#FFD23F" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">rule</text>
+  <text x="80" y="188" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14">fingerprint first. only matching classes light up.</text>
+  <text x="28" y="222" fill="#FF8A4C" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">full</text>
+  <text x="80" y="222" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14">--full prints curl + report snippet. no shell.</text>
+  <text x="28" y="256" fill="#FF6B6B" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">fp</text>
+  <text x="80" y="256" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14">404 + encoded .. is not 75604. need 200 + marker.</text>
+  <text x="28" y="290" fill="#E8579F" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">oast</text>
+  <text x="80" y="290" fill="#C8A7BE" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="14">64649 stays ready until --oast is set. does not fire blind.</text>
+</svg>

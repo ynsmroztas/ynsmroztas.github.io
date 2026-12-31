@@ -1,0 +1,35 @@
+<h2>The trick</h2>
+      <p>Android <code>ContentProvider.query</code> looks like an API. Under it is SQLite. If the implementation concatenates <code>selection</code> or <code>sortOrder</code> into the statement instead of using <code>selectionArgs</code>, every caller who can reach that URI is speaking SQL with the provider's UID.</p>
+      <p>Lab package <code>lab.sample.app</code>. Authority <code>lab.sample.notes</code>. Exported. No read permission. Contacts-style stores on the platform fail the same way when a helper concatenates instead of binding.</p>
+      <svg class="diag" viewBox="0 0 860 240" role="img" aria-label="selection path">
+        <rect width="860" height="240" fill="#0A103C" rx="18"/>
+        <rect x="36" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="52" y="96" fill="#A3AFE6" class="m" font-size="13">caller query()</text>
+        <rect x="330" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="348" y="86" fill="#FF7A8F" class="m" font-size="13">selection +</text>
+        <text x="348" y="108" fill="#A3AFE6" class="s" font-size="13">string glue</text>
+        <rect x="624" y="50" width="200" height="80" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="640" y="96" fill="#54E6FF" class="m" font-size="13">SQLite</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">fix</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">selectionArgs only. projection allowlist. un-export or perm-gate.</text>
+      </svg>
+      <pre class="term"><span class="dim">B</span>  APP ATTACK SURFACE
+<span class="ok">13</span>  Content Provider Probe          <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[prov]</span> authority lab.sample.notes · exported
+<span class="bad">[prov]</span> query() selection concatenated
+<span class="dim">[prov]</span> selectionArgs unused on that path
+<span class="dim">[prov]</span> no rows printed on this page
+
+mitsec@lab.sample.app:</pre>
+      <h2>What AndroScope is allowed to say</h2>
+      <p>Module 13 on an authorized lab build: authority, exported flag, whether <code>selection</code> is forwarded raw. It does not print table dumps. Empty cursor means you did not hit that URI, not that the glue is safe.</p>
+      <div class="call">Class: CWE-89 through an exported provider. Same shape as platform contact-store bugs when helpers skip bind args. No tautology kit here.</div>
+      <h2>Fix</h2>
+      <ul>
+        <li>Every dynamic clause is a <code>?</code> plus <code>selectionArgs</code>.</li>
+        <li>Allowlist projection columns. Ignore caller <code>sortOrder</code> unless you parsed it.</li>
+        <li>Un-export the provider, or put a signature / dangerous permission on it.</li>
+        <li>Do not expose a notes / contacts / file-index URI to every UID on the device.</li>
+      </ul>

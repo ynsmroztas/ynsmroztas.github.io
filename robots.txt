@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ynsmroztas.github.io/sitemap.xml

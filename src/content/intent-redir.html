@@ -1,0 +1,29 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> exported <code>.RouterActivity</code>. The activity read a Parcelable extra — the conventional <code>android.intent.extra.INTENT</code> name — and passed that object to <code>startActivity</code>. No component allowlist. No action allowlist. The process identity on the resulting launch is the portal app.</p>
+      <p>That is Intent redirection. The caller picks the destination. The victim supplies UID, permissions, and any <code>FLAG_GRANT_*</code> the nested object asked for. This page does not ship the nested object.</p>
+      <div class="call">Class: exported proxy + startActivity(extra). Android 16 Safer Intents blocks the default shape when target and OS are both 36. This lab build is 34.</div>
+      <figure class="media-full"><img src="assets/img/intent-redir-term.svg" alt="Redacted intent redirect observer"/><figcaption>Sink printed. Payload not.</figcaption></figure>
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[intent]</span> exported: .RouterActivity
+<span class="bad">[intent]</span> extra android.intent.extra.INTENT → Parcelable
+<span class="bad">[intent]</span> sink startActivity(extra) — no component allowlist
+<span class="hi">[intent]</span> targetSdk 34 · Safer Intents not armed
+
+<span class="dim">no nested payload on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2>Why Android 16 is not a free fix</h2>
+      <p>Safer Intents (API 36) stops a class of embedded-Intent launches when the app <em>targets</em> 36 <em>and</em> the device runs 16. Three ways the class still lives:</p>
+      <ul>
+        <li>targetSdk 33–35 on a 16 device — old contract.</li>
+        <li>The app calls the opt-out that drops the launch protection.</li>
+        <li>The router does not embed an Intent object; it rebuilds one from strings. Safer Intents does not parse your business logic.</li>
+      </ul>
+      <h2>Impact (class)</h2>
+      <p>Launch of a non-exported activity inside the same package, or a grant-flagged URI into a provider the portal already owns. File theft and auth-flow jumps are chains on top of this sink. The sink is enough to report.</p>
+      <h2>Fix</h2>
+      <ul>
+        <li>Do not start an Intent you did not construct.</li>
+        <li>If you must route, allowlist component <em>and</em> action. Drop everything else.</li>
+        <li>targetSdk 36. Do not call <code>removeLaunchSecurityProtection</code>.</li>
+        <li>Un-export the router if nothing outside the app needs it.</li>
+      </ul>

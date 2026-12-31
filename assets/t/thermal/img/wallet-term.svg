@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <rect width="1280" height="640" fill="#250C1F"/>
+  <rect width="1280" height="36" fill="#3D1633"/>
+  <circle cx="18" cy="18" r="6" fill="#FF6B6B"/><circle cx="38" cy="18" r="6" fill="#FFD23F"/><circle cx="58" cy="18" r="6" fill="#FF8A4C"/>
+  <text x="84" y="23" fill="#AB829F" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">mitsec — wallet link // redacted</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+    <text x="24" y="78" fill="#E8579F">LabWallet Emulator Posture  ·  mitsec @ynsmroztas</text>
+    <text x="24" y="108" fill="#AB829F">target  lab.device  ·  pkg  com.lab.wallet</text>
+    <text x="24" y="148" fill="#D4A4C5">— Step 0  fingerprint —</text>
+    <text x="24" y="176" fill="#F4E8F0">model            SM-XXXX</text>
+    <text x="24" y="200" fill="#F4E8F0">qemu flag         [REDACTED / suppressed]</text>
+    <text x="24" y="224" fill="#F4E8F0">debuggable        0     secure  1</text>
+    <text x="24" y="248" fill="#FFD23F">verdict           looks like a handset  (lab score)</text>
+    <text x="24" y="288" fill="#D4A4C5">— Step 1  app surface —</text>
+    <text x="24" y="316" fill="#FF8A4C">[ok]  splash rendered  ·  no integrity block</text>
+    <text x="24" y="340" fill="#FF8A4C">[ok]  home reached    ·  linked-apps row present</text>
+    <text x="24" y="380" fill="#D4A4C5">— Step 2  API class —</text>
+    <text x="24" y="408" fill="#FF6B6B">[id]   X-Client-Id  static  ·  first seen public 2024</text>
+    <text x="24" y="432" fill="#FF6B6B">[api]  /v1/linking/*  no bot challenge on lab probe</text>
+    <text x="24" y="456" fill="#FFD23F">[logic] unlink resets eligibility for the same merchant</text>
+    <text x="24" y="500" fill="#AB829F">no OTP grab  ·  no pin  ·  no charge  ·  no tap script</text>
+    <text x="24" y="536" fill="#FF8A4C">mitsec@com.lab.wallet:</text>
+  </g>
+</svg>

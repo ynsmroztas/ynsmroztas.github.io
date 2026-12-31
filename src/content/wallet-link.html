@@ -1,0 +1,65 @@
+<h2>Summary</h2>
+      <p>Lab wallet <code>com.lab.wallet</code> talks to <code>api.lab.wallet.test</code> for third-party merchant linking. A static <code>X-Client-Id</code> has been sitting in public artifacts since 2024. Linking routes answered lab probes without a bot challenge. Unlinking a merchant reset whatever flag the wallet used for “already paid this service.” The Android client accepted a spoofed handset fingerprint and showed its home surface with no integrity block.</p>
+      <p>This page is the class, not the kit. No PIN, no OTP path, no charge call, no coordinate list.</p>
+      <div class="call">Classes: CWE-798 static client id · missing bot control on link · business-logic reset on unlink · empty emulator posture. Vendor chrome stripped.</div>
+
+      <h2>Lab frames</h2>
+      <p>Rebuilt from the session. Branding, balance and merchant tiles removed.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/img/wallet-splash.svg" alt="Redacted wallet splash"/>
+          <figcaption>Splash — lab wallet, vendor mark gone</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/wallet-home.svg" alt="Redacted wallet home"/>
+          <figcaption>Home — linked-apps row present, balance hidden</figcaption>
+        </figure>
+      </div>
+      <figure class="media-full">
+        <img src="assets/img/wallet-term.svg" alt="Redacted posture terminal"/>
+        <figcaption>Posture + API class. Secrets and hosts replaced.</figcaption>
+      </figure>
+
+      <h2>Four findings, one wallet</h2>
+      <h3>1. Static PIN client id</h3>
+      <p>PIN-token mint used a header <code>X-Client-Id</code> that is not per-user and not per-session. The same literal appears in more than one public artifact. A lab probe that sent the id and omitted the PIN body came back as a field-validation error — not <code>401</code> / <code>invalid_client</code>. The id is treated as a known client, not as a secret that failed.</p>
+      <pre class="term"><span class="dim">POST</span>  api.lab.wallet.test/v1/users/pin/tokens/nb
+<span class="dim">X-Client-Id:</span>  [REDACTED · static · public since 2024]
+
+<span class="hi">→  200   field cannot be blank</span>
+<span class="dim">    not 401  ·  id accepted, body incomplete</span>
+
+<span class="ok">mitsec@com.lab.wallet:</span></pre>
+
+      <h3>2. Linking API without a bot gate</h3>
+      <p>Consent / validate-reference style routes on the linking host answered. There was no CAPTCHA, no device-bound assertion, no session cookie required for the probe to be parsed. Rate limit, if any, was not visible at the single-call layer. This page does not replay the six-step merchant charge.</p>
+
+      <h3>3. Unlink resets eligibility</h3>
+      <p>After a merchant link, the in-app “linked apps” row could drop the merchant. The next link treated the wallet as clean for that merchant again. No step-up (PIN / biometric) sat on the unlink confirm in the lab build. That is a state machine bug, not a tap recipe.</p>
+
+      <h3>4. Emulator posture</h3>
+      <p>The lab runtime presented a mid-range Samsung model string, <code>user</code> build, <code>debuggable=0</code>, <code>secure=1</code>, empty qemu flag. A twelve-check fingerprint scorer on that session printed “handset.” <code>com.lab.wallet</code> drew splash and home. No integrity interstitial. AndroScope logs the posture. It does not publish the ADB input sequence.</p>
+
+      <h2>What this is not</h2>
+      <ul>
+        <li>Not a PIN oracle. Challenge format and PIN values stay off-site.</li>
+        <li>Not an OTP intercept note. Channels used to read messages are not described.</li>
+        <li>Not a charge cookbook. Snap / merchant charge hosts are unnamed.</li>
+        <li>Not a dump of third-party account files from public repos.</li>
+      </ul>
+
+      <h2>Impact (class)</h2>
+      <p>A static client id plus an unlink-reset means one authorized wallet can be driven through the same merchant link more than the product intended. Bot-empty linking means the drive does not need a human at each step. Emulator-blind UI means the drive can sit off a physical handset. Money movement is a program issue; this page stops at the four controls that failed.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Rotate the PIN client id. Stop accepting a static header. Bind a short-lived, per-session assertion.</li>
+        <li>Audit logs for that id since 2024.</li>
+        <li>Bot / device signal on every <code>/v1/linking/*</code> route. Rate-limit OTP triggers per MSISDN, not per TCP socket.</li>
+        <li>Persist “this MSISDN already completed merchant Y” across unlink.</li>
+        <li>Step-up on unlink of a payment-authorized merchant.</li>
+        <li>Refuse the client on emulator / spoofed integrity. Play Integrity (or the vendor equivalent) on splash, not only on first open.</li>
+      </ul>
+
+      <h2>Lab frame</h2>
+      <p>Android 12 class image, authorized session, 2026-05-29. Static review of public artifacts plus passive probes. No live payment, no third-party mailbox, no customer PIN.</p>

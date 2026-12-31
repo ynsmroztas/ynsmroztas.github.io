@@ -1,0 +1,67 @@
+<h2>What mTLS actually adds</h2>
+      <p>Ordinary TLS authenticates the server. Mutual TLS asks the client to present a certificate the server already issued. A proxy that only swaps the server cert still fails the handshake — it has no client key.</p>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="TLS vs mTLS">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <text x="40" y="42" fill="#54E6FF" class="m" font-size="13">TLS</text>
+        <text x="40" y="72" fill="#A3AFE6" class="s" font-size="14">client → server cert check → channel</text>
+        <text x="40" y="108" fill="#7F8BD0" class="m" font-size="12">one-way trust</text>
+        <line x1="430" y1="24" x2="430" y2="256" stroke="#131C60"/>
+        <text x="460" y="42" fill="#54E6FF" class="m" font-size="13">mTLS</text>
+        <text x="460" y="72" fill="#E6EBFF" class="s" font-size="14">client cert + key → server checks both</text>
+        <text x="460" y="108" fill="#7F8BD0" class="m" font-size="12">two-way trust</text>
+        <rect x="40" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="58" y="192" fill="#C3D0FF" class="m" font-size="12">APP</text>
+        <rect x="250" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="268" y="192" fill="#C3D0FF" class="m" font-size="12">SERVER</text>
+        <rect x="460" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#54E6FF"/>
+        <text x="478" y="192" fill="#54E6FF" class="m" font-size="12">APP + CERT</text>
+        <rect x="660" y="150" width="160" height="72" rx="10" fill="#131C60" stroke="#54E6FF"/>
+        <text x="678" y="192" fill="#54E6FF" class="m" font-size="12">SERVER</text>
+      </svg>
+
+      <h2>Enrollment, in one picture</h2>
+      <p>Lab apps that roll their own client identity usually: ask the server for a nonce, generate a key pair on device, sign the nonce, receive a signed client cert, stash the private key next to it. The interesting question is <em>where</em> that private key lives after enrollment.</p>
+      <svg class="diag" viewBox="0 0 860 220" role="img" aria-label="enrollment flow">
+        <rect width="860" height="220" fill="#0A103C" rx="18"/>
+        <text x="36" y="48" fill="#FFE45C" class="m" font-size="13">01 challenge</text>
+        <text x="36" y="72" fill="#A3AFE6" class="s" font-size="13">nonce from server</text>
+        <text x="240" y="48" fill="#FFE45C" class="m" font-size="13">02 prove</text>
+        <text x="240" y="72" fill="#A3AFE6" class="s" font-size="13">sign nonce on device</text>
+        <text x="444" y="48" fill="#FFE45C" class="m" font-size="13">03 issue</text>
+        <text x="444" y="72" fill="#A3AFE6" class="s" font-size="13">client cert returns</text>
+        <text x="648" y="48" fill="#FFE45C" class="m" font-size="13">04 rest</text>
+        <text x="648" y="72" fill="#A3AFE6" class="s" font-size="13">key stored — where?</text>
+        <text x="36" y="150" fill="#54E6FF" class="m" font-size="13">AndroidKeyStore / TEE  → hardware-bound</text>
+        <text x="36" y="180" fill="#FF7A8F" class="m" font-size="13">software KeyPairGenerator + P12 on disk  → exportable class</text>
+      </svg>
+
+      <h2>What AndroScope is allowed to say</h2>
+      <p>The defense deck already has an mTLS observer. In an authorized lab build it answers three questions. It does not publish a second APK, a TrustAll manager, or a PEM dump.</p>
+      <pre class="term"><span class="dim">E</span>  DEFENSE
+<span class="ok">50</span>  TLS pinning observer
+<span class="ok">55</span>  mTLS observer                 <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[mTLS]</span> client-cert API present
+<span class="ok">[mTLS]</span> store class: software KeyStore / PKCS12
+<span class="bad">[mTLS]</span> AndroidKeyStore: not used for this alias
+<span class="dim">[mTLS]</span> password for the bag is derived at runtime
+         — derived ≠ hardware-bound
+
+mitsec@lab.sample.app:</pre>
+
+      <h2>The actual finding class</h2>
+      <p>A PKCS12 bag encrypted with a long PBKDF2 stretch still decrypts <em>inside the process</em> when the app wants to speak mTLS. If the key was built with a software <code>KeyPairGenerator</code> and never entered AndroidKeyStore, that object is a normal Java key. Runtime instrumentation of an authorized lab build can see the same object the app already unlocked.</p>
+      <p>That is not “PBKDF2 is weak.” It is “the key is not sealed to hardware.” The public writeup stops there.</p>
+      <div class="call">AndroScope reports the store class and whether KeyStore was used. It does not ship the extraction recipe or a Burp import path on this site.</div>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Generate and keep the client key in AndroidKeyStore. StrongBox when the device has it. Do not mark the key exportable.</li>
+        <li>Do not keep a software PKCS12 of that key “just in case.”</li>
+        <li>Treat a runtime-derived file password as disk obfuscation, not as a TEE.</li>
+        <li>On the server, bind the client cert to device posture you actually trust — not only to “somebody presented a cert we once signed.”</li>
+      </ul>
+
+      <h2>Credit</h2>
+      <p>Enrollment shape and the software-vs-KeyStore distinction are well covered in a public demo by <a href="https://kiratliygt.medium.com/how-to-bypass-mtls-on-android-with-frida-45c5e71373e8" rel="noopener" target="_blank">kiratliygt</a>. This page is an AndroScope note, not a reprint, and not a bypass manual.</p>

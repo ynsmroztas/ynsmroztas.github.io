@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="WPSniper banner">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061014"/>
+      <stop offset="1" stop-color="#0b1a16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#g)"/>
+  <rect x="0" y="0" width="8" height="420" fill="#54E6FF"/>
+  <text x="48" y="64" fill="#54E6FF" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">MITSEC · DETECT ONLY · AUTHORIZED LAB</text>
+  <text x="48" y="168" fill="#E6EBFF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="92" font-weight="800">WP</text>
+  <text x="248" y="168" fill="#54E6FF" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="92" font-weight="800">SNIPER</text>
+  <text x="48" y="220" fill="#54E6FF" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="22">CVE-2026-87902  ·  get_page_template() LFI class</text>
+  <text x="48" y="268" fill="#7F8BD0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">fingerprint → page_id → PEAR include confirm → verdict</text>
+  <text x="48" y="308" fill="#7F8BD0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">no webshell  ·  no pearcmd write  ·  no OS exec</text>
+  <text x="48" y="372" fill="#A3AFE6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15">mitsec  ·  x.com/ynsmroztas  ·  ynsmroztas.github.io</text>
+</svg>

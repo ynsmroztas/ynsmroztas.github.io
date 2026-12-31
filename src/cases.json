@@ -1,0 +1,807 @@
+[
+ {
+  "slug": "car-scheme",
+  "title": "Unclaimed car-app scheme",
+  "tag": "oauth",
+  "blurb": "Login callback on carapp://. No OS ownership. 12 KB lab app received the code. Tokens stripped.",
+  "index_meta": "2026 · mobile · field case",
+  "h1": "Unclaimed car-app scheme",
+  "lead": "A connected-car Android app finishes login by sending the authorization code to <code>carapp://redirect</code>. Android does not verify who owns a custom scheme. A 12 KB lab app with no permissions received the code. Vendor and tokens stripped.",
+  "facts": [
+   "own account"
+  ],
+  "kicker": "WRITEUP · MOBILE · OAUTH · CUSTOM SCHEME · @YNSMROZTAS",
+  "tags": [
+   "CWE-939",
+   "Android",
+   "OAuth",
+   "AndroScope"
+  ],
+  "cve": null,
+  "date": "2026-10-17",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · OWN ACCOUNT · AUTHORIZED TESTING ONLY",
+  "desc": "Car app Android. OAuth code on an unverified custom scheme. AndroScope session. Own account.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "wpsniper",
+  "title": "WPSniper — page-template LFI class",
+  "tag": "wordpress",
+  "blurb": "CVE-2026-87902. get_page_template include. VULN only on unique PEAR banner. Detect-only.",
+  "index_meta": "2026 · platform · CVE",
+  "h1": "WPSniper — include class, not a kit",
+  "lead": "WordPress <code>get_page_template()</code> can include a readable local <code>.php</code> outside the active theme. WPSniper fingerprints the site, picks a published page, and only prints VULN when a strong PEAR banner is unique to the probe body.",
+  "facts": [
+   "v1.3 · detect-only"
+  ],
+  "kicker": "WRITEUP · PLATFORM · WORDPRESS · CVE-2026-87902 · @YNSMROZTAS",
+  "tags": [
+   "CVE-2026-87902",
+   "WordPress",
+   "LFI",
+   "detect-only"
+  ],
+  "cve": "CVE-2026-87902",
+  "date": "2026-09-23",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "CVE-2026-87902 detector. get_page_template include class. Detect-only. Authorized lab.",
+  "surface": "platform"
+ },
+ {
+  "slug": "nextforge",
+  "title": "NextForge — Next.js class matrix",
+  "tag": "next.js",
+  "blurb": "One-file lab scanner. Profile App/Pages/middleware. Matching RCE / SSRF class. Curl + report snippet. Host stripped.",
+  "index_meta": "2026 · platform · tool",
+  "h1": "NextForge — class matrix, not a kit",
+  "lead": "One file. Point it at an authorized Next.js lab. It fingerprints App Router / Pages / middleware / Turbopack, lights only the matching class, and prints curl plus a report snippet. Shell stays off unless you ask.",
+  "facts": [
+   "v2.1 · --full"
+  ],
+  "kicker": "WRITEUP · PLATFORM · NEXT.JS · @YNSMROZTAS",
+  "tags": [
+   "Next.js",
+   "RSC Flight",
+   "SSRF",
+   "middleware",
+   "authorized lab"
+  ],
+  "cve": null,
+  "date": "2026-09-23",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "NextForge v2.1. One-file Next.js lab scanner. Profile the target, fire the matching RCE / SSRF / middleware class, dump curl + a report snippet.",
+  "surface": "platform"
+ },
+ {
+  "slug": "scheme-token",
+  "title": "Bearer token on an unverified scheme",
+  "tag": "oauth",
+  "blurb": "Server 302 to a custom scheme carrying the access token. Chooser hijack. Vendor stripped.",
+  "index_meta": "2026 · field case · redacted",
+  "h1": "Bearer token on an unverified scheme",
+  "lead": "AndroScope rootless session. Vendor chrome stripped. JWTs, cookies, emails, and live account ids are not on this page.",
+  "facts": [
+   "lab.learn.app"
+  ],
+  "kicker": "WRITEUP · MOBILE · OAUTH · 2026 · @YNSMROZTAS",
+  "tags": [],
+  "cve": null,
+  "date": "2026-09-14",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY · TOKENS ROTATED",
+  "desc": "Redacted AndroScope case: server-side 302 to a custom scheme carrying a full OAuth Bearer token. Chooser hijack class.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "gitlab-sniper",
+  "title": "Unauthenticated GitLab file-read",
+  "tag": "platform",
+  "blurb": "CVE-2026-85706. Workhorse miss, Puma route, File.open before auth. Classifier only.",
+  "index_meta": "2026 · platform · CVE",
+  "h1": "Unauthenticated file-read class",
+  "lead": "Self-managed GitLab CE/EE opened an absolute path from a repository upload field before authenticate!. Workhorse missed the route. Puma decoded it. This page is the class and the classifier. The public helper stays on GitHub.",
+  "facts": [
+   "CWE-22 · CVSS 10.0"
+  ],
+  "kicker": "WRITEUP · PLATFORM · GITLAB · CVE-2026-85706 · @YNSMROZTAS",
+  "tags": [
+   "CVE-2026-85706",
+   "GitLab CE/EE",
+   "Workhorse",
+   "CWE-22"
+  ],
+  "cve": "CVE-2026-85706",
+  "date": "2026-09-12",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "CVE-2026-85706 field note. GitLab CE/EE Workhorse vs Puma path decode. Classifier, not a kit.",
+  "surface": "platform"
+ },
+ {
+  "slug": "msa-deeplink",
+  "title": "Unclaimed ms-msa scheme",
+  "tag": "mobile",
+  "blurb": "CVE-2026-26123. Authenticator emitted ms-msa:// and did not claim it.",
+  "index_meta": "2026 · mobile · CVE",
+  "h1": "Unclaimed ms-msa scheme",
+  "lead": "Authenticator printed a custom scheme that carried a sign-in payload. The same app did not claim that scheme. Ownership is the finding. This page is not a second Authenticator.",
+  "facts": [
+   "CWE-939"
+  ],
+  "kicker": "WRITEUP · MOBILE · DEEPLINK · CVE-2026-26123 · @YNSMROZTAS",
+  "tags": [
+   "CVE-2026-26123",
+   "Authenticator",
+   "Android / iOS",
+   "CWE-939"
+  ],
+  "cve": "CVE-2026-26123",
+  "date": "2026-09-11",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "Field note: CVE-2026-26123. Authenticator emitted ms-msa:// and did not claim it. Class only.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "keycloak-reset",
+  "title": "Reset-credentials ATO class",
+  "tag": "auth",
+  "blurb": "CVE-2026-18963. Keycloak forgot-password. Unscoped selector plus unverified email action.",
+  "index_meta": "2026 · platform · CVE",
+  "h1": "Reset-credentials ATO class",
+  "lead": "Keycloak forgot-password accepted an unscoped selector, then marked the email action successful without the user-id token. The password form opened without an email click. This page is the class, not the kit.",
+  "facts": [
+   "CWE-640 · CVSS 9.1"
+  ],
+  "kicker": "WRITEUP · PLATFORM · AUTH · CVE-2026-18963 · @YNSMROZTAS",
+  "tags": [
+   "CVE-2026-18963",
+   "Keycloak",
+   "Red Hat SSO",
+   "CWE-640"
+  ],
+  "cve": "CVE-2026-18963",
+  "date": "2026-09-06",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "CVE-2026-18963 field note. Keycloak reset-credentials. Unscoped selector plus unverified email action. Class only.",
+  "surface": "platform"
+ },
+ {
+  "slug": "artifactory-join",
+  "title": "Empty join key, admin token",
+  "tag": "auth",
+  "blurb": "CVE-2026-82329. Self-hosted Artifactory trusted a blank join key. No mint kit.",
+  "index_meta": "2026 · platform · CVE",
+  "h1": "Empty join key, admin token",
+  "lead": "Self-hosted Artifactory Access trusted a blank cluster join key. Lab session on 7.161.19 printed an admin-scoped session. Host and token are not on this page.",
+  "facts": [
+   "CWE-287 · CVSS 9.8"
+  ],
+  "kicker": "WRITEUP · PLATFORM · AUTH · CVE-2026-82329 · @YNSMROZTAS",
+  "tags": [
+   "CVE-2026-82329",
+   "Artifactory",
+   "self-hosted",
+   "CISA KEV"
+  ],
+  "cve": "CVE-2026-82329",
+  "date": "2026-09-02",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · AUTHORIZED TESTING ONLY",
+  "desc": "CVE-2026-82329 field note. Self-hosted Artifactory trusted a blank join key. Lab session still. Host and token stripped.",
+  "surface": "platform"
+ },
+ {
+  "slug": "provider-sqli",
+  "title": "Provider selection is SQL",
+  "tag": "sqli",
+  "blurb": "Exported ContentProvider glued selection into the query. Bind args unused.",
+  "index_meta": "2026 · field note · lab",
+  "h1": "Provider selection is SQL",
+  "lead": "The exported provider took the caller's selection string and glued it into the query. Bind args never saw it.",
+  "facts": [
+   "module · B13"
+  ],
+  "kicker": "WRITEUP · MOBILE · SQL · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "CWE-89",
+   "ContentProvider",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope field note: exported ContentProvider concatenates selection. No payload on this page.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "dex-load",
+  "title": "DEX from a writable path",
+  "tag": "rce",
+  "blurb": "Loader mapped a file the extract path could overwrite. No payload DEX.",
+  "index_meta": "2026 · field note · lab",
+  "h1": "DEX from a writable path",
+  "lead": "The process loaded a DEX after a write the app did not sign. That is in-process code execution. Not a second APK on this page.",
+  "facts": [
+   "module · runtime"
+  ],
+  "kicker": "WRITEUP · MOBILE · RCE · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "RCE class",
+   "DexClassLoader",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope field note: the app loads code from a path another writer can reach. No loader kit.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "jsbridge-rce",
+  "title": "Bridge on the wrong origin",
+  "tag": "rce",
+  "blurb": "addJavascriptInterface on a WebView that later loaded an extra URL.",
+  "index_meta": "2026 · field note · lab",
+  "h1": "Bridge on the wrong origin",
+  "lead": "A Java object was injected into every document the WebView loaded. The document was not the app.",
+  "facts": [
+   "module · B33"
+  ],
+  "kicker": "WRITEUP · MOBILE · RCE · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "RCE class",
+   "WebView",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope field note: addJavascriptInterface reachable from a document the app does not own. No bridge kit.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "conscrypt-mainline",
+  "title": "Conscrypt owns the CA list",
+  "tag": "tls",
+  "blurb": "Mainline APEX store wins. User CA is a spectator. Observer only.",
+  "index_meta": "2026 · field note · lab",
+  "h1": "Conscrypt owns the CA list",
+  "lead": "Mainline ships Conscrypt on its own clock. The process does not load the store you think you patched.",
+  "facts": [
+   "module · traffic"
+  ],
+  "kicker": "WRITEUP · MOBILE · TLS · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "Conscrypt",
+   "Mainline",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "User CA installed. Handshake still dies. Conscrypt APEX store won."
+   ],
+   [
+    "Move",
+    "AndroScope TLS observer + request intelligence on the lab process."
+   ],
+   [
+    "Evidence",
+    "Provider Conscrypt. APEX cacerts present. User CA not in the loaded list."
+   ],
+   [
+    "Outcome",
+    "Write the store path. Pin what you mean. No remount recipe here."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope field note: Mainline Conscrypt owns the CA list. User-CA intercept is not the store the process loads.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "wallet-link",
+  "title": "Wallet link, static client id",
+  "tag": "fintech",
+  "blurb": "Static PIN client id, empty bot gate, unlink reset, emulator posture. Vendor stripped.",
+  "index_meta": "2026 · field case · redacted",
+  "h1": "Wallet link, static client id",
+  "lead": "Four classes on one lab wallet. Vendor hosts, PIN client id, account files and tap scripts are not on this page.",
+  "facts": [
+   "com.lab.wallet"
+  ],
+  "kicker": "WRITEUP · FINTECH · LINKING · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "CWE-798",
+   "linking API",
+   "posture"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "A static PIN client id plus an unlink that resets merchant eligibility."
+   ],
+   [
+    "Move",
+    "Public-artifact review + lab posture on an authorized emulator session. No charge."
+   ],
+   [
+    "Evidence",
+    "Client id accepted (not 401). Linking probes had no bot challenge. App ran on a spoofed handset fingerprint."
+   ],
+   [
+    "Outcome",
+    "Rotate the id. Bind sessions. Persist pay-state across unlink. Step-up on unlink."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · RESPONSIBLE DISCLOSURE · LAB NAMES ONLY",
+  "desc": "Redacted field note: static PIN client id, linking API with no bot challenge, unlink reset, emulator posture. Vendor and secrets stripped.",
+  "surface": "fintech"
+ },
+ {
+  "slug": "intent-redir",
+  "title": "Intent redirection",
+  "tag": "mobile",
+  "blurb": "Exported router starts a nested Intent. Safer Intents not armed.",
+  "index_meta": "2026 · field case · lab",
+  "h1": "Intent redirection",
+  "lead": "Exported router. Nested Intent extra. startActivity with no allowlist. targetSdk 34.",
+  "facts": [
+   "com.vulnapp.portal"
+  ],
+  "kicker": "WRITEUP · MOBILE · IPC · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "IPC",
+   "Safer Intents",
+   "lab"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    ".RouterActivity exported an extra Intent and started it as itself."
+   ],
+   [
+    "Move",
+    "Manifest + sink on an authorized lab build. No nested payload published."
+   ],
+   [
+    "Evidence",
+    "getParcelableExtra → startActivity. targetSdk 34. Safer Intents off."
+   ],
+   [
+    "Outcome",
+    "Stop starting foreign Intents. targetSdk 36. Do not call removeLaunchSecurityProtection."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Field note: exported router starts a nested Intent extra. Safer Intents not armed.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "fileprovider",
+  "title": "FileProvider, root-path",
+  "tag": "mobile",
+  "blurb": "paths.xml mapped /. grantUriPermissions on. No file read here.",
+  "index_meta": "2026 · field case · lab",
+  "h1": "FileProvider, root-path",
+  "lead": "paths.xml mapped the filesystem root. grantUriPermissions was on. Share sheet minted content:// URIs.",
+  "facts": [
+   "com.vulnapp.portal"
+  ],
+  "kicker": "WRITEUP · MOBILE · STORAGE · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "FileProvider",
+   "root-path",
+   "lab"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "The provider tree started at / and grants were sticky."
+   ],
+   [
+    "Move",
+    "Manifest + res/xml/paths.xml on the authorized lab APK."
+   ],
+   [
+    "Evidence",
+    "root-path name=root path=. grantUriPermissions=true."
+   ],
+   [
+    "Outcome",
+    "files-path or cache-path only. Narrow the URI. Drop the grant when the sheet closes."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Field note: FileProvider root-path plus grantUriPermissions on a lab Android app.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "webview-intent",
+  "title": "WebView, intent://",
+  "tag": "mobile",
+  "blurb": "parseUri on a document URL, then startActivity.",
+  "index_meta": "2026 · field case · lab",
+  "h1": "WebView, intent://",
+  "lead": "shouldOverrideUrlLoading parsed the URL as an Intent and started it. https was not required.",
+  "facts": [
+   "com.vulnapp.portal"
+  ],
+  "kicker": "WRITEUP · MOBILE · WEBVIEW · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "WebView",
+   "intent://",
+   "lab"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "A page inside the WebView could ask the app to start an Intent."
+   ],
+   [
+    "Move",
+    "Hook the client override on an authorized lab build."
+   ],
+   [
+    "Evidence",
+    "Intent.parseUri(url) → startActivity. intent:// accepted."
+   ],
+   [
+    "Outcome",
+    "Allow https only. Never parseUri a document URL into startActivity."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Field note: WebView shouldOverrideUrlLoading parsed intent:// and called startActivity.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "sdk-proxy",
+  "title": "The SDK exported the proxy",
+  "tag": "mobile",
+  "blurb": "Merged AAR activity. Host UID. Nested Intent sink.",
+  "index_meta": "2026 · field case · lab",
+  "h1": "The SDK exported the proxy",
+  "lead": "Host app looks clean. The AAR merged an exported ProxyActivity that starts a nested Intent as the host.",
+  "facts": [
+   "lab.engage:core:4.x"
+  ],
+  "kicker": "WRITEUP · MOBILE · SDK · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "SDK",
+   "merged manifest",
+   "lab"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "The host did not export a router. The dependency did."
+   ],
+   [
+    "Move",
+    "Merged manifest + DEX on the authorized lab APK."
+   ],
+   [
+    "Evidence",
+    "lab.engage.ProxyActivity exported. Extra Intent → startActivity."
+   ],
+   [
+    "Outcome",
+    "Bump the AAR. tools:node=\"remove\" the activity. Do not wait for targetSdk."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Field note: a third-party AAR exported a proxy activity that starts a nested Intent as the host app.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "deeplink-auth",
+  "title": "Deeplink into the auth flow",
+  "tag": "mobile",
+  "blurb": "Exported gate, no host allowlist, private AuthFlow on the other side.",
+  "index_meta": "2026 · field case · lab",
+  "h1": "Deeplink into the auth flow",
+  "lead": "Exported gate, no host allowlist, private auth activity on the other side. Lab names only.",
+  "facts": [
+   "com.vulnapp.portal"
+  ],
+  "kicker": "WRITEUP · MOBILE · DEEPLINK · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "intent / deeplink",
+   "CWE-284",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "An exported handler accepted any host on the app scheme and forwarded into login."
+   ],
+   [
+    "Move",
+    "Module 14 on an authorized lab build. Manifest filter plus the runtime Intent."
+   ],
+   [
+    "Evidence",
+    "pathPrefix /auth. Host unchecked. Extra next reached .AuthFlow."
+   ],
+   [
+    "Outcome",
+    "Allowlist host and path. Drop substring checks. Do not start auth from raw extras."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Redacted field note: exported deeplink handler with no host allowlist forwarded into a private auth activity.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "wireless-adb",
+  "title": "Wireless debugging trust class",
+  "tag": "platform",
+  "blurb": "adbd can trust a LAN peer too soon. Observer only. CVE-2026-0073.",
+  "index_meta": "2026 · field note · credited",
+  "h1": "Wireless debugging, trusted too soon",
+  "lead": "Platform class, not an app bug. AndroScope reports the debug surface. This page does not open a shell.",
+  "facts": [
+   "CVE-2026-0073"
+  ],
+  "kicker": "WRITEUP · PLATFORM · ADBD · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "adbd",
+   "wireless debug",
+   "no kit"
+  ],
+  "cve": "CVE-2026-0073",
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "Wireless debugging left on a LAN. adbd can accept a peer as trusted when it should not."
+   ],
+   [
+    "Move",
+    "Read posture only: toggle state, listen port class, patch level, pairing record present or not."
+   ],
+   [
+    "Evidence",
+    "Public class CVE-2026-0073. Same-LAN, no tap after the feature is already on."
+   ],
+   [
+    "Outcome",
+    "Patch ≥ 2026-05-01. Turn the feature off. Do not treat cafe Wi-Fi as a lab."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PLATFORM CLASS · NO KIT",
+  "desc": "Field note on the wireless-debugging / adbd trust class (CVE-2026-0073). Posture only. No public shell kit. Source credited.",
+  "surface": "platform"
+ },
+ {
+  "slug": "jwt-hardcoded",
+  "title": "Hardcoded Entra token in public JS",
+  "tag": "web",
+  "blurb": "Employee JWT with Admin role left in a dated dashboard bundle.",
+  "index_meta": "2026 · field case · redacted",
+  "h1": "Hardcoded access token in public JavaScript",
+  "lead": "Same string-hunt used in AndroScope PREPARE — JWT regex against a public dashboard bundle. Vendor host, employee, tenant and token body stripped.",
+  "facts": [
+   "insights.lab.carrier.test"
+  ],
+  "kicker": "WRITEUP · PUBLIC JS · ENTRA JWT · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope string hunt",
+   "Entra ID",
+   "FH-ID · secrets",
+   "redacted"
+  ],
+  "cve": null,
+  "date": "2026-08-31",
+  "steps": [
+   [
+    "Problem",
+    "A production JS bundle shipped a live employee Entra token with Admin in the roles claim."
+   ],
+   [
+    "Move",
+    "Unauth GET on the dashboard, pull script src, JWT regex — the same hunt AndroScope runs on DEX strings."
+   ],
+   [
+    "Evidence",
+    "Filename date matched iat. Claims: mailbox class, tid, aud, Admin. Token body not published."
+   ],
+   [
+    "Outcome",
+    "Expired copy. Still an SDLC failure. Fix: strip literals, rotate, scan the host."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · RESPONSIBLE DISCLOSURE · LAB NAMES ONLY",
+  "desc": "Redacted field case: employee Entra access token hardcoded in a public dashboard JavaScript bundle.",
+  "surface": "web"
+ },
+ {
+  "slug": "mtls-lab",
+  "title": "mTLS on the device",
+  "tag": "mobile",
+  "blurb": "AndroScope defense module. Software PKCS12 vs AndroidKeyStore. No public bypass kit.",
+  "index_meta": "2026 · field note",
+  "h1": "mTLS on the device",
+  "lead": "AndroScope already ships an mTLS observer. This note is the surface, not a public break kit.",
+  "facts": [
+   "module · defense"
+  ],
+  "kicker": "WRITEUP · MOBILE · TLS · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "mTLS observer",
+   "AndroidKeyStore",
+   "lab only"
+  ],
+  "cve": null,
+  "date": "2026-08-30",
+  "steps": [
+   [
+    "Problem",
+    "Client key lived in a software PKCS12, not AndroidKeyStore."
+   ],
+   [
+    "Move",
+    "AndroScope mTLS observer on the authorized lab process."
+   ],
+   [
+    "Evidence",
+    "Store class printed. KeyStore unused for that alias."
+   ],
+   [
+    "Outcome",
+    "Keep the key in KeyStore / StrongBox. No extraction recipe here."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope field note: client certificates in software vs AndroidKeyStore. No public bypass kit.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "creds-query",
+  "title": "Password in the query string",
+  "tag": "mobile",
+  "blurb": "RN login put the password in the URL. Error SDK copied it.",
+  "index_meta": "2026 · field case · redacted",
+  "h1": "Password in the query string",
+  "lead": "AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.",
+  "facts": [
+   "com.labnet.console"
+  ],
+  "kicker": "WRITEUP · MOBILE · RN BRIDGE · 2026 · @YNSMROZTAS",
+  "tags": [
+   "AndroScope",
+   "React Native",
+   "FH-ID · traffic",
+   "no root"
+  ],
+  "cve": null,
+  "date": "2026-08-30",
+  "steps": [
+   [
+    "Problem",
+    "Login POST put email and the password in the query string."
+   ],
+   [
+    "Move",
+    "AndroScope hooked the RN networking bridge on an authorized lab build."
+   ],
+   [
+    "Evidence",
+    "URL + error-SDK breadcrumb + keychain write. Password redacted here."
+   ],
+   [
+    "Outcome",
+    "Move the fields into the POST body. Scrub the login path."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "oauth-scheme",
+  "title": "Custom scheme, no PKCE",
+  "tag": "mobile",
+  "blurb": "Unverified OAuth redirect plus no code_challenge.",
+  "index_meta": "2026 · field case · redacted",
+  "h1": "Custom scheme, no PKCE",
+  "lead": "AndroScope session on an authorized lab build. Vendor identifiers stripped. No exploit kit on this page.",
+  "facts": [
+   "lab.vulnapp.portal"
+  ],
+  "kicker": "WRITEUP · MOBILE · OAUTH · 2026 · @YNSMROZTAS",
+  "tags": [],
+  "cve": null,
+  "date": "2026-08-30",
+  "steps": [
+   [
+    "Problem",
+    "Custom-scheme OAuth redirect with no PKCE on a public Android client."
+   ],
+   [
+    "Move",
+    "Intent.getData during Sign in on an authorized lab build."
+   ],
+   [
+    "Evidence",
+    "Authorize URL lacked code_challenge. Return carried code= on vulnauth://."
+   ],
+   [
+    "Outcome",
+    "PKCE S256 + verified App Links. No public intercept kit."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · LAB BUILD ONLY",
+  "desc": "Redacted AndroScope case: custom-scheme OAuth redirect without PKCE on a public Android client.",
+  "surface": "mobile"
+ },
+ {
+  "slug": "androscope",
+  "title": "AndroScope — the instrument",
+  "tag": "mobile",
+  "blurb": "Rootless Android pentest framework. Reads an app, then orders up to 64 steps for it.",
+  "index_meta": "2026-07 · 16 min",
+  "h1": "ANDROSCOPE",
+  "lead": "A rootless Android pentest framework. It reads the app first, writes a test plan for it, then runs that plan from inside an authorized lab build.",
+  "facts": [],
+  "kicker": "CONSOLE · MOBILE · ROOTLESS · @YNSMROZTAS",
+  "tags": [],
+  "cve": null,
+  "date": "2026-08-30",
+  "steps": [
+   [
+    "Problem",
+    "Public labs assume Magisk + USB frida-server."
+   ],
+   [
+    "Move",
+    "Gadget inside an authorized lab APK. PREPARE → ASSESS → RUNTIME."
+   ],
+   [
+    "Evidence",
+    "Surface map, FH-IDs, live transcript. No invented findings."
+   ],
+   [
+    "Outcome",
+    "Operator console. Not a Play Store ghost app."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · M.I.T@MIT.TC",
+  "desc": "AndroScope 12.9.66, a rootless Android pentest framework. Move a lens over a lab app, try a small model of its planner, and read what it covers on Kotlin, React Native, Flutter, .NET and native code.",
+  "surface": "mobile"
+ }
+]

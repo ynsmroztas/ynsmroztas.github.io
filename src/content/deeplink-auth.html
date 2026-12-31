@@ -1,0 +1,36 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> exported <code>.LinkGate</code> on <code>vulnapp://</code> with a path prefix of <code>/auth</code> and no host allowlist. The activity did a substring test on the URI, then started <code>.AuthFlow</code> — a component that is not exported — and handed it the original extras.</p>
+      <p>That is the finding. A second package on the device can aim an intent at the gate and land inside the login sequence with fields the gate did not normalize. Class: CWE-284 on an exported deeplink. Account takeover is a chain, not this page.</p>
+      <div class="call">Class: exported deeplink → private auth activity. AndroScope saw the filter and the forward. No second APK here.</div>
+
+      <h2>Lab frame</h2>
+      <figure class="media-full">
+        <img src="assets/img/deeplink-term.svg" alt="Redacted deeplink observer"/>
+        <figcaption>Surface deck — gate exported, auth activity not, extras redacted</figcaption>
+      </figure>
+
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[intent]</span> exported: .LinkGate
+<span class="ok">[intent]</span> scheme=vulnapp  host=*  pathPrefix=/auth
+<span class="bad">[intent]</span> host allowlist: none
+<span class="bad">[intent]</span> forwarded → .AuthFlow (not exported)
+<span class="hi">[intent]</span> extra next=[REDACTED]
+
+<span class="dim">no second APK · no token grab</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+
+      <h2>Why the two checks fail together</h2>
+      <p>The manifest filter is not a security boundary. It is a router. <code>host="*"</code> plus a path prefix means any sender that can fire an implicit intent can reach the gate.</p>
+      <p>The Java side used a substring on the URI string. Substring is not an allowlist. A host, a path segment, or a query value can still contain the token the check was looking for and carry extra data the auth activity will read.</p>
+      <p><code>.AuthFlow</code> being non-exported does not help once the exported gate starts it with attacker-shaped extras. The private activity trusts its caller. The caller is now the gate.</p>
+
+      <h2>Impact (class)</h2>
+      <p>Control of where the login sequence begins and which <code>next</code> / <code>redirect</code> / token-shaped extra it consumes. On its own: unexpected navigation. Chained with a weak token handler or an open redirect inside that flow: session issues. This page stops at the injection into the flow.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Verified App Links for anything that must be public. Custom schemes are not proof of origin.</li>
+        <li>Exact host and path allowlist in code, not a substring.</li>
+        <li>Do not forward raw extras into an auth activity. Parse, type-check, drop the rest.</li>
+        <li>If the gate only exists to open login, it should not take a caller-controlled destination.</li>
+      </ul>

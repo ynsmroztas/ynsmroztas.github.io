@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-page="car-scheme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Unclaimed car-app scheme | mitsec</title>
+<meta name="description" content="Car app Android. OAuth code on an unverified custom scheme. AndroScope session. Own account.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/car-scheme.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Unclaimed car-app scheme | mitsec">
+<meta property="og:description" content="Car app Android. OAuth code on an unverified custom scheme. AndroScope session. Own account.">
+<meta property="og:url" content="https://ynsmroztas.github.io/car-scheme.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/car-scheme.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Unclaimed car-app scheme","description":"Car app Android. OAuth code on an unverified custom scheme. AndroScope session. Own account.","datePublished":"2026-10-17","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/car-scheme.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>Unclaimed car-app scheme</h1><p class="big">A connected-car Android app finishes login by sending the authorization code to <code>carapp://redirect</code>. Android does not verify who owns a custom scheme. A 12 KB lab app with no permissions received the code. Vendor and tokens stripped.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/car-scheme.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-10-17">17 Oct 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Test account</dt><dd>own account</dd></div><div><dt>Tags</dt><dd>CWE-939, Android, OAuth, AndroScope</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#what-was-tested">What was tested</a></li><li><a href="#what-the-session-saw">What the session saw</a></li><li><a href="#why-the-scheme-is-the-bug">Why the scheme is the bug</a></li><li><a href="#proof-kept-small">Proof, kept small</a></li><li><a href="#pkce-does-not-close-it">PKCE does not close it</a></li><li><a href="#fix">Fix</a></li></ul></nav><div class="prose">
+<figure class="media-full">
+        <img src="assets/t/carbon/img/car-term.svg" alt="Redacted AndroScope callback capture" width="920" height="540" loading="lazy">
+        <figcaption>AndroScope still. Intent.getData on the login callback. Code painted out.</figcaption>
+      </figure>
+      <h2 id="what-was-tested">What was tested</h2>
+      <p>Asset is a connected-car Android app, lab package <code>com.car.app</code>, current store build. Identity provider is the vendor’s own OIDC endpoint. The claimed issue is the app, not account creation on the IdP. Test account was the researcher’s own. No third-party data.</p>
+      <p>Runtime was a non-rooted phone, Termux, AndroScope with a Frida gadget in a lab build. The auditor hooked <code>Intent.getData</code> and <code>onNewIntent</code> during a normal login.</p>
+      <h2 id="what-the-session-saw">What the session saw</h2>
+      <pre class="term"><span class="hi">oauth auditor</span>  attached
+<span class="dim">login</span>           genuine IdP page, own account
+<span class="warn">callback</span>        carapp://redirect/login/?state=[REDACTED]&code=eyJ***[REDACTED]
+<span class="dim">scheme</span>          carapp    custom — no OS ownership
+<span class="dim">state</span>           present
+<span class="bad">iss</span>             absent   RFC 9207 not in use
+<span class="dim">app links</span>       not verified</pre>
+      <p>The same pattern appeared in an earlier session the same day. Behaviour is consistent across logins.</p>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/car-flow.svg" alt="Login, redirect, chooser, code" width="860" height="300" loading="lazy">
+        <figcaption>Login → custom-scheme redirect → chooser → code leaves the genuine app.</figcaption>
+      </figure>
+      <h2 id="why-the-scheme-is-the-bug">Why the scheme is the bug</h2>
+      <p>On Android a custom scheme has no owner. Any app can declare <code>carapp://redirect</code>. The OS then offers that app in the chooser, or hands it the URI outright. A verified App Link (<code>https</code> + <code>autoVerify</code> + <code>assetlinks.json</code>) is the opposite: only the signing certificate that owns the domain receives it.</p>
+      <p>The code value is an RS256 JWT. Anyone who receives it can read <code>sub</code>, the audience, the assurance level and the scope set without redeeming it. Scopes on this client include identity fields and vehicle fields (<code>vin</code>, <code>mileage</code>, <code>cars</code>). Lifetime is 300 seconds.</p>
+      <h2 id="proof-kept-small">Proof, kept small</h2>
+      <p>A 12 KB lab app, package <code>com.lab.interceptor</code>, no permissions, registered the same scheme. After a normal login on the genuine IdP page, Android showed the chooser. Selecting the lab app displayed the callback. The genuine car app never received the code, so the real login did not complete.</p>
+      <p>That is the demonstrated part. Token redemption against the vehicle backend is a separate step and is not reproduced on this page.</p>
+      <h2 id="pkce-does-not-close-it">PKCE does not close it</h2>
+      <p>The app uses PKCE (S256). PKCE binds a code to whoever <em>started</em> the authorization request. It does not authenticate whoever <em>receives</em> the redirect.</p>
+      <ul>
+        <li><strong>Passive intercept.</strong> The genuine app started the login. PKCE helps only if the token endpoint rejects a missing or wrong verifier.</li>
+        <li><strong>Attacker-started login.</strong> A lab app opens the real IdP with the public client id, its own verifier, and the unclaimed scheme. The user sees the real domain. PKCE is satisfied. RFC 8252 §8.6 describes this. The fix is a redirect the OS can attribute to the genuine app.</li>
+      </ul>
+      <h2 id="fix">Fix</h2>
+      <p>Move the callback to a verified Android App Link. Remove the <code>carapp://redirect</code> intent-filter. Enforce PKCE on the app’s own code-exchange endpoint. Accept a callback only for a request the app itself started. Retiring the custom scheme on the IdP is defence in depth, not the claimed fix.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Own account. Authorized testing only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><span></span><a class="n" href="wpsniper.html" rel="next"><span>Next</span>WPSniper — page-template LFI class</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

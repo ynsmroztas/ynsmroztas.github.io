@@ -1,0 +1,67 @@
+<h2 id="reads">What it reads</h2>
+<p>The app's framework decides where the logic lives and where the traffic can be seen. AndroScope picks the route for each one.</p>
+<table>
+  <thead><tr><th>App type</th><th>Before it runs</th><th>While it runs</th></tr></thead>
+  <tbody>
+    <tr><td>Kotlin and Java</td><td>Cross-references from the DEX bytecode, class by class</td><td>Real class names from Kotlin metadata, OkHttp and HttpURLConnection traffic</td></tr>
+    <tr><td>React Native</td><td>Hermes bytecode version, secrets in the bundle</td><td>Bridge and TurboModule calls, storage, dev tools, over-the-air updates</td></tr>
+    <tr><td>Flutter</td><td>Dart code dump through Blutter, package names</td><td>Dart function calls, HTTPS from Flutter's own TLS library</td></tr>
+    <tr><td>.NET MAUI and Xamarin</td><td>Unpacked assemblies, config files, stored secrets</td><td>Traffic at the system TLS layer, decoder calls</td></tr>
+    <tr><td>WebView pages</td><td>Which class loads which address, and from what input</td><td>Bridges, origin rules, file access, cookies</td></tr>
+    <tr><td>Native libraries</td><td>ARM64 code, known bug patterns, bundled versions against known CVEs</td><td>Flagged methods, and the outside data that reaches them</td></tr>
+  </tbody>
+</table>
+<h2 id="offline">Without a phone</h2>
+<p>Part of the work needs only the APK and runs without a device.</p>
+<table class="cmds">
+  <tbody>
+    <tr><td>Package audit</td><td>Manifest, WebView, crypto and secret checks. Each finding keeps a fixed ID, so two versions of an app can be compared.</td></tr>
+    <tr><td>Native risk map</td><td>What the .so files do and who can reach them, with a report for the app's owner.</td></tr>
+    <tr><td>Bytecode links</td><td>Which class feeds a link into a page, read from the code instead of guessed from names.</td></tr>
+    <tr><td>Hidden values</td><td>Addresses, keys and passwords that the app scrambles and ships together with the key.</td></tr>
+    <tr><td>Library versions</td><td>Bundled components against published advisories.</td></tr>
+  </tbody>
+</table>
+<h2 id="limits">What it will not do by itself</h2>
+<ul>
+  <li>It needs no root, and it only sees the build it was placed in. Other apps on the phone stay out of reach.</li>
+  <li>API replays wait for a typed command. Without a second one, only read requests are repeated.</li>
+  <li>Fuzzing and push replays start by hand, never in the automatic flow.</li>
+  <li>The web console listens on 127.0.0.1 and asks for a token. It can show reports, not start tests.</li>
+  <li>A finding stays a candidate until someone has confirmed it. The report says so.</li>
+</ul>
+<h2 id="versions">Version log</h2>
+<table class="vers">
+  <tbody>
+    <tr><td>12.9.66</td><td>Apps that load no native library at launch can be patched. Their own code files stay untouched.</td></tr>
+    <tr><td>12.9.63</td><td>HTTPS from Flutter apps is readable: the TLS functions are found by signature in the stripped library.</td></tr>
+    <tr><td>12.9.60</td><td>Native risk map: what the .so files do, who reaches them, and what they bundle.</td></tr>
+    <tr><td>12.9.59</td><td>Chain planner. Every attempt carries its own canary, and only a canary that arrives counts.</td></tr>
+    <tr><td>12.9.58</td><td>JWT signing keys found in the package, and a check for broken APK containers.</td></tr>
+    <tr><td>12.9.50</td><td>Secret recovery for .NET and MAUI apps.</td></tr>
+    <tr><td>12.9.47</td><td>Dart code dump and Dart tracing for Flutter.</td></tr>
+    <tr><td>12.9.44</td><td>Web console and HTML reports.</td></tr>
+    <tr><td>12.9.42</td><td>Discovery modules: hidden values, screens behind a gate, and entry points written by SDKs.</td></tr>
+    <tr><td>12.9.33</td><td>Class-by-class cross-references from bytecode instead of string matches.</td></tr>
+    <tr><td>12.9.15</td><td>Desktop edition. The same tool runs on Windows with an emulator or a phone.</td></tr>
+    <tr><td>12.9.0</td><td>.NET, Xamarin and MAUI support.</td></tr>
+    <tr><td>10.2</td><td>TLS capture below the app's own classes, so renamed code no longer hides traffic.</td></tr>
+    <tr><td>9.0</td><td>The session planner takes over from the module menu as the starting point.</td></tr>
+  </tbody>
+</table>
+<h2 id="androhunter">AndroScope and AndroHunter</h2>
+<table>
+  <thead><tr><th></th><th>AndroHunter</th><th>AndroScope</th></tr></thead>
+  <tbody>
+    <tr><td>Form</td><td>An app installed next to the target</td><td>A framework that works from inside a lab build</td></tr>
+    <tr><td>Root</td><td>Not needed for most modules</td><td>Never needed</td></tr>
+    <tr><td>Sees</td><td>What Android exposes between apps</td><td>Only the instrumented package, in depth</td></tr>
+  </tbody>
+</table>
+<h2 id="not">What it is not</h2>
+<ul>
+  <li>Not a Play Store app that hooks whatever you open.</li>
+  <li>Not a replacement for AndroHunter.</li>
+  <li>Not a promise that pinning, integrity checks or tamper protection fall on every app.</li>
+  <li>Not for download. AndroScope is a private tool, and none of its code is on this site.</li>
+</ul>

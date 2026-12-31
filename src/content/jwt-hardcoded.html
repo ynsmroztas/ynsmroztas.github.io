@@ -1,0 +1,46 @@
+<h2>Summary</h2>
+      <p>A Microsoft Entra ID access token sat in a JavaScript file that anyone could fetch. No login. The payload carried an employee display name, corporate mailbox, object id, tenant id, application id, and roles that included <code>Admin</code>.</p>
+      <p>The token in the lab copy was already expired. That does not close the finding. Shipping a live employee token into a production bundle is a build-process failure. The filename itself encoded the issue date (<code>maps2x260309.js</code> ↔ 9 March 2026).</p>
+      <div class="call">Class: secret in public JS. Same JWT pattern AndroScope flags in DEX / assets. Fix: delete the literal, rotate, scan the rest of the host.</div>
+      <h2>Lab frame</h2>
+      <p>Terminal rebuilt from the capture. Host, mailbox and token body replaced.</p>
+      <figure class="media-full">
+        <img src="assets/img/jwt-term.svg" alt="Redacted terminal: JWT grep on public JS"/>
+        <figcaption>curl + JWT regex against the public dashboard bundle — token and vendor stripped</figcaption>
+      </figure>
+      <h2>Affected lab asset</h2>
+      <ul>
+        <li>Host: <code>https://insights.lab.carrier.test/field_dashboard/</code></li>
+        <li>Bundle: <code>/field_dashboard/maps/maps2x260309.js</code></li>
+      </ul>
+      <h2>What the hunt printed</h2>
+      <pre class="term"><span class="dim"># page embed JWT?</span>
+curl -s "$R/field_dashboard/" | grep -oE 'eyJ[A-Za-z0-9_-]{20,}' | head
+
+<span class="dim"># pull JS bundles</span>
+curl -s "$R/field_dashboard/" | grep -oE 'src="[^"]+\.js[^"]*"'
+
+<span class="dim"># hunt the dated bundle</span>
+curl -s "$R/field_dashboard/maps/maps2x260309.js" | grep -oE 'eyJ[A-Za-z0-9_-]{20,}'
+
+<span class="bad">eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6In[REDACTED].eyJhdWQiOiI[REDACTED].[SIG REDACTED]</span>
+
+<span class="ok">mitsec@insights.lab.carrier.test:</span></pre>
+      <h2>Decoded claims of interest</h2>
+      <table>
+        <thead><tr><th>Claim</th><th>Lab value</th></tr></thead>
+        <tbody>
+          <tr><td>name</td><td>[REDACTED]</td></tr>
+          <tr><td>preferred_username</td><td>analyst.one@lab.carrier.test</td></tr>
+          <tr><td>roles</td><td>Admin, Internal_Users, External_Users</td></tr>
+          <tr><td>scp</td><td>test.read</td></tr>
+          <tr><td>tid / aud / oid</td><td>[REDACTED]</td></tr>
+          <tr><td>iat → exp</td><td>2026-03-09 23:31 → 2026-03-10 00:37 UTC</td></tr>
+        </tbody>
+      </table>
+      <h2>Fix</h2>
+      <ul>
+        <li>Strip every hardcoded JWT from JS and HTML. Rotate anything tied to that session.</li>
+        <li>Scan the host and staging for <code>eyJ</code>, client secrets, connection strings.</li>
+        <li>CI secret scanning plus a pre-commit block on JWT shapes.</li>
+      </ul>

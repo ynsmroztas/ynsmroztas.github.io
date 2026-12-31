@@ -1,0 +1,22 @@
+<h2>Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> ships <code>lab.engage:core:4.x</code> for in-app messaging. The host’s own activities are not exported. The merged manifest still contains <code>lab.engage.ProxyActivity</code> with <code>exported=true</code>. That activity reads a nested Intent extra and calls <code>startActivity</code>. The launch identity is the portal — not the SDK vendor.</p>
+      <p>This is the same sink as the Intent-redirection note. The difference is ownership. The developer never wrote the router. Play / program reports that only scan first-party package names miss it.</p>
+      <div class="call">Class: third-party exported proxy. Vendor names from the 2026 public SDK cases are not used here. No AAR dump.</div>
+      <figure class="media-full"><img src="assets/img/sdk-proxy-term.svg" alt="Redacted SDK proxy observer"/><figcaption>Merged component printed. Nested extra not.</figcaption></figure>
+      <h2>What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[sdk]</span> artifact lab.engage:core:4.x
+<span class="bad">[sdk]</span> exported: lab.engage.ProxyActivity
+<span class="bad">[sdk]</span> extra payload Intent → startActivity as host
+<span class="hi">[sdk]</span> host app targetSdk 35 — still inherits the export
+
+<span class="dim">no AAR dump on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2>Why targetSdk 35 does not save you</h2>
+      <p>Safer Intents is a platform default on 16 when the <em>host</em> targets 36. A 35 host on a 16 device still launches the nested object. Even on 36, an SDK that calls the opt-out puts the hole back. The merge is the finding; the API level is a modifier.</p>
+      <h2>Fix</h2>
+      <ul>
+        <li>Upgrade the artifact until the activity is not exported. Confirm in the merged manifest, not in the vendor changelog.</li>
+        <li>Until then, <code>tools:node="remove"</code> that activity in the host manifest if the product still works.</li>
+        <li>Inventory every <code>exported=true</code> that is not in your source tree.</li>
+        <li>Report it as a host issue. The UID that will be abused is yours.</li>
+      </ul>

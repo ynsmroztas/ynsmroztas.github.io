@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-page="nextforge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NextForge — class matrix, not a kit | mitsec</title>
+<meta name="description" content="NextForge v2.1. One-file Next.js lab scanner. Profile the target, fire the matching RCE / SSRF / middleware class, dump curl + a report snippet.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/nextforge.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="NextForge — class matrix, not a kit | mitsec">
+<meta property="og:description" content="NextForge v2.1. One-file Next.js lab scanner. Profile the target, fire the matching RCE / SSRF / middleware class, dump curl + a report snippet.">
+<meta property="og:url" content="https://ynsmroztas.github.io/nextforge.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/nextforge.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NextForge — class matrix, not a kit","description":"NextForge v2.1. One-file Next.js lab scanner. Profile the target, fire the matching RCE / SSRF / middleware class, dump curl + a report snippet.","datePublished":"2026-09-23","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/nextforge.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>NextForge — class matrix, not a kit</h1><p class="big">One file. Point it at an authorized Next.js lab. It fingerprints App Router / Pages / middleware / Turbopack, lights only the matching class, and prints curl plus a report snippet. Shell stays off unless you ask.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/nextforge.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-09-23">23 Sept 2026</time></dd></div><div><dt>Surface</dt><dd>Platform</dd></div><div><dt>Version</dt><dd>v2.1, --full</dd></div><div><dt>Tags</dt><dd>Next.js, RSC Flight, SSRF, middleware, authorized lab</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#what-the-tool-is">What the tool is</a></li><li><a href="#fingerprint-before-fire">Fingerprint before fire</a></li><li><a href="#the-matrix-class-not-recipe">The matrix (class, not recipe)</a></li><li><a href="#the-75604-rule">The 75604 rule</a></li><li><a href="#redacted-lab-pass">Redacted lab pass</a></li><li><a href="#waf-and-parser-notes">WAF and parser notes</a></li><li><a href="#what-this-page-will-not-do">What this page will not do</a></li><li><a href="#fix-posture-defenders">Fix posture (defenders)</a></li><li><a href="#repo">Repo</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+      <p>Next.js stopped being one surface years ago. App Router, Pages Router, middleware, Turbopack, Server Actions, RSC Flight, incremental cache each have their own parser and their own year of CVEs. A generic scan-the-host script either misses the class or fills the report with 404 noise.</p>
+      <p>NextForge is the operator pass for that stack. Profile first. Matrix second. Evidence third. The public helper lives on GitHub. This page is the class note: what it looks for, what it refuses to call a hit, and what a redacted lab session prints.</p>
+      <p>No payload bodies on this page. No live cloud host. No IMDS secrets. The still below is a classifier tape from an authorized lab labeled <code>lab.nextforge.local</code>.</p>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/nextforge-term.svg" alt="Redacted NextForge session" width="920" height="540" loading="lazy">
+        <figcaption>Lab still. Real hostname, digest bytes and cloud metadata painted out. --full only. Shell never opened.</figcaption>
+      </figure>
+      <h2 id="what-the-tool-is">What the tool is</h2>
+      <p>A single Python file. No daemon. No SaaS. You give it a URL you already have written scope for.</p>
+      <pre class="term"><span class="hi">python3 nextforge.py -t https://lab.nextforge.local --full</span>
+<span class="dim">profile → matching class → curl snippet → report block</span>
+<span class="dim">--auto   operator mode. shell only after a closed hit.</span>
+<span class="dim">--pipe   subfinder | httpx | nextforge. shell never opens.</span></pre>
+      <p><code>--full</code> is the report pass. Matching techniques run. It does not drop a shell. <code>--auto</code> is the operator pass: if a class closes, the session can hand you a prompt. <code>--pipe</code> is detect-only on purpose.</p>
+      <p>CVE-2026-64649 (Server Action host-header SSRF) needs an out-of-band listener. If <code>--oast</code> is missing the tool marks the class ready and does not fire. Blind SSRF noise is how reports die.</p>
+      <h2 id="fingerprint-before-fire">Fingerprint before fire</h2>
+      <p>The first packets are not exploits. They are a profile:</p>
+      <ul>
+        <li>App Router vs Pages Router headers and HTML markers.</li>
+        <li>Middleware presence (<code>x-middleware-*</code>, rewrite fingerprints).</li>
+        <li>Turbopack vs webpack build marks.</li>
+        <li>RSC Flight endpoints and action-id leakage surface.</li>
+        <li>Windows vs POSIX cache layout — this decides whether 75604 is even in scope.</li>
+      </ul>
+      <p>If the version string is not public, NextForge does not invent one. Classes that need a confirmed parser only light when the marker is there.</p>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/nextforge-matrix.svg" alt="NextForge class matrix" width="860" height="320" loading="lazy">
+        <figcaption>Four buckets. Fingerprint decides which lights. The rest stay dark.</figcaption>
+      </figure>
+      <h2 id="the-matrix-class-not-recipe">The matrix (class, not recipe)</h2>
+      <p>Names below are public CVE classes. This page does not reprint request bodies, gadget chains or Flight payloads.</p>
+      <ul>
+        <li><strong>RCE / Flight</strong> — CVE-2025-55182 and related Flight deserialization class (66478 window). Confirm is not HTTP 500. Confirm is a digest that resolves an operator marker such as <code>uid=</code> / <code>gid=</code> on an authorized lab.</li>
+        <li><strong>WS-upgrade SSRF</strong> — CVE-2026-44578. Self-hosted upgrade path. Cloud frontends often eat the probe.</li>
+        <li><strong>Middleware / prefetch / i18n</strong> — CVE-2025-29927 plus 2026 cousins 44573–44575. Signal is a protected route answering as if the gate was not there. A public 200 is not that signal.</li>
+        <li><strong>Action-id + Host SSRF</strong> — CVE-2026-64643 / 64649. Action-id disclosure is a finding. Host-header SSRF stays pending until OAST is wired.</li>
+        <li><strong>Source leak</strong> — CVE-2025-55183 class. Source map / server-reference artifacts on a production host.</li>
+        <li><strong>Windows incremental-cache traversal</strong> — CVE-2026-75604. See the false-positive rule below.</li>
+      </ul>
+      <h2 id="the-75604-rule">The 75604 rule</h2>
+      <p>Windows cache traversal is the noisiest class. Encoded <code>..\</code> plus a 404 is not a hit. NextForge only closes 75604 when all of this is true:</p>
+      <ul>
+        <li>HTTP 200 on the cache path, not 404 / 403 / 500.</li>
+        <li>Body carries <code>encryptionKey</code>, <code>server-reference-manifest</code>, or a Windows file tell such as <code>win.ini</code>.</li>
+        <li>The profile already said the host looks like a Windows incremental-cache layout.</li>
+      </ul>
+      <pre class="term"><span class="warn">404 + %5c..%5c     ignored</span>
+<span class="ok">200 + encryptionKey  class closed</span>
+<span class="dim">do not file 75604 on a path list</span></pre>
+      <h2 id="redacted-lab-pass">Redacted lab pass</h2>
+      <p>Authorized lab. Host renamed. Cloud metadata and digest bytes stripped. Mode was <code>--full</code>.</p>
+      <pre class="term"><span class="hi">NextForge v2.1</span>  target https://lab.nextforge.local
+<span class="dim">fingerprint</span>     App Router · RSC Flight · x-nextjs-*
+<span class="dim">middleware</span>      header present
+<span class="dim">turbopack</span>       absent
+
+<span class="warn">class 55182 / 66478</span>  Flight RCE
+<span class="ok">confirm</span>             digest resolved uid=1001
+<span class="bad">HIT</span>                 RCE class closed · host [REDACTED]
+
+<span class="dim">class 75604</span>         Win cache
+<span class="dim">paths</span>               404 + encoded traversal  ignored
+<span class="dim">confirm rule</span>        200 + marker only
+
+<span class="dim">class 44578</span>         WS-upgrade SSRF · no OAST this pass
+<span class="dim">class 64649</span>         Host SSRF · ready, not fired (--oast off)
+
+<span class="ok">mode</span>                --full · report only · shell never opened
+mitsec@nextforge:</pre>
+      <p>The RCE class closed because the Flight digest carried a process marker, not because the status line was 500. That distinction matters when a WAF returns 500 on every odd Content-Type.</p>
+      <h2 id="waf-and-parser-notes">WAF and parser notes</h2>
+      <p>Managed edges rewrite Flight and multipart in ways that look like a miss. NextForge tags a blocked probe <code>edge-ate</code> instead of <code>safe</code>. Safe means the class was reached and the parser rejected it. Edge-ate means you never spoke to the app.</p>
+      <p>Cloud IMDS probes exist in the operator binary for authorized cloud labs. This page does not print those URLs or any harvested keys.</p>
+      <h2 id="what-this-page-will-not-do">What this page will not do</h2>
+      <ul>
+        <li>No Flight gadget, no proto-then body, no ready-to-paste RCE.</li>
+        <li>No live AWS / GCP hostname.</li>
+        <li>No instruction to run this against a host you do not own or have in writing.</li>
+      </ul>
+      <p>If you need the operator file, it is the public repo. If you need a finding, attach the curl snippet NextForge already prints and the confirm rule from this note.</p>
+      <h2 id="fix-posture-defenders">Fix posture (defenders)</h2>
+      <ul>
+        <li>Stay current on the App Router / Flight / middleware advisories listed above.</li>
+        <li>Do not expose Server Actions or RSC endpoints without the vendor mitigations for 55182 / 64649.</li>
+        <li>Windows hosts: incremental cache directories are not a public document root.</li>
+        <li>Strip source maps and server-reference manifests from production.</li>
+        <li>Treat action-id disclosure as a finding even when SSRF is blocked.</li>
+      </ul>
+      <h2 id="repo">Repo</h2>
+      <p>NextForge stays on GitHub. Classifier model only. Written scope. Own lab.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/NextForge" target="_blank" rel="me noopener">Open github.com/ynsmroztas/NextForge →</a></p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Authorized testing only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="wpsniper.html" rel="prev"><span>Previous</span>WPSniper — page-template LFI class</a><a class="n" href="scheme-token.html" rel="next"><span>Next</span>Bearer token on an unverified scheme</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

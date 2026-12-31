@@ -1,0 +1,59 @@
+<h2>Summary</h2>
+      <p>CVE-2026-82329 is an authentication bypass on <strong>self-hosted</strong> JFrog Artifactory. Access treated an empty join key as a live cluster secret. A default that everyone can know is not a secret. The impact class is an unauthenticated <em>platform administrator</em> session — not a low-priv user, not “an account was created later.”</p>
+      <p>Cloud-hosted Artifactory is a different product surface and is out of this note. CISA listed the CVE in KEV. That is operational urgency, not a recipe.</p>
+
+      <figure class="media-full">
+        <img src="assets/img/artifactory-term.svg" alt="Redacted lab session: VULN, version 7.161.19, admin scope, token stripped"/>
+        <figcaption>Lab still rebuilt from the operator session. Host, JWT and account rows painted out. Same layout as the capture you filed.</figcaption>
+      </figure>
+
+      <h2>What the still actually shows</h2>
+      <ul>
+        <li><code>[VULN]</code> on one authorized target.</li>
+        <li>Build string <code>7.161.19</code> / revision <code>86119900</code>.</li>
+        <li>Session scope class <code>applied-permissions/admin</code>, audience <code>*</code>.</li>
+        <li>Admin-plane reads that returned 200 (version, user list, token list, repository list) — proof the session is platform-admin, not a login form bypass.</li>
+        <li>A username row existed. The name is not published here.</li>
+      </ul>
+      <div class="call">The finding is the empty default. Persistence after the session (a new local admin) is a follow-on. Do not report the follow-on as the root cause.</div>
+
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="empty key trust">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="52" y="78" fill="#FF7A8F" class="m" font-size="13">join key</text>
+        <text x="52" y="102" fill="#E6EBFF" class="s" font-size="14">default = empty</text>
+        <rect x="310" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="78" fill="#FFE45C" class="m" font-size="13">Access</text>
+        <text x="326" y="102" fill="#A3AFE6" class="s" font-size="14">trusts that default</text>
+        <rect x="584" y="40" width="240" height="92" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="600" y="78" fill="#54E6FF" class="m" font-size="13">admin scope</text>
+        <text x="600" y="102" fill="#A3AFE6" class="s" font-size="14">platform token class</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">fix</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">patched build + a real join key. empty must fail closed.</text>
+      </svg>
+
+      <pre class="term"><span class="hi">CVE-2026-82329</span>  JFrog Artifactory · self-hosted Access
+<span class="dim">class</span>            CWE-287  empty default join key
+<span class="dim">impact</span>           unauthenticated platform admin
+<span class="dim">lab build</span>        7.161.19
+<span class="ok">cloud</span>            not this class
+<span class="bad">self-host</span>        default empty key accepted
+
+<span class="dim">host / jwt / account names stripped</span>
+
+mitsec@artifactory:</pre>
+
+      <h2>Affected lines</h2>
+      <p>Vendor bands under 7.111.20, 7.117.27, 7.125.19, 7.133.28, 7.146.37, 7.161.19. Fixed counterparts start at the next build on each line. 7.191.14 is the later unified floor. Confirm on the box you own.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Upgrade before you argue about keys.</li>
+        <li>Set a join key that is not empty. Restart Access so the old default is dead.</li>
+        <li>Rotate tokens issued while the box was on a vulnerable build.</li>
+        <li>If it was on the public internet, treat the instance as compromised until logs say otherwise.</li>
+      </ul>
+
+      <h2>Repo</h2>
+      <p>The public helper stays on GitHub. This page is the field note and the redacted still — not a mirror of the script, not a copy of live tokens.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/CVE-2026-82329-JFrog-Artifactory-Auth-Bypass" target="_blank" rel="me noopener">Open the GitHub repo →</a></p>

@@ -1,0 +1,35 @@
+<h2>The trick</h2>
+      <p>Split APKs, feature modules, and “update the plugin” paths all end the same way: bytes land under the app's data dir, then <code>DexClassLoader</code> / <code>PathClassLoader</code> maps them into the process. If that file is writable by someone other than a verified pack — world-writable cache, unzip without path checks, overlay from an exported provider — the next cold start runs their code as the app.</p>
+      <p>Play-style extractors have shipped this class when the unzip target was the same directory the loader trusted. Lab target is <code>lab.sample.app</code>. No extractor name, no payload DEX.</p>
+      <svg class="diag" viewBox="0 0 860 260" role="img" aria-label="load path">
+        <rect width="860" height="260" fill="#0A103C" rx="18"/>
+        <text x="40" y="48" fill="#FFE45C" class="m" font-size="13">01 write</text>
+        <text x="40" y="74" fill="#A3AFE6" class="s" font-size="14">cache / unzip / download</text>
+        <text x="300" y="48" fill="#FFE45C" class="m" font-size="13">02 trust</text>
+        <text x="300" y="74" fill="#A3AFE6" class="s" font-size="14">no signature on the file</text>
+        <text x="560" y="48" fill="#FF7A8F" class="m" font-size="13">03 load</text>
+        <text x="560" y="74" fill="#E6EBFF" class="s" font-size="14">DexClassLoader(path)</text>
+        <text x="40" y="140" fill="#54E6FF" class="m" font-size="13">UID of the host</text>
+        <text x="40" y="168" fill="#A3AFE6" class="s" font-size="14">code runs inside the instrumented package. that is the RCE class.</text>
+        <text x="40" y="210" fill="#7F8BD0" class="m" font-size="12">public note stops at path + loader. no replace recipe.</text>
+      </svg>
+      <pre class="term"><span class="dim">D</span>  NATIVE &amp; RUNTIME
+<span class="ok">44</span>  JNI / loader observer
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[load]</span> DexClassLoader
+<span class="bad">[load]</span> path under app files — writable after extract
+<span class="dim">[load]</span> no APK signature check on that file
+<span class="dim">[load]</span> bytes not dumped on this page
+
+mitsec@lab.sample.app:</pre>
+      <h2>What AndroScope is allowed to say</h2>
+      <p>The runtime observer prints the loader class and whether the path sits in a writable tree. It does not drop a replacement DEX. Persistence after reboot is a second finding only if the same file is loaded again — write that as two rows, not as a kit.</p>
+      <div class="call">Class: dynamic load from an unsigned, writable path. Same family as feature-module extract bugs. No Play Core pack on this site.</div>
+      <h2>Fix</h2>
+      <ul>
+        <li>Load only from the APK / a verified split. Do not load from cache after an unzip.</li>
+        <li>If you must extract, verify a signature you hold before the loader runs.</li>
+        <li>Directory traversal in the unzip is a sibling bug. Fail closed on <code>..</code>.</li>
+        <li>Mark extracted files private to the UID. Never world-writable.</li>
+      </ul>

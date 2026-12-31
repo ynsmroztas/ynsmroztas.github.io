@@ -1,0 +1,6 @@
+# AndroScope itself is private and must never land here
+androscope*.py
+Andro-Scope*.py
+*.apk
+*.apks
+*.xapk

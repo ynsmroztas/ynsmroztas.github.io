@@ -1,0 +1,13 @@
+{
+  "handle": "@ynsmroztas",
+  "alias": "mitsec",
+  "email": "m.i.t@mit.tc",
+  "flagship": "AndroScope",
+  "stats": [
+    { "n": "100+", "l": "HOF Entries" },
+    { "n": "2430+", "l": "Vulns Reported" },
+    { "n": "1100+", "l": "P1 Critical" },
+    { "n": "12+", "l": "Years Exp" }
+  ],
+  "hof": ["APPLE","MICROSOFT","META","IBM","INTIGRITI","YESWEHACK","BUGCROWD","HACKERONE","T-MOBILE","SBB","TÜV RHEINLAND","HARMAN"]
+}

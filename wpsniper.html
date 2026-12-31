@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-page="wpsniper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WPSniper — include class, not a kit | mitsec</title>
+<meta name="description" content="CVE-2026-87902 detector. get_page_template include class. Detect-only. Authorized lab.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/wpsniper.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="WPSniper — include class, not a kit | mitsec">
+<meta property="og:description" content="CVE-2026-87902 detector. get_page_template include class. Detect-only. Authorized lab.">
+<meta property="og:url" content="https://ynsmroztas.github.io/wpsniper.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/wpsniper.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WPSniper — include class, not a kit","description":"CVE-2026-87902 detector. get_page_template include class. Detect-only. Authorized lab.","datePublished":"2026-09-23","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/wpsniper.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>WPSniper — include class, not a kit</h1><p class="big">WordPress <code>get_page_template()</code> can include a readable local <code>.php</code> outside the active theme. WPSniper fingerprints the site, picks a published page, and only prints VULN when a strong PEAR banner is unique to the probe body.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/wpsniper.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-09-23">23 Sept 2026</time></dd></div><div><dt>Surface</dt><dd>Platform</dd></div><div><dt>CVE</dt><dd>CVE-2026-87902</dd></div><div><dt>Version</dt><dd>v1.3, detect-only</dd></div><div><dt>Tags</dt><dd>WordPress, LFI, detect-only</dd></div></dl>
+
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#what-the-operator-does">What the operator does</a></li><li><a href="#confirm-rule">Confirm rule</a></li><li><a href="#redacted-lab-pass">Redacted lab pass</a></li><li><a href="#what-this-page-will-not-do">What this page will not do</a></li><li><a href="#fix">Fix</a></li><li><a href="#repo">Repo</a></li></ul></nav><div class="prose">
+<figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-banner.svg" alt="WPSniper wordmark" width="1280" height="420" loading="lazy">
+        <figcaption>Operator mark. Detect-only. Authorized lab.</figcaption>
+      </figure>
+      <h2 id="summary">Summary</h2>
+      <p>CVE-2026-87902 sits in page-template resolution. WordPress builds <code>page-{$pagename}.php</code> from a URL-derived, url-decoded query variable and <code>locate_template()</code> includes the result. On affected builds the path is not forced to stay inside an allowed theme directory.</p>
+      <p>A closed include needs two preconditions: a top-level theme folder whose name starts with <code>page-</code> (the documented <code>page-templates/</code> layout), and a readable <code>.php</code> target for the web-server account. RCE is a possible follow-on. That follow-on is not on this page and not in the public helper.</p>
+      <p>Finder on the CVE: Robert (ressl), WordPress HackerOne. Patch window starts at 7.1.2 with backports to 4.7.37. This note is the class and the classifier.</p>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-term.svg" alt="Redacted WPSniper session" width="920" height="540" loading="lazy">
+        <figcaption>Lab still. Host is lab.wordpress.local. Probe query painted out. No write gadget.</figcaption>
+      </figure>
+      <h2 id="what-the-operator-does">What the operator does</h2>
+      <figure class="media-full">
+        <img src="assets/t/carbon/img/wpsniper-flow.svg" alt="WPSniper detect flow" width="860" height="300" loading="lazy">
+        <figcaption>Fingerprint → page_id → theme dir → PEAR vs baseline.</figcaption>
+      </figure>
+      <ol>
+        <li>Home HTML + generator + <code>/feed/</code> — WordPress, version, theme slug.</li>
+        <li>REST <code>/wp-json/wp/v2/pages</code> or <code>page_id=</code> in HTML — a published page so the template path actually runs.</li>
+        <li><code>GET /wp-content/themes/{slug}/page-templates/</code> — 200 / 401 / 403 means the directory exists.</li>
+        <li>Baseline <code>?page_id=N</code> versus the include probe. Confirm is digest mismatch plus unique strong PEAR tokens.</li>
+      </ol>
+      <h2 id="confirm-rule">Confirm rule</h2>
+      <p>A marketing page that mentions “pearcmd” is not a hit.</p>
+      <ul>
+        <li><strong>VULN</strong> — probe digest ≠ baseline, and at least one strong token is unique to the probe (<code>PEAR Version:</code>, <code>Usage: pear</code>, <code>PEAR_Config</code>, <code>Commands for pear</code>).</li>
+        <li><strong>INFO</strong> — affected version and/or <code>page-templates</code> directory, include not closed. Do not file critical on INFO.</li>
+        <li><strong>SAFE</strong> — patched branch, or include identical to baseline.</li>
+        <li><strong>SKIP</strong> — not WordPress.</li>
+      </ul>
+      <pre class="term"><span class="warn">weak token pearcmd already in baseline HTML     FP</span>
+<span class="ok">unique PEAR Version: + Usage: pear + Δlen        VULN</span>
+<span class="dim">locate_template appends .php · raw /etc/passwd is the wrong oracle</span></pre>
+      <h2 id="redacted-lab-pass">Redacted lab pass</h2>
+      <pre class="term"><span class="hi">WPSniper v1.3</span>  CVE-2026-87902
+<span class="dim">target</span>          https://lab.wordpress.local
+<span class="dim">generator</span>       6.8.3
+<span class="dim">theme</span>           twentytwelve
+<span class="warn">status</span>          affected
+<span class="dim">page_id</span>         2
+<span class="dim">theme dir</span>       /wp-content/themes/twentytwelve/page-templates/ → 403
+
+<span class="bad">VULN</span>            unique=['PEAR Version:','Usage: pear'] Δlen=+18420
+
+<span class="ok">patched</span>         7.1.2 · 7.0.6 · 6.8.10 · backports to 4.7.37
+mitsec@wordpress:</pre>
+      <h2 id="what-this-page-will-not-do">What this page will not do</h2>
+      <ul>
+        <li>No webshell, no <code>pearcmd config-create</code>, no OS exec.</li>
+        <li>No live customer hostname.</li>
+        <li>No instruction to run this against a host you do not own or have in writing.</li>
+      </ul>
+      <h2 id="fix">Fix</h2>
+      <p>Upgrade to <strong>7.1.2</strong> or the backport for the branch: 7.0.6 · 6.9.9 · 6.8.10 … down to 4.7.37. The patch requires the resolved template path to stay inside an allowed theme directory. That is the fix, not a WAF rule.</p>
+      <h2 id="repo">Repo</h2>
+      <p>WPSniper stays on GitHub. Classifier model. Written scope. Own lab.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/WPSniper" target="_blank" rel="me noopener">Open github.com/ynsmroztas/WPSniper →</a></p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Authorized testing only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="car-scheme.html" rel="prev"><span>Previous</span>Unclaimed car-app scheme</a><a class="n" href="nextforge.html" rel="next"><span>Next</span>NextForge — Next.js class matrix</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr" data-page="writeups">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Yazılar, mitsec</title>
+<meta name="description" content="AndroScope yazısı ve gizlenmiş saha vakaları: özel şemalarda OAuth, WordPress, Next.js, GitLab, Keycloak, Artifactory ve Android iç yapısı.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/writeups.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/writeups.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/writeups.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Yazılar, mitsec">
+<meta property="og:description" content="AndroScope yazısı ve gizlenmiş saha vakaları: özel şemalarda OAuth, WordPress, Next.js, GitLab, Keycloak, Artifactory ve Android iç yapısı.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/writeups.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+</head>
+<body class="p-writeups">
+<a class="skip" href="tr/writeups.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="writeups.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+</header>
+<main id="main">
+<section class="head"><h1>Yazılar</h1><p class="big">AndroScope yazısı ve gizlenmiş saha vakaları. İsim, sunucu ve token yerine laboratuvar değerleri var. Yazıların içi İngilizce.</p></section>
+<section class="sec list" data-list>
+  <div class="tools-bar">
+    <input type="search" placeholder="CVE, tür veya kelimeyle filtrele" aria-label="Yazıları filtrele" data-q autocomplete="off">
+    <div class="chips" role="group" aria-label="Alan"><button type="button" aria-pressed="true" data-f="">Tümü <i>24</i></button><button type="button" aria-pressed="false" data-f="mobile">Mobil <i>16</i></button><button type="button" aria-pressed="false" data-f="platform">Platform <i>6</i></button><button type="button" aria-pressed="false" data-f="web">Web <i>1</i></button><button type="button" aria-pressed="false" data-f="fintech">Fintech <i>1</i></button></div>
+  </div>
+  <div class="rows"><a class="row" href="car-scheme.html" data-surface="mobile" data-text="unclaimed car-app scheme oauth login callback on carapp://. no os ownership. 12 kb lab app received the code. tokens stripped. cwe-939 android oauth androscope sahipsiz araç uygulaması şeması giriş kodu carapp:// üzerinden dönüyor. android şemanın sahibini denetlemiyor. kodu 12 kb'lık bir laboratuvar uygulaması aldı.">
+  <img class="map " src="assets/t/carbon/maps/car-scheme.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Sahipsiz araç uygulaması şeması</span>
+  <span class="row-b">Giriş kodu carapp:// üzerinden dönüyor. Android şemanın sahibini denetlemiyor. Kodu 12 KB'lık bir laboratuvar uygulaması aldı.</span>
+  <span class="row-m"><span>oauth</span><span>Mobil</span></span>
+</a>
+<a class="row" href="wpsniper.html" data-surface="platform" data-text="wpsniper — page-template lfi class wordpress cve-2026-87902. get_page_template include. vuln only on unique pear banner. detect-only. cve-2026-87902 cve-2026-87902 wordpress lfi detect-only wpsniper: sayfa şablonunda lfi get_page_template dosya çağrısı. yalnızca benzersiz pear imzasında vuln der. sadece tespit.">
+  <img class="map " src="assets/t/carbon/maps/wpsniper.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">WPSniper: sayfa şablonunda LFI</span>
+  <span class="row-b">get_page_template dosya çağrısı. Yalnızca benzersiz PEAR imzasında VULN der. Sadece tespit.</span>
+  <span class="row-m"><b>CVE-2026-87902</b><span>Platform</span></span>
+</a>
+<a class="row" href="nextforge.html" data-surface="platform" data-text="nextforge — next.js class matrix next.js one-file lab scanner. profile app/pages/middleware. matching rce / ssrf class. curl + report snippet. host stripped. next.js rsc flight ssrf middleware authorized lab nextforge: next.js açık haritası tek dosyalık laboratuvar tarayıcısı. app, pages ve middleware yapısını tanır, uyan rce / ssrf türünü gösterir, curl ve rapor parçası verir.">
+  <img class="map " src="assets/t/carbon/maps/nextforge.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">NextForge: Next.js açık haritası</span>
+  <span class="row-b">Tek dosyalık laboratuvar tarayıcısı. App, Pages ve middleware yapısını tanır, uyan RCE / SSRF türünü gösterir, curl ve rapor parçası verir.</span>
+  <span class="row-m"><span>next.js</span><span>Platform</span></span>
+</a>
+<a class="row" href="scheme-token.html" data-surface="mobile" data-text="bearer token on an unverified scheme oauth server 302 to a custom scheme carrying the access token. chooser hijack. vendor stripped. doğrulanmamış şemada erişim tokenı sunucu, erişim tokenını özel bir şemaya 302 ile gönderiyor. uygulama seçicide araya girilebiliyor. üretici adı gizlendi.">
+  <img class="map " src="assets/t/carbon/maps/scheme-token.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Doğrulanmamış şemada erişim tokenı</span>
+  <span class="row-b">Sunucu, erişim tokenını özel bir şemaya 302 ile gönderiyor. Uygulama seçicide araya girilebiliyor. Üretici adı gizlendi.</span>
+  <span class="row-m"><span>oauth</span><span>Mobil</span></span>
+</a>
+<a class="row" href="gitlab-sniper.html" data-surface="platform" data-text="unauthenticated gitlab file-read platform cve-2026-85706. workhorse miss, puma route, file.open before auth. classifier only. cve-2026-85706 cve-2026-85706 gitlab ce/ee workhorse cwe-22 gitlab'da girişsiz dosya okuma workhorse kaçırıyor, puma yönlendiriyor, file.open kimlik denetiminden önce çalışıyor. yalnızca tespit.">
+  <img class="map " src="assets/t/carbon/maps/gitlab-sniper.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">GitLab'da girişsiz dosya okuma</span>
+  <span class="row-b">Workhorse kaçırıyor, Puma yönlendiriyor, File.open kimlik denetiminden önce çalışıyor. Yalnızca tespit.</span>
+  <span class="row-m"><b>CVE-2026-85706</b><span>Platform</span></span>
+</a>
+<a class="row" href="msa-deeplink.html" data-surface="mobile" data-text="unclaimed ms-msa scheme mobile cve-2026-26123. authenticator emitted ms-msa:// and did not claim it. cve-2026-26123 cve-2026-26123 authenticator android / ios cwe-939 sahipsiz ms-msa şeması authenticator ms-msa:// üretti ama bu şemayı sahiplenmedi.">
+  <img class="map " src="assets/t/carbon/maps/msa-deeplink.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Sahipsiz ms-msa şeması</span>
+  <span class="row-b">Authenticator ms-msa:// üretti ama bu şemayı sahiplenmedi.</span>
+  <span class="row-m"><b>CVE-2026-26123</b><span>Mobil</span></span>
+</a>
+<a class="row" href="keycloak-reset.html" data-surface="platform" data-text="reset-credentials ato class auth cve-2026-18963. keycloak forgot-password. unscoped selector plus unverified email action. cve-2026-18963 cve-2026-18963 keycloak red hat sso cwe-640 şifre sıfırlamada hesap ele geçirme keycloak'ta şifremi unuttum akışı. sınırsız seçici ve doğrulanmamış e-posta adımı.">
+  <img class="map " src="assets/t/carbon/maps/keycloak-reset.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Şifre sıfırlamada hesap ele geçirme</span>
+  <span class="row-b">Keycloak'ta şifremi unuttum akışı. Sınırsız seçici ve doğrulanmamış e-posta adımı.</span>
+  <span class="row-m"><b>CVE-2026-18963</b><span>Platform</span></span>
+</a>
+<a class="row" href="artifactory-join.html" data-surface="platform" data-text="empty join key, admin token auth cve-2026-82329. self-hosted artifactory trusted a blank join key. no mint kit. cve-2026-82329 cve-2026-82329 artifactory self-hosted cisa kev boş katılım anahtarı, yönetici tokenı kendi sunucundaki artifactory boş katılım anahtarına güveniyor. token üretme aracı paylaşılmadı.">
+  <img class="map " src="assets/t/carbon/maps/artifactory-join.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Boş katılım anahtarı, yönetici tokenı</span>
+  <span class="row-b">Kendi sunucundaki Artifactory boş katılım anahtarına güveniyor. Token üretme aracı paylaşılmadı.</span>
+  <span class="row-m"><b>CVE-2026-82329</b><span>Platform</span></span>
+</a>
+<a class="row" href="provider-sqli.html" data-surface="mobile" data-text="provider selection is sql sqli exported contentprovider glued selection into the query. bind args unused. androscope cwe-89 contentprovider lab only provider seçimi doğrudan sql dışa açık contentprovider, selection değerini sorguya yapıştırıyor. parametre bağlama kullanılmıyor.">
+  <img class="map " src="assets/t/carbon/maps/provider-sqli.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Provider seçimi doğrudan SQL</span>
+  <span class="row-b">Dışa açık ContentProvider, selection değerini sorguya yapıştırıyor. Parametre bağlama kullanılmıyor.</span>
+  <span class="row-m"><span>sqli</span><span>Mobil</span></span>
+</a>
+<a class="row" href="dex-load.html" data-surface="mobile" data-text="dex from a writable path rce loader mapped a file the extract path could overwrite. no payload dex. androscope rce class dexclassloader lab only yazılabilir yoldan dex yükleyici, açma yolunun üzerine yazabildiği bir dosyayı kullanıyor. zararlı dex paylaşılmadı.">
+  <img class="map " src="assets/t/carbon/maps/dex-load.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Yazılabilir yoldan DEX</span>
+  <span class="row-b">Yükleyici, açma yolunun üzerine yazabildiği bir dosyayı kullanıyor. Zararlı DEX paylaşılmadı.</span>
+  <span class="row-m"><span>rce</span><span>Mobil</span></span>
+</a>
+<a class="row" href="jsbridge-rce.html" data-surface="mobile" data-text="bridge on the wrong origin rce addjavascriptinterface on a webview that later loaded an extra url. androscope rce class webview lab only yanlış sayfaya açılan köprü addjavascriptinterface, sonradan dışarıdan gelen bir adresi yükleyen webview'e bağlı.">
+  <img class="map " src="assets/t/carbon/maps/jsbridge-rce.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Yanlış sayfaya açılan köprü<em>mercekli</em></span>
+  <span class="row-b">addJavascriptInterface, sonradan dışarıdan gelen bir adresi yükleyen WebView'e bağlı.</span>
+  <span class="row-m"><span>rce</span><span>Mobil</span></span>
+</a>
+<a class="row" href="conscrypt-mainline.html" data-surface="mobile" data-text="conscrypt owns the ca list tls mainline apex store wins. user ca is a spectator. observer only. androscope conscrypt mainline lab only ca listesi conscrypt'in mainline apex deposu kazanıyor, kullanıcı ca sertifikası seyirci kalıyor. yalnızca gözlem.">
+  <img class="map " src="assets/t/carbon/maps/conscrypt-mainline.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">CA listesi Conscrypt'in</span>
+  <span class="row-b">Mainline APEX deposu kazanıyor, kullanıcı CA sertifikası seyirci kalıyor. Yalnızca gözlem.</span>
+  <span class="row-m"><span>tls</span><span>Mobil</span></span>
+</a>
+<a class="row" href="wallet-link.html" data-surface="fintech" data-text="wallet link, static client id fintech static pin client id, empty bot gate, unlink reset, emulator posture. vendor stripped. androscope cwe-798 linking api posture cüzdan bağlama, sabit istemci kimliği sabit pin istemci kimliği, boş bot denetimi, bağlantı kesince sıfırlama ve emülatör durumu. üretici adı gizlendi.">
+  <img class="map " src="assets/t/carbon/maps/wallet-link.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Cüzdan bağlama, sabit istemci kimliği</span>
+  <span class="row-b">Sabit PIN istemci kimliği, boş bot denetimi, bağlantı kesince sıfırlama ve emülatör durumu. Üretici adı gizlendi.</span>
+  <span class="row-m"><span>fintech</span><span>Fintech</span></span>
+</a>
+<a class="row" href="intent-redir.html" data-surface="mobile" data-text="intent redirection mobile exported router starts a nested intent. safer intents not armed. androscope ipc safer intents lab intent yönlendirme dışa açık yönlendirici, içine konan intent'i başlatıyor. safer intents devrede değil.">
+  <img class="map " src="assets/t/carbon/maps/intent-redir.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Intent yönlendirme</span>
+  <span class="row-b">Dışa açık yönlendirici, içine konan Intent'i başlatıyor. Safer Intents devrede değil.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="fileprovider.html" data-surface="mobile" data-text="fileprovider, root-path mobile paths.xml mapped /. granturipermissions on. no file read here. androscope fileprovider root-path lab fileprovider, root-path paths.xml kök dizini açıyor, granturipermissions açık. bu yazıda dosya okunmuyor.">
+  <img class="map " src="assets/t/carbon/maps/fileprovider.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">FileProvider, root-path<em>mercekli</em></span>
+  <span class="row-b">paths.xml kök dizini açıyor, grantUriPermissions açık. Bu yazıda dosya okunmuyor.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="webview-intent.html" data-surface="mobile" data-text="webview, intent:// mobile parseuri on a document url, then startactivity. androscope webview intent:// lab webview, intent:// sayfa adresine parseuri, ardından startactivity.">
+  <img class="map " src="assets/t/carbon/maps/webview-intent.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">WebView, intent://</span>
+  <span class="row-b">Sayfa adresine parseUri, ardından startActivity.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="sdk-proxy.html" data-surface="mobile" data-text="the sdk exported the proxy mobile merged aar activity. host uid. nested intent sink. androscope sdk merged manifest lab vekili sdk dışa açmış aar'dan gelen ekran, uygulamanın kimliği ve içindeki intent'in başlatılması.">
+  <img class="map " src="assets/t/carbon/maps/sdk-proxy.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Vekili SDK dışa açmış</span>
+  <span class="row-b">AAR'dan gelen ekran, uygulamanın kimliği ve içindeki Intent'in başlatılması.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="deeplink-auth.html" data-surface="mobile" data-text="deeplink into the auth flow mobile exported gate, no host allowlist, private authflow on the other side. androscope intent / deeplink cwe-284 lab only giriş akışına deep link dışa açık bir kapı, izinli sunucu listesi yok, arkasında özel giriş akışı.">
+  <img class="map " src="assets/t/carbon/maps/deeplink-auth.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Giriş akışına deep link</span>
+  <span class="row-b">Dışa açık bir kapı, izinli sunucu listesi yok, arkasında özel giriş akışı.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="wireless-adb.html" data-surface="platform" data-text="wireless debugging trust class platform adbd can trust a lan peer too soon. observer only. cve-2026-0073. cve-2026-0073 androscope adbd wireless debug no kit kablosuz hata ayıklamada güven adbd yerel ağdaki bir cihaza erken güvenebiliyor. yalnızca gözlem. cve-2026-0073.">
+  <img class="map " src="assets/t/carbon/maps/wireless-adb.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Kablosuz hata ayıklamada güven</span>
+  <span class="row-b">adbd yerel ağdaki bir cihaza erken güvenebiliyor. Yalnızca gözlem. CVE-2026-0073.</span>
+  <span class="row-m"><b>CVE-2026-0073</b><span>Platform</span></span>
+</a>
+<a class="row" href="jwt-hardcoded.html" data-surface="web" data-text="hardcoded entra token in public js web employee jwt with admin role left in a dated dashboard bundle. androscope string hunt entra id fh-id · secrets redacted açık js dosyasında entra tokenı admin rolündeki bir çalışan jwt'si eski bir panel dosyasında kalmış.">
+  <img class="map " src="assets/t/carbon/maps/jwt-hardcoded.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Açık JS dosyasında Entra tokenı</span>
+  <span class="row-b">Admin rolündeki bir çalışan JWT'si eski bir panel dosyasında kalmış.</span>
+  <span class="row-m"><span>web</span><span>Web</span></span>
+</a>
+<a class="row" href="mtls-lab.html" data-surface="mobile" data-text="mtls on the device mobile androscope defense module. software pkcs12 vs androidkeystore. no public bypass kit. androscope mtls observer androidkeystore lab only cihazda mtls yazılımda duran pkcs12 ile androidkeystore karşılaştırması. atlatma aracı paylaşılmadı.">
+  <img class="map " src="assets/t/carbon/maps/mtls-lab.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Cihazda mTLS</span>
+  <span class="row-b">Yazılımda duran PKCS12 ile AndroidKeyStore karşılaştırması. Atlatma aracı paylaşılmadı.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="creds-query.html" data-surface="mobile" data-text="password in the query string mobile rn login put the password in the url. error sdk copied it. androscope react native fh-id · traffic no root adres satırında şifre react native girişi şifreyi adrese koydu, hata sdk’sı da kopyaladı.">
+  <img class="map " src="assets/t/carbon/maps/creds-query.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Adres satırında şifre<em>mercekli</em></span>
+  <span class="row-b">React Native girişi şifreyi adrese koydu, hata SDK’sı da kopyaladı.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="oauth-scheme.html" data-surface="mobile" data-text="custom scheme, no pkce mobile unverified oauth redirect plus no code_challenge. özel şema, pkce yok doğrulanmamış oauth dönüşü ve eksik code_challenge.">
+  <img class="map " src="assets/t/carbon/maps/oauth-scheme.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Özel şema, PKCE yok<em>mercekli</em></span>
+  <span class="row-b">Doğrulanmamış OAuth dönüşü ve eksik code_challenge.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a>
+<a class="row" href="tr/androscope.html" data-surface="mobile" data-text="androscope — the instrument mobile rootless android pentest framework. reads an app, then orders up to 64 steps for it. androscope: aracın kendisi root istemeyen android sızma testi aracı. uygulamayı okur, ona göre 64 adıma kadar sıralar.">
+  <img class="map " src="assets/t/carbon/maps/androscope.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">AndroScope: aracın kendisi</span>
+  <span class="row-b">Root istemeyen Android sızma testi aracı. Uygulamayı okur, ona göre 64 adıma kadar sıralar.</span>
+  <span class="row-m"><span>mobile</span><span>Mobil</span></span>
+</a></div>
+  <p class="none" data-none hidden>Bu filtreye uyan yazı yok. <button type="button" data-clear>Filtreyi temizle</button></p>
+</section>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=dc153834" defer></script>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

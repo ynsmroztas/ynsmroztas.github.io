@@ -1,0 +1,429 @@
+{
+"steps": [
+{
+"id": "attach",
+"k": 0,
+"t": "Start the agent",
+"l": "It answers from inside the app and keeps running.",
+"b": [
+0,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "names",
+"k": 0,
+"t": "Recover readable class names",
+"l": "The login and token classes behind the shortened ones.",
+"b": [
+3,
+""
+],
+"on": {
+"fw0": [
+1,
+"Kotlin leaves its real names in the package."
+]
+},
+"need": [
+"fw0",
+"fw3"
+]
+},
+{
+"id": "defence",
+"k": 0,
+"t": "Map the protections",
+"l": "Which checks decide on the phone and which on a server.",
+"b": [
+3,
+"No protection named."
+],
+"on": {
+"defense": [
+0,
+"Protection found, so it is mapped before anything is concluded."
+]
+},
+"need": []
+},
+{
+"id": "doors",
+"k": 1,
+"t": "Try every open door",
+"l": "A screen or service that opens without permission.",
+"b": [
+1,
+"Exported screens are in the manifest."
+],
+"on": {},
+"need": []
+},
+{
+"id": "links",
+"k": 1,
+"t": "Follow the links",
+"l": "A value the app reads that no link was meant to carry.",
+"b": [
+2,
+"Web links only."
+],
+"on": {
+"scheme": [
+1,
+"Any other app can register the same scheme."
+]
+},
+"need": [
+"scheme",
+"links"
+]
+},
+{
+"id": "provider",
+"k": 1,
+"t": "Query the content provider",
+"l": "A read outside the intended path.",
+"b": [
+1,
+"One provider is open to other apps."
+],
+"on": {},
+"need": [
+"provider"
+]
+},
+{
+"id": "receiver",
+"k": 1,
+"t": "Check who may send broadcasts",
+"l": "An action taken without asking who sent it.",
+"b": [
+1,
+"One receiver is open to other apps."
+],
+"on": {},
+"need": [
+"receiver"
+]
+},
+{
+"id": "push",
+"k": 1,
+"t": "Follow push data",
+"l": "A message value that opens a page or a screen.",
+"b": [
+1,
+"Push arrives with no tap."
+],
+"on": {},
+"need": [
+"push"
+]
+},
+{
+"id": "screen",
+"k": 1,
+"t": "Check what the screen gives away",
+"l": "A PIN field that other services can read.",
+"b": [
+2,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "sdk",
+"k": 1,
+"t": "Look at doors opened by SDKs",
+"l": "A weak spot shared by every app with the same SDK.",
+"b": [
+1,
+"An SDK added its own entry point."
+],
+"on": {},
+"need": [
+"sdk"
+]
+},
+{
+"id": "a17",
+"k": 1,
+"t": "Check the Android 17 rules",
+"l": "Code loading or keys that the new rules break.",
+"b": [
+1,
+"The stricter rules apply to this app."
+],
+"on": {},
+"need": [
+"api37"
+]
+},
+{
+"id": "login",
+"k": 2,
+"t": "Record the login from start to end",
+"l": "Where the login code returns, and who else could take it.",
+"b": [
+1,
+""
+],
+"on": {
+"scheme": [
+0,
+"Login probably returns on a scheme others can use."
+]
+},
+"need": []
+},
+{
+"id": "pkce",
+"k": 2,
+"t": "Check that the server insists on PKCE",
+"l": "A login code accepted without its verifier.",
+"b": [
+2,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "tokens",
+"k": 2,
+"t": "Find where tokens rest",
+"l": "A token in plain text instead of the Keystore.",
+"b": [
+1,
+""
+],
+"on": {
+"fw1": [
+1,
+"React Native storage is often plain text."
+]
+},
+"need": []
+},
+{
+"id": "finger",
+"k": 2,
+"t": "Check what the fingerprint protects",
+"l": "A prompt that is not tied to a key.",
+"b": [
+2,
+"The app asks for a fingerprint."
+],
+"on": {},
+"need": [
+"biometric"
+]
+},
+{
+"id": "passkey",
+"k": 2,
+"t": "Check the passkey domain",
+"l": "A linked domain that does not name this app.",
+"b": [
+1,
+"Passkeys rest on files the domain publishes."
+],
+"on": {},
+"need": [
+"passkey"
+]
+},
+{
+"id": "traffic",
+"k": 3,
+"t": "Record requests and responses",
+"l": "Which stored secret feeds which request.",
+"b": [
+1,
+"Readable inside the process."
+],
+"on": {
+"fw1": [
+0,
+"Readable at the React Native bridge."
+],
+"fw2": [
+2,
+"Flutter brings its own TLS, which has to be found first."
+]
+},
+"need": []
+},
+{
+"id": "client",
+"k": 3,
+"t": "Change answers the client trusts",
+"l": "A server \"no\" that the app takes as \"yes\".",
+"b": [
+2,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "pages",
+"k": 3,
+"t": "Check the pages inside the app",
+"l": "A page the app did not choose, next to a bridge.",
+"b": [
+2,
+""
+],
+"on": {
+"scheme": [
+1,
+"A link could choose the page."
+]
+},
+"need": []
+},
+{
+"id": "rn",
+"k": 3,
+"t": "Look inside the React Native bundle",
+"l": "Updates that load without a signature.",
+"b": [
+1,
+"The logic sits in the bundle."
+],
+"on": {},
+"need": [
+"fw1"
+]
+},
+{
+"id": "dart",
+"k": 4,
+"t": "Read the Dart code",
+"l": "Function names and addresses in the compiled code.",
+"b": [
+1,
+"The logic sits in compiled Dart."
+],
+"on": {},
+"need": [
+"fw2"
+]
+},
+{
+"id": "net",
+"k": 4,
+"t": "Unpack the .NET assemblies",
+"l": "Settings and keys stored beside the code.",
+"b": [
+1,
+"The logic sits in packed assemblies."
+],
+"on": {},
+"need": [
+"fw3"
+]
+},
+{
+"id": "native",
+"k": 4,
+"t": "Rank the native libraries",
+"l": "A risky function that outside data can reach.",
+"b": [
+2,
+"Nine libraries, ranked by risk."
+],
+"on": {},
+"need": [
+"native"
+]
+},
+{
+"id": "media",
+"k": 4,
+"t": "Follow media into the decoder",
+"l": "An outside file that reaches an old decoder.",
+"b": [
+1,
+"A media decoder is bundled."
+],
+"on": {},
+"need": [
+"media"
+]
+},
+{
+"id": "chain",
+"k": 5,
+"t": "Join the findings",
+"l": "One path from outside input to a sensitive action.",
+"b": [
+2,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "gaps",
+"k": 5,
+"t": "List what was never reached",
+"l": "Each untouched door with its next step.",
+"b": [
+2,
+""
+],
+"on": {},
+"need": []
+},
+{
+"id": "model",
+"k": 5,
+"t": "Watch the edges of the AI model",
+"l": "Outside text that ends in an action.",
+"b": [
+1,
+"The app talks to a generative model."
+],
+"on": {},
+"need": [
+"model"
+]
+}
+],
+"events": [
+[
+"pkce",
+"A login code returns on the custom scheme",
+0,
+"A login code arrived where others can take it.",
+"scheme"
+],
+[
+"tokens",
+"A token is written in plain text",
+0,
+"A token was written to a readable file.",
+""
+],
+[
+"pages",
+"A page gets a JavaScript bridge",
+1,
+"Pages can now reach functions of the app.",
+""
+],
+[
+"native",
+"Outside data enters a marked library",
+0,
+"Outside data entered a function marked as risky.",
+"native"
+]
+]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-page="creds-query">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Password in the query string | mitsec</title>
+<meta name="description" content="AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/creds-query.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Password in the query string | mitsec">
+<meta property="og:description" content="AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.">
+<meta property="og:url" content="https://ynsmroztas.github.io/creds-query.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/creds-query.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Password in the query string","description":"AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.","datePublished":"2026-08-30","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/creds-query.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>Password in the query string</h1><p class="big">AndroScope runtime on an authorized lab build. Original device frames rebuilt. Vendor host and secrets stripped.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/creds-query.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-08-30">30 Aug 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Lab target</dt><dd>com.labnet.console</dd></div><div><dt>Tags</dt><dd>AndroScope, React Native, FH-ID · traffic, no root</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>Login POST put email and the password in the query string.</p></li><li><h2>Move</h2><p>AndroScope hooked the RN networking bridge on an authorized lab build.</p></li><li><h2>Evidence</h2><p>URL + error-SDK breadcrumb + keychain write. Password redacted here.</p></li><li><h2>Outcome</h2><p>Move the fields into the POST body. Scrub the login path.</p></li></ol>
+<section class="note-x" data-top>
+  <div class="as-l"><h2>Under the screen</h2><p class="note-xi">Move the lens, or pick a part. Redrawn with lab values.</p>
+    <div class="as-now"><h3 data-pt>Sign in</h3><p data-pd>The request goes to the right place, but the password sits in the address. The body stays empty.</p></div>
+    <div class="as-x" role="group" aria-label="Move the lens"><button type="button" data-x="400" data-y="416" data-d="The request goes to the right place, but the password sits in the address. The body stays empty." aria-pressed="true">Sign in</button><button type="button" data-x="170" data-y="416" data-d="The error SDK records addresses. So it records the password too." aria-pressed="false">Error SDK</button><button type="button" data-x="634" data-y="416" data-d="TLS protects the way there. The log at the other end still keeps the full address." aria-pressed="false">Access logs</button><button type="button" data-x="330" data-y="312" data-d="The same name and password are also written to the keychain." aria-pressed="false">Remember me</button></div>
+  </div>
+  <div class="as-s"><svg class="lens" data-lens data-vh="420" viewBox="0 0 800 800" role="img" aria-label="The login screen of the lab app. A round lens shows what each part sends or stores.">
+<defs><clipPath id="note-c"><circle data-clip cx="400" cy="416" r="166"/></clipPath><clipPath id="note-p"><rect x="230" y="30" width="340" height="740" rx="34"/></clipPath></defs>
+<rect x="219" y="19" width="362" height="762" class="pb" rx="46"/><rect x="230" y="30" width="340" height="740" class="ps" rx="34"/><rect x="581" y="190" width="4" height="74" class="pk"/><rect x="215" y="170" width="4" height="44" class="pk"/><rect x="215" y="226" width="4" height="44" class="pk"/>
+<g clip-path="url(#note-p)"><g data-s="creds"><text x="252" y="66" class="ub">21:23</text><rect x="520" y="55" width="26" height="13" class="ul" rx="3"/><rect x="522" y="57" width="18" height="9" class="ud" rx="1"/><text x="252" y="116" class="uh">Lab console</text><rect x="252" y="160" width="296" height="54" class="uc"/><text x="270" y="193" class="um">lab.user@example.com</text><rect x="252" y="226" width="296" height="54" class="uc"/><text x="270" y="259" class="um">•••••••••</text><rect x="252" y="300" width="24" height="24" class="ul"/><path d="M257 312l6 6 9-12" class="uk"/><text x="290" y="318" class="ut">Remember me</text><rect x="252" y="350" width="296" height="54" class="ua"/><text x="400" y="383" class="ubt" text-anchor="middle">Sign in</text><text x="400" y="440" class="um" text-anchor="middle">Need help?</text></g></g><rect x="330" y="748" width="140" height="5" class="ud" rx="3"/>
+<g clip-path="url(#note-c)"><rect width="1600" height="1600" x="-400" y="-400" class="xg"/><text x="240" y="52" class="xh">00 97 2e c5 5c f3 8a 21 b8 4f e6 7d</text><text x="240" y="72" class="xh">49 05 c1 7d 39 f5 b1 6d 29 e5 a1 5d</text><text x="240" y="92" class="xh">92 73 54 35 16 f7 d8 b9 9a 7b 5c 3d</text><text x="240" y="112" class="xh">db e1 e7 ed f3 f9 ff 05 0b 11 17 1d</text><text x="240" y="132" class="xh">24 4f 7a a5 d0 fb 26 51 7c a7 d2 fd</text><text x="240" y="152" class="xh">6d bd 0d 5d ad fd 4d 9d ed 3d 8d dd</text><text x="240" y="172" class="xh">b6 2b a0 15 8a ff 74 e9 5e d3 48 bd</text><text x="240" y="192" class="xh">ff 99 33 cd 67 01 9b 35 cf 69 03 9d</text><text x="240" y="212" class="xh">48 07 c6 85 44 03 c2 81 40 ff be 7d</text><text x="240" y="232" class="xh">91 75 59 3d 21 05 e9 cd b1 95 79 5d</text><text x="240" y="252" class="xh">da e3 ec f5 fe 07 10 19 22 2b 34 3d</text><text x="240" y="272" class="xh">23 51 7f ad db 09 37 65 93 c1 ef 1d</text><text x="240" y="292" class="xh">6c bf 12 65 b8 0b 5e b1 04 57 aa fd</text><text x="240" y="312" class="xh">b5 2d a5 1d 95 0d 85 fd 75 ed 65 dd</text><text x="240" y="332" class="xh">fe 9b 38 d5 72 0f ac 49 e6 83 20 bd</text><text x="240" y="352" class="xh">47 09 cb 8d 4f 11 d3 95 57 19 db 9d</text><text x="240" y="372" class="xh">90 77 5e 45 2c 13 fa e1 c8 af 96 7d</text><text x="240" y="392" class="xh">d9 e5 f1 fd 09 15 21 2d 39 45 51 5d</text><text x="240" y="412" class="xh">22 53 84 b5 e6 17 48 79 aa db 0c 3d</text><text x="240" y="432" class="xh">6b c1 17 6d c3 19 6f c5 1b 71 c7 1d</text><text x="240" y="452" class="xh">b4 2f aa 25 a0 1b 96 11 8c 07 82 fd</text><text x="240" y="472" class="xh">fd 9d 3d dd 7d 1d bd 5d fd 9d 3d dd</text><text x="240" y="492" class="xh">46 0b d0 95 5a 1f e4 a9 6e 33 f8 bd</text><text x="240" y="512" class="xh">8f 79 63 4d 37 21 0b f5 df c9 b3 9d</text><text x="240" y="532" class="xh">d8 e7 f6 05 14 23 32 41 50 5f 6e 7d</text><text x="240" y="552" class="xh">21 55 89 bd f1 25 59 8d c1 f5 29 5d</text><text x="240" y="572" class="xh">6a c3 1c 75 ce 27 80 d9 32 8b e4 3d</text><text x="240" y="592" class="xh">b3 31 af 2d ab 29 a7 25 a3 21 9f 1d</text><text x="240" y="612" class="xh">fc 9f 42 e5 88 2b ce 71 14 b7 5a fd</text><text x="240" y="632" class="xh">45 0d d5 9d 65 2d f5 bd 85 4d 15 dd</text><text x="240" y="652" class="xh">8e 7b 68 55 42 2f 1c 09 f6 e3 d0 bd</text><text x="240" y="672" class="xh">d7 e9 fb 0d 1f 31 43 55 67 79 8b 9d</text><text x="240" y="692" class="xh">20 57 8e c5 fc 33 6a a1 d8 0f 46 7d</text><text x="240" y="712" class="xh">69 c5 21 7d d9 35 91 ed 49 a5 01 5d</text><text x="240" y="732" class="xh">b2 33 b4 35 b6 37 b8 39 ba 3b bc 3d</text><text x="240" y="752" class="xh">fb a1 47 ed 93 39 df 85 2b d1 77 1d</text><rect x="219" y="19" width="362" height="762" class="xp" rx="46"/><rect x="230" y="30" width="340" height="740" class="xp" rx="34"/><g data-s="creds"><rect x="252" y="160" width="296" height="120" class="xb"/><text x="264" y="203" class="xt xk">email, password</text><text x="264" y="225" class="xt">typed into a normal form</text><text x="264" y="247" class="xt">TLS is on</text><rect x="252" y="290" width="296" height="50" class="xb"/><text x="264" y="309" class="xt xk">Keychain write</text><text x="264" y="331" class="xt">name and password</text><rect x="252" y="354" width="296" height="124" class="xb"/><text x="264" y="388" class="xt xk">POST /session/login</text><text x="264" y="410" class="xt">?email=lab.user@…</text><text x="264" y="432" class="xt">&amp;password=[REDACTED]</text><text x="264" y="454" class="xt">body: empty</text><path d="M548 420H596V419H614" class="xw"/><rect x="610" y="415" width="8" height="8" class="xd"/><rect x="544" y="416" width="8" height="8" class="xd"/><rect x="614" y="384" width="180" height="70" class="xn"/><text x="626" y="412" class="xt xk">Access logs</text><text x="626" y="434" class="xt">keep the full URL</text><path d="M252 420H204V419H186" class="xw"/><rect x="182" y="415" width="8" height="8" class="xd"/><rect x="248" y="416" width="8" height="8" class="xd"/><rect x="6" y="384" width="180" height="70" class="xn"/><text x="18" y="412" class="xt xk">Error SDK</text><text x="18" y="434" class="xt">copies the URL</text><path d="M252 315H204V297H186" class="xw"/><rect x="182" y="293" width="8" height="8" class="xd"/><rect x="248" y="311" width="8" height="8" class="xd"/><rect x="6" y="262" width="180" height="70" class="xn"/><text x="18" y="290" class="xt xk">Keychain</text><text x="18" y="312" class="xt">holds the login</text></g></g>
+<g data-ring transform="translate(400 416)"><circle r="177" class="lo"/><circle r="170" class="lr"/><path d="M178.0 0.0L196.0 0.0M176.5 23.2L181.4 23.9M171.9 46.1L176.8 47.4M164.5 68.1L169.1 70.0M154.2 89.0L161.9 93.5M141.2 108.4L145.2 111.4M125.9 125.9L129.4 129.4M108.4 141.2L111.4 145.2M89.0 154.2L93.5 161.9M68.1 164.5L70.0 169.1M46.1 171.9L47.4 176.8M23.2 176.5L23.9 181.4M0.0 178.0L0.0 196.0M-23.2 176.5L-23.9 181.4M-46.1 171.9L-47.4 176.8M-68.1 164.5L-70.0 169.1M-89.0 154.2L-93.5 161.9M-108.4 141.2L-111.4 145.2M-125.9 125.9L-129.4 129.4M-141.2 108.4L-145.2 111.4M-154.2 89.0L-161.9 93.5M-164.5 68.1L-169.1 70.0M-171.9 46.1L-176.8 47.4M-176.5 23.2L-181.4 23.9M-178.0 0.0L-196.0 0.0M-176.5 -23.2L-181.4 -23.9M-171.9 -46.1L-176.8 -47.4M-164.5 -68.1L-169.1 -70.0M-154.2 -89.0L-161.9 -93.5M-141.2 -108.4L-145.2 -111.4M-125.9 -125.9L-129.4 -129.4M-108.4 -141.2L-111.4 -145.2M-89.0 -154.2L-93.5 -161.9M-68.1 -164.5L-70.0 -169.1M-46.1 -171.9L-47.4 -176.8M-23.2 -176.5L-23.9 -181.4M-0.0 -178.0L-0.0 -196.0M23.2 -176.5L23.9 -181.4M46.1 -171.9L47.4 -176.8M68.1 -164.5L70.0 -169.1M89.0 -154.2L93.5 -161.9M108.4 -141.2L111.4 -145.2M125.9 -125.9L129.4 -129.4M141.2 -108.4L145.2 -111.4M154.2 -89.0L161.9 -93.5M164.5 -68.1L169.1 -70.0M171.9 -46.1L176.8 -47.4M176.5 -23.2L181.4 -23.9" class="lt"/></g></svg></div>
+</section>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#lab-frames">Lab frames</a></li><li><a href="#what-androscope-printed">What AndroScope printed</a></li><li><a href="#why-the-url-is-the-wrong-place">Why the URL is the wrong place</a></li><li><a href="#two-consumers">Two consumers</a></li><li><a href="#fix">Fix</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+      <p>Lab package <code>com.labnet.console</code> sent login as <code>POST</code> but put <code>email</code> and the plaintext password in the query string. TLS was on. The secret still landed in logs and in a third-party error SDK breadcrumb.</p>
+      <div class="call">Class: secret in URL query. AndroScope saw it on the RN bridge before TLS. Fix: move fields into the POST body.</div>
+
+      <h2 id="lab-frames">Lab frames</h2>
+      <p>Rebuilt from the device captures. Same layout — status bar, yellow RN lines, keychain block, soft keyboard. Account and vendor host replaced.</p>
+      <div class="phone-row">
+        <figure>
+          <img src="assets/t/carbon/img/creds-bridge.svg" alt="Redacted AndroScope bridge capture" width="720" height="1280" loading="lazy">
+          <figcaption>Frame 1 — Sentry breadcrumb + keychain, password redacted</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/t/carbon/img/creds-url.svg" alt="Redacted login URL capture" width="720" height="1280" loading="lazy">
+          <figcaption>Frame 2 — POST login URL with password=[REDACTED]</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="what-androscope-printed">What AndroScope printed</h2>
+      <pre class="term"><span class="dim">[RN-native]</span> NetworkingModule
+  POST  https://login.labnet.example/session/login<span class="bad">?email=lab.user%40example.com&password=[REDACTED]</span>
+
+<span class="dim">[RN-native]</span> error-sdk.Breadcrumb
+  url=…/session/login<span class="bad">?email=…&password=[REDACTED]</span>
+
+<span class="ok">[keychain]</span> setGenericPassword
+  arg0=lab.user@example.com
+  arg2=<span class="bad">[REDACTED]</span>
+
+mitsec@com.labnet.console:</pre>
+
+      <h2 id="why-the-url-is-the-wrong-place">Why the URL is the wrong place</h2>
+      <p>The request already declared JSON content-type. The body was unused. Query strings are copied into access logs, WAF events, and HTTP breadcrumbs.</p>
+      <h2 id="two-consumers">Two consumers</h2>
+      <ol>
+        <li>Error-monitoring SDK breadcrumb <code>url</code> held the raw login URL.</li>
+        <li>Cookie helper received the same URL.</li>
+      </ol>
+      <h2 id="fix">Fix</h2>
+      <ul>
+        <li>Move email, password, remember_user into the POST body.</li>
+        <li>Scrub the login path in the error SDK.</li>
+        <li>Purge historical URL logs that stored the parameter.</li>
+      </ul>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Lab build only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="mtls-lab.html" rel="prev"><span>Previous</span>mTLS on the device</a><a class="n" href="oauth-scheme.html" rel="next"><span>Next</span>Custom scheme, no PKCE</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+<script src="assets/js/lens.js?v=41e3b042" defer></script>
+</body>
+</html>

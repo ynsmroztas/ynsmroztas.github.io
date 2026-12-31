@@ -1,0 +1,37 @@
+<h2>The trick</h2>
+      <p><code>addJavascriptInterface</code> puts a Java object on <code>window</code>. That is fine for a file you ship. It is RCE-shaped when the same WebView later loads a URL you do not pin: redirect, open redirect in a help center, <code>file://</code> from a grant, or a deeplink that sets the document.</p>
+      <p>Lab app <code>lab.sample.app</code> registered <code>Android</code> on the portal WebView. The activity also accepted an extra that became <code>loadUrl</code>. Same family as Google-app WebView notes: interface lives longer than the origin you meant.</p>
+      <svg class="diag" viewBox="0 0 860 250" role="img" aria-label="bridge vs origin">
+        <rect width="860" height="250" fill="#0A103C" rx="18"/>
+        <rect x="36" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#2F3D9E"/>
+        <text x="52" y="76" fill="#A3AFE6" class="m" font-size="13">WebView</text>
+        <text x="52" y="98" fill="#7F8BD0" class="s" font-size="13">one process</text>
+        <rect x="310" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="326" y="76" fill="#54E6FF" class="m" font-size="13">@JavascriptInterface</text>
+        <text x="326" y="98" fill="#A3AFE6" class="s" font-size="13">Java methods</text>
+        <rect x="584" y="40" width="240" height="88" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="600" y="76" fill="#FF7A8F" class="m" font-size="13">document</text>
+        <text x="600" y="98" fill="#E6EBFF" class="s" font-size="13">not allowlisted</text>
+        <text x="36" y="180" fill="#FFE45C" class="m" font-size="13">gap</text>
+        <text x="80" y="180" fill="#A3AFE6" class="s" font-size="14">interface attached before origin is known. loadUrl extra later.</text>
+      </svg>
+      <pre class="term"><span class="dim">B</span>  APP ATTACK SURFACE
+<span class="ok">33</span>  WebView bridge deep-dive        <span class="hi">★</span>
+
+<span class="hi">session — lab.sample.app</span>
+<span class="ok">[wv]</span> addJavascriptInterface name=Android
+<span class="bad">[wv]</span> loadUrl from activity extra
+<span class="dim">[wv]</span> no host allowlist on that WebView
+<span class="dim">[wv]</span> method list not printed here
+
+mitsec@lab.sample.app:</pre>
+      <h2>What AndroScope is allowed to say</h2>
+      <p>Module 33 lists the interface name and whether the document URL is attacker-influenced. It does not print Java method signatures or a JS snippet. If a method reaches files, intents, or eval-shaped APIs, write that as impact class — not as a call sequence.</p>
+      <div class="call">Class: privileged bridge + unpinned document. That is in-app RCE when the object can start code or write storage. No interface dump on this page.</div>
+      <h2>Fix</h2>
+      <ul>
+        <li>Attach the interface only after the URL is on your allowlist.</li>
+        <li>Do not take <code>loadUrl</code> from an extra, a deeplink, or a redirect you do not pin.</li>
+        <li>Separate WebViews: one for first-party, one for everything else, no bridge on the second.</li>
+        <li>On API 17+ the annotation is required. That is not an origin check.</li>
+      </ul>

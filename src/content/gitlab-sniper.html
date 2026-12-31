@@ -1,0 +1,65 @@
+<h2>Summary</h2>
+      <p>CVE-2026-85706 is an unauthenticated local file read on self-managed GitLab Community Edition and Enterprise Edition. Three repository endpoints sit behind Workhorse <code>requestBodyUploader</code>. Rails takes the raw <code>file.path</code> field and runs <code>File.open</code> before <code>authenticate!</code>.</p>
+      <p><code>require_gitlab_workhorse!</code> is not a gate here. Workhorse already stamps a valid <code>Gitlab-Workhorse-Api-Request</code> JWT on anything it proxies. The bug is the parser split: Workhorse matches <code>EscapedPath()</code> and a <code>path.Clean</code> clone that never percent-decodes. Puma decodes <code>%XX</code> before Grape routing. One side misses. The other routes. Rails opens the path.</p>
+      <p>gitlab.com and GitLab Dedicated are out of scope. The patch window is 19.1.8 / 19.2.6 / 19.3.2 (2026-09-10).</p>
+      <figure class="media-full">
+        <img src="assets/img/gitlab-sniper-term.svg" alt="Redacted GitLabSniper session"/>
+        <figcaption>Lab still. Host is gitlab.lab.local. File bytes, project ids and secrets painted out. Classifier tape, not a request list.</figcaption>
+      </figure>
+      <h2>The split</h2>
+      <svg class="diag" viewBox="0 0 860 280" role="img" aria-label="workhorse puma split">
+        <rect width="860" height="280" fill="#0A103C" rx="18"/>
+        <rect x="28" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#54E6FF"/>
+        <text x="44" y="62" fill="#54E6FF" class="m" font-size="13">Workhorse</text>
+        <text x="44" y="86" fill="#A3AFE6" class="s" font-size="14">EscapedPath · no %XX decode</text>
+        <rect x="305" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="321" y="62" fill="#FFE45C" class="m" font-size="13">Puma / Grape</text>
+        <text x="321" y="86" fill="#A3AFE6" class="s" font-size="14">decodes · routes to Rails</text>
+        <rect x="582" y="28" width="250" height="88" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="598" y="62" fill="#FF7A8F" class="m" font-size="13">Rails</text>
+        <text x="598" y="86" fill="#A3AFE6" class="s" font-size="14">File.open before auth</text>
+        <text x="28" y="160" fill="#FFE45C" class="m" font-size="13">echo</text>
+        <text x="80" y="160" fill="#A3AFE6" class="s" font-size="14">urlencoded branch · invalid %-encoding (file bytes)</text>
+        <text x="28" y="198" fill="#54E6FF" class="m" font-size="13">id</text>
+        <text x="80" y="198" fill="#A3AFE6" class="s" font-size="14">project id is a URL piece. file.path is an absolute server path.</text>
+        <text x="28" y="236" fill="#FF7A8F" class="m" font-size="13">fix</text>
+        <text x="80" y="236" fill="#A3AFE6" class="s" font-size="14">19.1.8 / 19.2.6 / 19.3.2. Hunt logs for repository POST with a file.path field.</text>
+      </svg>
+      <h2>Confirm signal (class)</h2>
+      <p>A honest confirm is not “GitLab HTML 200.” On an authorized lab the operator looked for the leak substring in the 400 body:</p>
+      <pre class="term"><span class="hi">invalid %-encoding (</span>
+<span class="dim">file bytes after the paren · that is FILE LEAK</span></pre>
+      <p>Files with no lone <code>%</code> can still be opened. That returns <code>read-noecho</code>. That is an oracle. Do not file a critical on an oracle.</p>
+      <h2>Verdicts</h2>
+      <ul>
+        <li><code>leak</code> — bytes in <code>invalid %-encoding (</code>. Reportable.</li>
+        <li><code>leak-fragment</code> — partial echo. Attach the body.</li>
+        <li><code>read-noecho</code> — opened, not echoed. Oracle only.</li>
+        <li><code>missing</code> — bypass reached disk, file absent.</li>
+        <li><code>project-gate</code> — 404 Project Not Found. Another public id.</li>
+        <li><code>rewrite</code> — Workhorse rewrote the body. That form is dead.</li>
+        <li><code>noroute</code> — plain 404. Patched or wrong path.</li>
+      </ul>
+      <pre class="term"><span class="hi">CVE-2026-85706</span>  GitLab CE/EE self-managed
+<span class="dim">class</span>            CWE-22  path used before auth
+<span class="dim">impact</span>           unauthenticated local file read
+<span class="dim">auth</span>             none
+<span class="ok">patched</span>          19.1.8 · 19.2.6 · 19.3.2
+<span class="bad">lab</span>              gitlab.lab.local
+
+<span class="dim">affected</span>         18.7–19.1.7 · 19.2.0–19.2.5 · 19.3.0–19.3.1
+<span class="dim">out of scope</span>     gitlab.com · GitLab Dedicated
+
+mitsec@gitlab:</pre>
+      <h2>What GitLabSniper does on the wire</h2>
+      <p>The public helper fingerprints GitLab, enumerates public project ids, walks the Workhorse-miss matrix, and only prints <strong>FILE LEAK</strong> when the 400 body carries the encoding echo. Pipeline mode accepts raw hosts and httpx lines.</p>
+      <p>This page does not reprint the request matrix or a ready-to-paste request. Those live in the repo for people who already have scope.</p>
+      <h2>Fix</h2>
+      <ul>
+        <li>Upgrade to 19.1.8 / 19.2.6 / 19.3.2.</li>
+        <li>If the instance was reachable in the window, rotate secret_key_base, otp_key_base, DB passwords and SSH material on disk.</li>
+        <li>Hunt access logs for repository POST traffic that carried a file.path field.</li>
+      </ul>
+      <h2>Repo</h2>
+      <p>GitLabSniper stays on GitHub. Classifier model: guneykabel/cve-2026-85706. Vendor report credit: s3ntago via GitLab HackerOne.</p>
+      <p><a class="btn" href="https://github.com/ynsmroztas/GitLabSniper" target="_blank" rel="me noopener">Open github.com/ynsmroztas/GitLabSniper →</a></p>

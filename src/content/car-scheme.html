@@ -1,0 +1,34 @@
+<figure class="media-full">
+        <img src="assets/img/car-term.svg" alt="Redacted AndroScope callback capture"/>
+        <figcaption>AndroScope still. Intent.getData on the login callback. Code painted out.</figcaption>
+      </figure>
+      <h2>What was tested</h2>
+      <p>Asset is a connected-car Android app, lab package <code>com.car.app</code>, current store build. Identity provider is the vendor’s own OIDC endpoint. The claimed issue is the app, not account creation on the IdP. Test account was the researcher’s own. No third-party data.</p>
+      <p>Runtime was a non-rooted phone, Termux, AndroScope with a Frida gadget in a lab build. The auditor hooked <code>Intent.getData</code> and <code>onNewIntent</code> during a normal login.</p>
+      <h2>What the session saw</h2>
+      <pre class="term"><span class="hi">oauth auditor</span>  attached
+<span class="dim">login</span>           genuine IdP page, own account
+<span class="warn">callback</span>        carapp://redirect/login/?state=[REDACTED]&code=eyJ***[REDACTED]
+<span class="dim">scheme</span>          carapp    custom — no OS ownership
+<span class="dim">state</span>           present
+<span class="bad">iss</span>             absent   RFC 9207 not in use
+<span class="dim">app links</span>       not verified</pre>
+      <p>The same pattern appeared in an earlier session the same day. Behaviour is consistent across logins.</p>
+      <figure class="media-full">
+        <img src="assets/img/car-flow.svg" alt="Login, redirect, chooser, code"/>
+        <figcaption>Login → custom-scheme redirect → chooser → code leaves the genuine app.</figcaption>
+      </figure>
+      <h2>Why the scheme is the bug</h2>
+      <p>On Android a custom scheme has no owner. Any app can declare <code>carapp://redirect</code>. The OS then offers that app in the chooser, or hands it the URI outright. A verified App Link (<code>https</code> + <code>autoVerify</code> + <code>assetlinks.json</code>) is the opposite: only the signing certificate that owns the domain receives it.</p>
+      <p>The code value is an RS256 JWT. Anyone who receives it can read <code>sub</code>, the audience, the assurance level and the scope set without redeeming it. Scopes on this client include identity fields and vehicle fields (<code>vin</code>, <code>mileage</code>, <code>cars</code>). Lifetime is 300 seconds.</p>
+      <h2>Proof, kept small</h2>
+      <p>A 12 KB lab app, package <code>com.lab.interceptor</code>, no permissions, registered the same scheme. After a normal login on the genuine IdP page, Android showed the chooser. Selecting the lab app displayed the callback. The genuine car app never received the code, so the real login did not complete.</p>
+      <p>That is the demonstrated part. Token redemption against the vehicle backend is a separate step and is not reproduced on this page.</p>
+      <h2>PKCE does not close it</h2>
+      <p>The app uses PKCE (S256). PKCE binds a code to whoever <em>started</em> the authorization request. It does not authenticate whoever <em>receives</em> the redirect.</p>
+      <ul>
+        <li><strong>Passive intercept.</strong> The genuine app started the login. PKCE helps only if the token endpoint rejects a missing or wrong verifier.</li>
+        <li><strong>Attacker-started login.</strong> A lab app opens the real IdP with the public client id, its own verifier, and the unclaimed scheme. The user sees the real domain. PKCE is satisfied. RFC 8252 §8.6 describes this. The fix is a redirect the OS can attribute to the genuine app.</li>
+      </ul>
+      <h2>Fix</h2>
+      <p>Move the callback to a verified Android App Link. Remove the <code>carapp://redirect</code> intent-filter. Enforce PKCE on the app’s own code-exchange endpoint. Accept a callback only for a request the app itself started. Retiring the custom scheme on the IdP is defence in depth, not the claimed fix.</p>

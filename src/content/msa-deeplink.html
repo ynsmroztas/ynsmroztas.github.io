@@ -1,0 +1,68 @@
+<h2>The class</h2>
+      <p>Onboarding and 2FA setup minted a QR whose payload was a custom URI: <code>ms-msa://</code>. Query fields on that URI were a one-time sign-in blob — not a decorative deep link. The owner app did not register as the handler for its own scheme. On Android that is an unclaimed intent filter. On iOS it is the same hole with a different name.</p>
+      <p>Vendor label is information disclosure, local, user interaction required. Field class is still “the sign-in blob left the intended process.” Those two sentences can both be true.</p>
+
+      <svg class="diag" viewBox="0 0 860 270" role="img" aria-label="unclaimed scheme">
+        <rect width="860" height="270" fill="#0A103C" rx="18"/>
+        <rect x="28" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#8FB4FF"/>
+        <text x="44" y="74" fill="#8FB4FF" class="m" font-size="13">QR / tap</text>
+        <text x="44" y="98" fill="#E6EBFF" class="s" font-size="14">ms-msa://code=…</text>
+        <rect x="310" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#FFE45C"/>
+        <text x="326" y="74" fill="#FFE45C" class="m" font-size="13">OS resolver</text>
+        <text x="326" y="98" fill="#A3AFE6" class="s" font-size="14">owner not claimed</text>
+        <rect x="592" y="36" width="240" height="100" rx="12" fill="#131C60" stroke="#FF7A8F"/>
+        <text x="608" y="74" fill="#FF7A8F" class="m" font-size="13">other handler</text>
+        <text x="608" y="98" fill="#A3AFE6" class="s" font-size="14">receives the blob</text>
+        <text x="28" y="180" fill="#FFE45C" class="m" font-size="13">confirm</text>
+        <text x="108" y="180" fill="#A3AFE6" class="s" font-size="14">scheme is emitted · owner activity does not open · another package can register it</text>
+        <text x="28" y="214" fill="#7F8BD0" class="m" font-size="12">no second-app manifest, no token replay on this page</text>
+        <text x="28" y="242" fill="#54E6FF" class="m" font-size="12">fix · verified App Links / exclusive scheme + store update</text>
+      </svg>
+
+      <h2>What the URI actually is</h2>
+      <p>Shape only. Values are stripped:</p>
+      <pre class="term"><span class="hi">ms-msa://</span>code=[REDACTED]&amp;uaid=[REDACTED]&amp;expires=[REDACTED]
+
+<span class="dim">fields</span>   one-time sign-in blob + account id + expiry
+<span class="dim">owner</span>    should be Authenticator, verified
+<span class="bad">lab</span>      owner did not claim the scheme
+
+mitsec@ms-msa:</pre>
+
+      <h2>Phases</h2>
+      <ol>
+        <li><strong>Emit</strong> — setup UI draws a QR. Payload is <code>ms-msa://</code>, not an https App Link.</li>
+        <li><strong>Resolve</strong> — scanner or browser asks the OS who owns that scheme.</li>
+        <li><strong>Miss</strong> — the vendor package is not in the filter list. Opening it from the QR path errors or no-ops.</li>
+        <li><strong>Claim</strong> — any other installed package can declare the same scheme. That is CWE-939.</li>
+        <li><strong>Impact class</strong> — the blob is a sign-in secret. Where it lands is who completes the session.</li>
+      </ol>
+      <div class="call">Vendor CVSS is AV:L / UI:R. A second app must already be on the device, and the user has to take the link. That constraint is real. It does not make the scheme public property.</div>
+
+      <svg class="diag" viewBox="0 0 860 220" role="img" aria-label="AndroScope surface">
+        <rect width="860" height="220" fill="#0A103C" rx="18"/>
+        <text x="36" y="48" fill="#54E6FF" class="m" font-size="13">AndroScope · SURFACE</text>
+        <text x="36" y="84" fill="#E6EBFF" class="s" font-size="16">Custom scheme auditor</text>
+        <text x="36" y="118" fill="#A3AFE6" class="s" font-size="14">intent-filter present in APK? verified App Link? exported?</text>
+        <text x="36" y="150" fill="#A3AFE6" class="s" font-size="14">QR / WebView / NFC paths that mint a scheme with a secret in the query.</text>
+        <text x="36" y="190" fill="#7F8BD0" class="m" font-size="12">observe the owner package · do not ship a stand-in handler</text>
+      </svg>
+
+      <h2>Confirm on an authorized lab</h2>
+      <ul>
+        <li>Dump the owner manifest. Look for the scheme the QR emits. Missing filter is the bug.</li>
+        <li>Trigger the official QR / tap path. Owner does not come to foreground.</li>
+        <li>Do not install a second handler on a device that holds a real account.</li>
+      </ul>
+
+      <h2>Vendor vs field</h2>
+      <p>MSRC: information disclosure of a one-time sign-in code or authentication deep link if the user picks the wrong handler. Patched in current Authenticator builds (advisory window March 2026). Update both stores.</p>
+      <p>Field note: an unclaimed scheme that carries a session secret is an auth-surface bug even when the scoring says local + UI.</p>
+
+      <h2>Fix</h2>
+      <ul>
+        <li>Claim the scheme. Prefer verified https App Links over a raw custom scheme for anything that holds a code.</li>
+        <li>If a custom scheme must exist, the owner package is the only filter. AutoVerify. No chooser for secrets.</li>
+        <li>Rotate any onboarding session that may have been opened by a non-owner handler.</li>
+        <li>Hunt the same class on every authenticator: scheme in QR + owner filter absent.</li>
+      </ul>

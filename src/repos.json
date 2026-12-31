@@ -1,0 +1,16 @@
+[
+ {"name":"IISniper","description":"IIS and ASP.NET Framework research tool for CVE-2026-142748.","language":"Python","pushed":"2026-12-11"},
+ {"name":"EtherPadSniper","description":"Etherpad pre-auth file read check, CVE-2026-114516. Versions before 3.3.3.","language":"Python","pushed":"2026-11-20"},
+ {"name":"AtlasSniper","description":"Pre-auth webroot file read detector for Atlassian Data Center, CVE-2026-21589.","language":"Python","pushed":"2026-10-09"},
+ {"name":"WPSniper","description":"WordPress page-template include detector, CVE-2026-87902. Detect only.","language":"Python","pushed":"2026-09-23"},
+ {"name":"NextForge","description":"One-file Next.js field framework: RCE, SSRF, middleware and WAF matrix.","language":"Python","pushed":"2026-09-23"},
+ {"name":"GitLabSniper","description":"GitLab CE/EE unauthenticated file read, CVE-2026-85706.","language":"Python","pushed":"2026-09-11"},
+ {"name":"KeySniper","description":"Keycloak reset-credentials scanner, CVE-2026-18963. Detect mode by default.","language":"Python","pushed":"2026-09-06"},
+ {"name":"CVE-2026-82329-JFrog-Artifactory-Auth-Bypass","description":"Artifactory empty join key check, CVE-2026-82329.","language":"Python","pushed":"2026-09-02"},
+ {"name":"AndroHunter","description":"Android security research toolkit. Runs on the device, built with Jetpack Compose.","language":"Kotlin","pushed":"2026-03-08"},
+ {"name":"WayAI","description":"Wayback and Common Crawl recon, as a CLI and a web GUI.","language":"Python","pushed":"2025-12-28"},
+ {"name":"InspectJS","description":"JavaScript file discovery and analysis: endpoints, keys and tokens.","language":"Python","pushed":"2025-11-08"},
+ {"name":"JSMap-Inspector","description":"Offline, single-file viewer for JavaScript source maps.","language":"HTML","pushed":"2025-10-24"},
+ {"name":"AndroidNativeScanner","description":"Scans Android .so files for tokens, URLs and dangerous functions.","language":"Python","pushed":"2025-07-28"},
+ {"name":"PathCatcher","description":"Path traversal and LFI scanner over archived URLs.","language":"Python","pushed":"2025-07-13"}
+]

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-page="intent-redir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Intent redirection | mitsec</title>
+<meta name="description" content="Field note: exported router starts a nested Intent extra. Safer Intents not armed.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/intent-redir.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Intent redirection | mitsec">
+<meta property="og:description" content="Field note: exported router starts a nested Intent extra. Safer Intents not armed.">
+<meta property="og:url" content="https://ynsmroztas.github.io/intent-redir.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/intent-redir.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=d967f730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Intent redirection","description":"Field note: exported router starts a nested Intent extra. Safer Intents not armed.","datePublished":"2026-08-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/intent-redir.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/writeups.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>Intent redirection</h1><p class="big">Exported router. Nested Intent extra. startActivity with no allowlist. targetSdk 34.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/intent-redir.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-08-31">31 Aug 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Lab target</dt><dd>com.vulnapp.portal</dd></div><div><dt>Tags</dt><dd>AndroScope, IPC, Safer Intents, lab</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>.RouterActivity exported an extra Intent and started it as itself.</p></li><li><h2>Move</h2><p>Manifest + sink on an authorized lab build. No nested payload published.</p></li><li><h2>Evidence</h2><p>getParcelableExtra → startActivity. targetSdk 34. Safer Intents off.</p></li><li><h2>Outcome</h2><p>Stop starting foreign Intents. targetSdk 36. Do not call removeLaunchSecurityProtection.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#what-androscope-printed">What AndroScope printed</a></li><li><a href="#why-android-16-is-not-a-free-fix">Why Android 16 is not a free fix</a></li><li><a href="#impact-class">Impact (class)</a></li><li><a href="#fix">Fix</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+      <p>Lab package <code>com.vulnapp.portal</code> exported <code>.RouterActivity</code>. The activity read a Parcelable extra — the conventional <code>android.intent.extra.INTENT</code> name — and passed that object to <code>startActivity</code>. No component allowlist. No action allowlist. The process identity on the resulting launch is the portal app.</p>
+      <p>That is Intent redirection. The caller picks the destination. The victim supplies UID, permissions, and any <code>FLAG_GRANT_*</code> the nested object asked for. This page does not ship the nested object.</p>
+      <div class="call">Class: exported proxy + startActivity(extra). Android 16 Safer Intents blocks the default shape when target and OS are both 36. This lab build is 34.</div>
+      <figure class="media-full"><img src="assets/t/carbon/img/intent-redir-term.svg" alt="Redacted intent redirect observer" width="1280" height="520" loading="lazy"><figcaption>Sink printed. Payload not.</figcaption></figure>
+      <h2 id="what-androscope-printed">What AndroScope printed</h2>
+      <pre class="term"><span class="ok">[intent]</span> exported: .RouterActivity
+<span class="bad">[intent]</span> extra android.intent.extra.INTENT → Parcelable
+<span class="bad">[intent]</span> sink startActivity(extra) — no component allowlist
+<span class="hi">[intent]</span> targetSdk 34 · Safer Intents not armed
+
+<span class="dim">no nested payload on this page</span>
+<span class="ok">mitsec@com.vulnapp.portal:</span></pre>
+      <h2 id="why-android-16-is-not-a-free-fix">Why Android 16 is not a free fix</h2>
+      <p>Safer Intents (API 36) stops a class of embedded-Intent launches when the app <em>targets</em> 36 <em>and</em> the device runs 16. Three ways the class still lives:</p>
+      <ul>
+        <li>targetSdk 33–35 on a 16 device — old contract.</li>
+        <li>The app calls the opt-out that drops the launch protection.</li>
+        <li>The router does not embed an Intent object; it rebuilds one from strings. Safer Intents does not parse your business logic.</li>
+      </ul>
+      <h2 id="impact-class">Impact (class)</h2>
+      <p>Launch of a non-exported activity inside the same package, or a grant-flagged URI into a provider the portal already owns. File theft and auth-flow jumps are chains on top of this sink. The sink is enough to report.</p>
+      <h2 id="fix">Fix</h2>
+      <ul>
+        <li>Do not start an Intent you did not construct.</li>
+        <li>If you must route, allowlist component <em>and</em> action. Drop everything else.</li>
+        <li>targetSdk 36. Do not call <code>removeLaunchSecurityProtection</code>.</li>
+        <li>Un-export the router if nothing outside the app needs it.</li>
+      </ul>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Lab build only.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="wallet-link.html" rel="prev"><span>Previous</span>Wallet link, static client id</a><a class="n" href="fileprovider.html" rel="next"><span>Next</span>FileProvider, root-path</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=dbc36014" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+
+</body>
+</html>

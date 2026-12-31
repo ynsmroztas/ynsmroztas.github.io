@@ -1,0 +1,188 @@
+{
+ "url": "https://ynsmroztas.github.io",
+ "name": "Yunus Emre Öztaş",
+ "alias": "mitsec",
+ "email": "m.i.t@mit.tc",
+ "profiles": [
+  [
+   "GitHub",
+   "https://github.com/ynsmroztas"
+  ],
+  [
+   "X",
+   "https://x.com/ynsmroztas"
+  ],
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/in/ynsmroztas"
+  ],
+  [
+   "HackerOne",
+   "https://hackerone.com/ynsmroztas"
+  ],
+  [
+   "Bugcrowd",
+   "https://bugcrowd.com/h/ynsmroztas"
+  ],
+  [
+   "Intigriti",
+   "https://app.intigriti.com/researcher/mitsec"
+  ]
+ ],
+ "home": [
+  "wpsniper",
+  "car-scheme",
+  "nextforge",
+  "scheme-token",
+  "gitlab-sniper",
+  "msa-deeplink",
+  "keycloak-reset",
+  "artifactory-join",
+  "provider-sqli",
+  "dex-load"
+ ],
+ "notes": {
+  "WPSniper": "wpsniper",
+  "NextForge": "nextforge",
+  "GitLabSniper": "gitlab-sniper",
+  "KeySniper": "keycloak-reset",
+  "CVE-2026-82329-JFrog-Artifactory-Auth-Bypass": "artifactory-join"
+ },
+ "posts": [
+  {
+   "id": "2131140891720949927",
+   "pin": true,
+   "text": "💥UPDATED💥!\n\nIISniper (NemesIIS (CVE-2026-142748) - IIS/ASP.NET) has become more useful with bulk scanning and extra bypass features. Don't forget to use the updated repository! 💥💥🌹🌹",
+   "link": [
+    "github.com/ynsmroztas/IISniper",
+    "https://github.com/ynsmroztas/IISniper"
+   ],
+   "likes": 318,
+   "reposts": 40,
+   "views": 18528,
+   "date": "2026-12-10",
+   "url": "https://x.com/ynsmroztas/status/2131140891720949927"
+  },
+  {
+   "id": "2130626562680672586",
+   "text": "I've made Nemesis more usable by adding my own bypass techniques, check it out immediately for your bug bounty tests 😎🥳🌹🌹",
+   "link": [
+    "github.com/ynsmroztas/IISniper",
+    "https://github.com/ynsmroztas/IISniper"
+   ],
+   "likes": 395,
+   "reposts": 50,
+   "views": 40592,
+   "date": "2026-12-09",
+   "url": "https://x.com/ynsmroztas/status/2130626562680672586"
+  },
+  {
+   "id": "2124908501965139987",
+   "text": "#BugBounty #InfoSec #AppSec #HackWithIntigriti",
+   "link": [
+    "app.intigriti.com/researcher/mitsec",
+    "https://app.intigriti.com/researcher/mitsec"
+   ],
+   "likes": 113,
+   "reposts": 2,
+   "views": 3132,
+   "date": "2026-11-23",
+   "url": "https://x.com/ynsmroztas/status/2124908501965139987"
+  },
+  {
+   "date": "2026-09-23",
+   "text": "WPSniper, a CVE-2026-87902 detector. WordPress get_page_template include class. VULN only when a strong PEAR banner is unique to the probe. Detect-only.",
+   "url": "https://x.com/ynsmroztas"
+  },
+  {
+   "date": "2026-09-23",
+   "text": "Shipped NextForge, a one-file Next.js lab scanner. Profile the target, fire the matching RCE / SSRF / middleware class.",
+   "url": "https://x.com/ynsmroztas"
+  },
+  {
+   "date": "2026-08-21",
+   "text": "P2 ATO class: custom-scheme OAuth, no PKCE. How to hunt it on Android.",
+   "url": "https://x.com/ynsmroztas/status/2090748385657590217"
+  },
+  {
+   "date": "2026-07-08",
+   "text": "Android 0-days, sandbox escapes, AndroScope coming to GitHub in limited form.",
+   "url": "https://x.com/ynsmroztas/status/2074929881754833052"
+  },
+  {
+   "date": "2026-07-08",
+   "text": "Rootless gadget workflow. PREPARE → ASSESS → RUNTIME on an unrooted phone.",
+   "url": "https://x.com/ynsmroztas/status/2074933107325915329"
+  }
+ ],
+ "cves": [
+  [
+   "CVE-2026-41940",
+   2026,
+   "Critical",
+   "cPanel / WHM",
+   "Session-file issue"
+  ],
+  [
+   "CVE-2026-39808",
+   2026,
+   "Critical",
+   "FortiSandbox",
+   "Unauth command injection class"
+  ],
+  [
+   "CVE-2026-44578",
+   2026,
+   "High",
+   "Next.js",
+   "WebSocket upgrade SSRF class"
+  ],
+  [
+   "CVE-2025-55182",
+   2025,
+   "Critical",
+   "Next.js RSC",
+   "RSC deserialization class"
+  ],
+  [
+   "CVE-2025-29927",
+   2025,
+   "High",
+   "Next.js",
+   "Middleware auth bypass class"
+  ],
+  [
+   "CVE-2023-38646",
+   2023,
+   "Critical",
+   "Metabase",
+   "Pre-auth RCE via setup token path"
+  ],
+  [
+   "CVE-2021-3129",
+   2021,
+   "Critical",
+   "Laravel / Ignition",
+   "Debug file write chained to RCE"
+  ]
+ ],
+ "hof": [
+  [
+   "Microsoft",
+   2016
+  ],
+  [
+   "Meta",
+   2017
+  ],
+  [
+   "Apple",
+   2018
+  ],
+  [
+   "IBM",
+   2019
+  ]
+ ],
+ "postsAsOf": "2026-12-31"
+}
