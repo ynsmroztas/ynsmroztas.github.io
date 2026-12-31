@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-page="pixel-zero-click">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The phone listens before you do | mitsec</title>
+<meta name="description" content="Field note on the Pixel 10 zero-click chain by Google Project Zero: a Dolby decoder bug (CVE-2025-54957) and a video driver without a size check, with a memory window you can move.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/pixel-zero-click.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/pixel-zero-click.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/pixel-zero-click.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="The phone listens before you do | mitsec">
+<meta property="og:description" content="Field note on the Pixel 10 zero-click chain by Google Project Zero: a Dolby decoder bug (CVE-2025-54957) and a video driver without a size check, with a memory window you can move.">
+<meta property="og:url" content="https://ynsmroztas.github.io/pixel-zero-click.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/pixel-zero-click.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The phone listens before you do","description":"Field note on the Pixel 10 zero-click chain by Google Project Zero: a Dolby decoder bug (CVE-2025-54957) and a video driver without a size check, with a memory window you can move.","inLanguage":"en","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/pixel-zero-click.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/pixel-zero-click.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>The phone listens before you do</h1><p class="big">No tap, no link, not even an opened chat. Google’s own researchers went from an audio message to the kernel of a Pixel 10. Retold with a memory window you can pull open.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/pixel-zero-click.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-31">31 Dec 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Found by</dt><dd>Google Project Zero</dd></div><div><dt>Reported</dt><dd>26 Jun 2025</dd></div><div><dt>Fixed</dt><dd>Jan and Feb 2026</dd></div><div><dt>CVE</dt><dd>CVE-2025-54957</dd></div><div><dt>Tags</dt><dd>Pixel 9, Pixel 10, kernel driver</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>An audio message runs code before the user sees it.</p></li><li><h2>Cause</h2><p>A bug in the Dolby decoder, then a driver that believes any size.</p></li><li><h2>Effect</h2><p>From a message to the kernel with two bugs.</p></li><li><h2>Outcome</h2><p>Patches in January and February 2026. Bound every mapping.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#the-phone-listens-first">The phone listens first</a></li><li><a href="#a-window-that-is-too-large">A window that is too large</a></li><li><a href="#how-long-the-patches-took">How long the patches took</a></li><li><a href="#write-the-check-once">Write the check once</a></li><li><a href="#fix">Fix</a></li><li><a href="#credit">Credit</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+<p>Someone sends you an audio message. Your phone decodes it to offer a transcript, before you have opened the chat. A bug in the decoder means that the sender’s code is already running at that moment. A second bug, in a video driver, leads from there to the kernel.</p>
+<p>Google’s Project Zero built this chain for the Pixel 9 and then for the Pixel 10, to find out how much work it takes. Both bugs are fixed.</p>
+<div class="call">Class: memory corruption in an audio decoder, then a missing size check in a driver. No audio file, no addresses and no exploit code on this page.</div>
+<h2 id="the-phone-listens-first">The phone listens first</h2>
+<figure class="fig" data-fig="wave">
+  <div class="fv"><div class="fv-b" aria-hidden="true"><i style="--h:16%"></i><i style="--h:38%"></i><i style="--h:48%"></i><i style="--h:90%"></i><i style="--h:53%"></i><i style="--h:68%"></i><i style="--h:62%"></i><i style="--h:24%"></i><i style="--h:29%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:71%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:43%"></i><i style="--h:16%"></i><i style="--h:36%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:95%"></i><i style="--h:71%"></i><i style="--h:57%"></i><i style="--h:26%"></i><i style="--h:32%"></i><i style="--h:41%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:83%"></i><i style="--h:57%"></i><i style="--h:31%"></i><i style="--h:17%"></i><i style="--h:36%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:22%"></i><i style="--h:29%"></i><i style="--h:53%"></i><i style="--h:50%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:46%"></i><i style="--h:39%"></i><i style="--h:18%"></i><i style="--h:45%"></i><i style="--h:77%"></i></div></div>
+  <dl class="fg-d"><div><dt>Decoded by the phone</dt><dd data-o>0%</dd></div><div><dt>Opened by you</dt><dd>No</dd></div></dl>
+  <div class="fg-c"><button type="button" class="btn" data-again>Send it again</button></div>
+  <figcaption>This is what zero click means. The work happens on arrival.</figcaption>
+</figure>
+<p>The decoder is the Dolby Unified Decoder, which many Android phones use. The bug is <code>CVE-2025-54957</code>. Messages rarely arrive in this format, and the team recommends taking such decoders out of the automatic path.</p>
+<h2 id="a-window-that-is-too-large">A window that is too large</h2>
+<p>The decoder runs in a confined process. That process may talk to the video chip, and the driver lets it map the chip’s registers into its own memory. The driver took the requested size as given. Pull the slider and see what comes into view.</p>
+<figure class="fig" data-fig="map" data-j="{&quot;a&quot;: [&quot;The registers of the video chip&quot;, &quot;Registers and memory behind them&quot;, &quot;The kernel too&quot;], &quot;b&quot;: [&quot;No&quot;, &quot;Yes, read and write&quot;], &quot;x&quot;: &quot;Nothing, the request is refused&quot;}">
+  <canvas aria-hidden="true"></canvas>
+  <p class="fm-k"><span class="r">Registers</span><span class="m">Mapped</span><span class="k">Kernel</span></p>
+  <label for="f-map">Requested size <output data-o></output></label>
+  <input id="f-map" type="range" min="0" max="100" value="0">
+  <div class="fg-c" role="group" aria-label="Driver"><button type="button" class="btn alt" data-m aria-pressed="true">As shipped</button><button type="button" class="btn alt" data-m aria-pressed="false">With a size check</button></div>
+  <dl class="fg-d" aria-live="polite"><div><dt>In the window</dt><dd data-a></dd></div><div><dt>Kernel can be changed</dt><dd data-b></dd></div></dl>
+  <figcaption>Not to scale. On a Pixel the kernel always starts at the same physical address, so nobody has to search for it.</figcaption>
+</figure>
+<p>Seth Jenkins and Jann Horn found this in two hours of reading the driver. Jenkins needed about five lines of code to read and write kernel memory with it.</p>
+<h2 id="how-long-the-patches-took">How long the patches took</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 254" role="img" aria-label="Bars: 139 days to the Samsung patch, 193 to the Pixel patch, 71 for the video driver.">
+  <rect width="800" height="254" fill="var(--x-070B2E)"/><text class="s" x="40" y="42" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Audio decoder, Samsung</text><rect class="bar" x="40" y="54" width="445" height="30" fill="var(--x-54E6FF)"/><text class="m" x="498" y="76" fill="var(--x-E6EBFF)" font-size="18">139 days</text><text class="s" x="40" y="118" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Audio decoder, Pixel</text><rect class="bar" x="40" y="130" width="618" height="30" fill="var(--x-FF7A8F)"/><text class="m" x="671" y="152" fill="var(--x-E6EBFF)" font-size="18">193 days</text><text class="s" x="40" y="194" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Video driver, Pixel 10</text><rect class="bar" x="40" y="206" width="227" height="30" fill="var(--x-54E6FF)"/><text class="m" x="281" y="228" fill="var(--x-E6EBFF)" font-size="18">71 days</text>
+  </svg></div>
+  <figcaption>Days from the report to a patch on phones.</figcaption>
+</figure>
+<ol class="tl"><li><b>26 Jun 2025</b><span>Decoder bug reported to Dolby</span></li><li><b>15 Oct 2025</b><span>Details are public</span></li><li><b>5 Jan 2026</b><span>Pixel phones get the decoder fix</span></li><li><b>Feb 2026</b><span>Video driver fixed on the Pixel 10</span></li></ol>
+<p>For 82 days the bug was public and Pixel phones were open to it. The driver went faster, and Jenkins calls it the first Android driver bug of his that was patched within 90 days.</p>
+<h2 id="write-the-check-once">Write the check once</h2>
+<p>Linux has a helper that compares the requested size with the real one. Use it instead of the bare call, and the window cannot grow.</p>
+<pre class="term">static int lab_mmap(struct file *f, struct vm_area_struct *vma)
+{
+  <span class="ok">return vm_iomap_memory(vma, REG_START, REG_SIZE);</span>
+}</pre>
+<ul>
+<li>In every <code>mmap</code> handler, look for a size that comes from the caller and is compared with nothing.</li>
+<li>List what your app decodes without being asked: previews, thumbnails, transcripts. Every format on that list is reachable from outside.</li>
+<li>After one bug in a driver, read the drivers of the same team. This one was found that way.</li>
+</ul>
+<h2 id="fix">Fix</h2>
+<p>A Pixel with the update of February 2026 or later has both fixes. On other phones the January 2026 patch level covers the decoder. People at special risk can turn on Advanced Protection, which also switches on memory tagging on newer Pixels.</p>
+<h2 id="credit">Credit</h2>
+<p>Research by Google Project Zero. Read for this note: <a href="https://projectzero.google/2026/05/pixel-10-exploit.html" rel="noopener" target="_blank">the Pixel 10 chain</a> by Seth Jenkins and <a href="https://projectzero.google/2026/01/pixel-0-click-part-3.html" rel="noopener" target="_blank">the lessons from the Pixel 9</a> by Natalie Silvanovich, which also has the dates of the decoder.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Public research, retold. No kit.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="ghostbroker.html" rel="prev"><span>Previous</span>GhostBroker, malware that roots the phone</a><a class="n" href="bixby-chain.html" rel="next"><span>Next</span>Bixby, one link through three trusted apps</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Turn motion on</button><button type="button" data-motion="off" hidden>Turn motion off</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>

@@ -314,7 +314,8 @@ function prose(slug, src = body[slug]) {
 }
 function facts(c, d = (x) => x) {
   const f = [['Published', `<time datetime="${c.date}">${day(c.date)}</time>`], ['Surface', SURFACE[c.surface]]];
-  if (c.credit) f.push(['Found by', c.credit], ['Reported', /^\d{4}-/.test(c.reported) ? day(c.reported) : c.reported], [c.slug === 'pixnapping' ? 'First patch' : 'Fixed', day(c.fixed)]);
+  const when = (x) => (/^\d{4}-/.test(x) ? day(x) : x);
+  if (c.credit) f.push(['Found by', c.credit], ...(c.reported ? [['Reported', when(c.reported)]] : []), [c.slug === 'pixnapping' ? 'First patch' : 'Fixed', when(c.fixed)]);
   if (c.cve) f.push(['CVE', c.cve]);
   for (const x of c.facts) {
     const w = x.match(/(CWE-\d+)(?: · CVSS ([\d.]+))?/);
@@ -328,7 +329,7 @@ function facts(c, d = (x) => x) {
   const seen = f.map((y) => y[1]);
   const tags = c.tags.filter((t) => !seen.includes(t));
   if (tags.length) f.push(['Tags', tags.map(esc).join(', ')]);
-  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${['Published', 'Surface', 'Test account', 'Found by', 'Reported', 'Fixed', 'First patch'].includes(a) ? b : d(b)}</dd></div>`).join('')}</dl>`;
+  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${['Published', 'Surface', 'Test account', 'Found by', 'Reported', 'Fixed', 'First patch', ...(c.credit ? ['Tags'] : [])].includes(a) ? b : d(b)}</dd></div>`).join('')}</dl>`;
 }
 const stepsHtml = (c) => (c.steps.length ? `<ol class="steps4">${c.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join('')}</ol>` : '');
 const sign = (c) => { const p = c.signoff.split('·').map((s) => s.trim()).slice(2).filter((s) => !s.includes('@')).map((s) => s.toLowerCase()); return `<p class="sign">${site.name}, mitsec.${p.length ? ' ' + p.map((s) => s[0].toUpperCase() + s.slice(1) + '.').join(' ') : ''}</p>`; };

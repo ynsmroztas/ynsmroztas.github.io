@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-page="ghostbroker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>It does not ask for permission | mitsec</title>
+<meta name="description" content="Field note on GhostBroker, Android malware that uses GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284) to become root: the stages, the patch gap, and how to check a phone. Research by ESET.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/ghostbroker.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/ghostbroker.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/ghostbroker.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="It does not ask for permission | mitsec">
+<meta property="og:description" content="Field note on GhostBroker, Android malware that uses GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284) to become root: the stages, the patch gap, and how to check a phone. Research by ESET.">
+<meta property="og:url" content="https://ynsmroztas.github.io/ghostbroker.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/ghostbroker.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"It does not ask for permission","description":"Field note on GhostBroker, Android malware that uses GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284) to become root: the stages, the patch gap, and how to check a phone. Research by ESET.","inLanguage":"en","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/ghostbroker.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/ghostbroker.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>It does not ask for permission</h1><p class="big">An investment app takes over the phone without a single question on the screen. ESET took it apart. Their findings, retold stage by stage on a phone you can step through.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/ghostbroker.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-31">31 Dec 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Found by</dt><dd>Lukas Stefanko and Lukáš Kolaja, ESET</dd></div><div><dt>Fixed</dt><dd>5 Nov 2026</dd></div><div><dt>CVE</dt><dd>CVE-2026-43499</dd></div><div><dt>Tags</dt><dd>CVE-2026-43284, Linux kernel, accessibility</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>An app from a website becomes root and grants itself everything.</p></li><li><h2>Cause</h2><p>Two kernel flaws, public for months before the Android patch level.</p></li><li><h2>Effect</h2><p>The operators see the screen, tap and type from afar.</p></li><li><h2>Outcome</h2><p>Patch level 5 November 2026. Apps from the store only.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#the-bait">The bait</a></li><li><a href="#what-the-phone-does-by-itself">What the phone does by itself</a></li><li><a href="#known-for-months-patched-in-november">Known for months, patched in November</a></li><li><a href="#check-a-phone">Check a phone</a></li><li><a href="#if-it-is-already-there">If it is already there</a></li><li><a href="#credit">Credit</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+<p>Most Android fraud apps need your help. They ask for accessibility access and explain at length why you should allow it. GhostBroker does not ask. It attacks the kernel, becomes root for a while and switches everything on by itself.</p>
+<p>Lukas Stefanko and Lukáš Kolaja of ESET described it on 17 December 2026. They had not seen the GhostLock flaw used by Android malware before.</p>
+<div class="call">Class: malware that uses two known kernel flaws. No sample, no server name and no exploit on this page.</div>
+<h2 id="the-bait">The bait</h2>
+<p>According to ESET the victims were approached one by one and invited to an investment platform. Later their money was frozen. The platform spoke of hackers, said its website would close and offered an app as the way to get the money back. The app came from the website, never from Google Play.</p>
+<h2 id="what-the-phone-does-by-itself">What the phone does by itself</h2>
+<p>Go through the stages. Then switch to a phone with the November 2026 patch level.</p>
+<figure class="fig" data-fig="ghost" data-j="{&quot;n&quot;: [&quot;Installed&quot;, &quot;Root&quot;, &quot;Switches&quot;, &quot;Remote hand&quot;, &quot;Restart&quot;], &quot;s&quot;: [[&quot;The app shows balances and a frozen withdrawal. It looks like any other trading app.&quot;, &quot;The app shows balances and a frozen withdrawal. It looks like any other trading app.&quot;], [&quot;It looks for the profile that fits this phone. The file holds 133 of them. A kernel flaw then gives it root, without a question on the screen.&quot;, &quot;Both kernel flaws are closed. No root. What it wants from here on it would have to ask you for.&quot;], [&quot;Accessibility, device administrator and screen capture go on, one after the other. Nobody tapped anything.&quot;, &quot;The switches stay off until you turn them on. Do not.&quot;], [&quot;The screen is mirrored to the operators. They tap, swipe and type from afar, and see passwords and one-time codes.&quot;, &quot;No mirrored screen and no foreign hand. The fraud behind the app is still there, so the money is still gone.&quot;], [&quot;A restart takes root away. The app starts along with the phone and tries again.&quot;, &quot;It tries again after the restart and fails again. Now remove it.&quot;]], &quot;chip&quot;: [&quot;App&quot;, &quot;Root&quot;], &quot;of&quot;: &quot;Stage {0} of {1}: {2}&quot;}">
+  <div class="fg-c" role="group" aria-label="Patch level"><button type="button" class="btn alt" data-m aria-pressed="true">October 2026</button><button type="button" class="btn alt" data-m aria-pressed="false">November 2026</button></div>
+  <div class="gh"><div class="gh-p" data-k="0" aria-hidden="true"><p class="gh-h"><b>Lab Trade</b><em data-chip></em></p><svg viewBox="0 0 200 60"><path d="M0 48L28 40 52 44 80 26 108 32 136 14 164 20 200 6" fill="none" stroke="var(--x-070B2E)" stroke-width="3"/></svg><p class="gh-m">41,200 USDT</p><p class="gh-w">Withdrawal frozen</p><ul><li>Accessibility<i></i></li><li>Device admin<i></i></li><li>Screen capture<i></i></li></ul><span class="gh-c"></span><span class="gh-r"><i></i></span></div>
+  <div class="gh-t"><div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div><div class="fg-c"><button type="button" class="btn" data-next>Next stage</button><button type="button" class="btn alt" data-again>Start again</button></div></div></div>
+  <figcaption>An invented app on a drawn phone. The order of the stages follows ESET’s report.</figcaption>
+</figure>
+<h2 id="known-for-months-patched-in-november">Known for months, patched in November</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 276" role="img" aria-label="Timeline: Dirty Frag public from 7 May, GhostLock from 7 July, first sample on 30 October, Android patch level of 5 November.">
+  <rect width="800" height="276" fill="var(--x-070B2E)"/><path d="M40 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="40" y="258" fill="var(--x-A3AFE6)" font-size="17">Apr</text><path d="M124 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="124" y="258" fill="var(--x-A3AFE6)" font-size="17">May</text><path d="M208 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="208" y="258" fill="var(--x-A3AFE6)" font-size="17">Jun</text><path d="M292 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="292" y="258" fill="var(--x-A3AFE6)" font-size="17">Jul</text><path d="M376 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="376" y="258" fill="var(--x-A3AFE6)" font-size="17">Aug</text><path d="M460 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="460" y="258" fill="var(--x-A3AFE6)" font-size="17">Sep</text><path d="M544 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="544" y="258" fill="var(--x-A3AFE6)" font-size="17">Oct</text><path d="M628 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="628" y="258" fill="var(--x-A3AFE6)" font-size="17">Nov</text><path d="M712 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="712" y="258" fill="var(--x-A3AFE6)" font-size="17">Dec</text><path d="M40 226H784" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="40" y="34" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Dirty Frag, public since 7 May</text><rect class="bar" x="141" y="46" width="498" height="30" fill="var(--x-54E6FF)"/><text class="s" x="40" y="112" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">GhostLock, public since 7 July</text><rect class="bar" x="309" y="124" width="330" height="30" fill="var(--x-54E6FF)"/><path d="M639 40V226" stroke="var(--x-E6EBFF)" stroke-width="3"/><text class="s" x="649" y="66" fill="var(--x-E6EBFF)" font-size="17" font-weight="600">Android</text><text class="s" x="649" y="88" fill="var(--x-A3AFE6)" font-size="17">patch level</text><text class="s" x="649" y="110" fill="var(--x-A3AFE6)" font-size="17">5 Nov</text><path d="M624 174V226" stroke="var(--x-FFE45C)" stroke-width="3"/><rect x="617" y="174" width="14" height="14" fill="var(--x-FFE45C)"/><text class="s" x="607" y="190" fill="var(--x-FFE45C)" font-size="17" font-weight="600" text-anchor="end">30 Oct, first sample of GhostBroker</text>
+  </svg></div>
+  <figcaption>The bars show how long the flaws were public before the Android patch level that closes them.</figcaption>
+</figure>
+<p>Both are flaws in Linux itself. GhostLock, <code>CVE-2026-43499</code>, had been in the kernel since 2011. Nebula Security found it. Dirty Frag, <code>CVE-2026-43284</code>, was found by Hyunwoo Kim. Working examples were public, and the operators only had to adapt them to phones.</p>
+<p>It did not stay with one group. On 30 December Kaspersky warned of a fake VPN app that uses Dirty Frag to become root and takes the keys of crypto wallets.</p>
+<h2 id="check-a-phone">Check a phone</h2>
+<pre class="term">$ adb shell getprop ro.build.version.security_patch
+<span class="ok">2026-11-05</span>
+
+$ adb shell settings get secure enabled_accessibility_services
+<span class="ok">null</span></pre>
+<ul>
+<li>The date has to be 2026-11-05 or later. 2026-11-01 is not enough, because kernel fixes come with the later level.</li>
+<li>The second line lists services that may read the screen and tap. You should know every entry.</li>
+<li>In an app, treat a tap as weak proof. For a payment, ask for the fingerprint and show the amount next to it.</li>
+</ul>
+<h2 id="if-it-is-already-there">If it is already there</h2>
+<ol>
+<li>Take away its device administrator right and turn off its accessibility service. Before that it cannot be removed.</li>
+<li>Uninstall it and restart the phone.</li>
+<li>Install the November 2026 patch level or later.</li>
+<li>Change passwords from another device. Move crypto to a new wallet.</li>
+</ol>
+<h2 id="credit">Credit</h2>
+<p>Read for this note: <a href="https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/" rel="noopener" target="_blank">the ESET report</a>, which also covers the iPhone version, Google’s <a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01" rel="noopener" target="_blank">bulletin for November 2026</a> and a <a href="https://crypto.news/kaspersky-android-malware-fake-vpn-crypto-wallets/" rel="noopener" target="_blank">summary of the Kaspersky warning</a>.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Public research, retold. No kit.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><span></span><a class="n" href="pixel-zero-click.html" rel="next"><span>Next</span>Pixel 10, root from an audio message</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Turn motion on</button><button type="button" data-motion="off" hidden>Turn motion off</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>

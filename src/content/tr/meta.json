@@ -421,5 +421,97 @@
     "Çağıran artık kastettiği ekranı söylüyor. Kasım 2022'de düzeltildi."
    ]
   ]
+ },
+ "ghostbroker": {
+  "h1": "İzin istemiyor",
+  "lead": "Bir yatırım uygulaması, ekranda tek soru çıkmadan telefonu ele geçiriyor. ESET onu parçalarına ayırdı. Bulguları burada, adım adım ilerletebileceğin bir telefonda anlatılıyor.",
+  "desc": "GhostBroker üzerine saha notu: GhostLock (CVE-2026-43499) ve Dirty Frag (CVE-2026-43284) ile root olan Android zararlısı, aşamaları, yama boşluğu ve bir telefonun nasıl denetleneceği. Araştırma: ESET.",
+  "steps": [
+   [
+    "Sorun",
+    "Siteden kurulan bir uygulama root oluyor ve her izni kendine veriyor."
+   ],
+   [
+    "Neden",
+    "Android yama seviyesinden aylar önce herkese açık olan iki çekirdek açığı."
+   ],
+   [
+    "Etki",
+    "Operatörler ekranı görüyor, uzaktan dokunuyor ve yazıyor."
+   ],
+   [
+    "Sonuç",
+    "5 Kasım 2026 yama seviyesi. Uygulamayı yalnızca mağazadan kur."
+   ]
+  ]
+ },
+ "pixel-zero-click": {
+  "h1": "Telefon senden önce dinliyor",
+  "lead": "Dokunuş yok, link yok, açılmış bir sohbet bile yok. Google'ın kendi araştırmacıları bir sesli mesajdan Pixel 10'un çekirdeğine ulaştı. Burada, çekip açabileceğin bir bellek penceresiyle anlatılıyor.",
+  "desc": "Google Project Zero'nun Pixel 10 sıfır tık zinciri üzerine saha notu: Dolby çözücüsünde bir hata (CVE-2025-54957) ve boyut denetimi olmayan bir video sürücüsü, oynatabileceğin bir bellek penceresiyle.",
+  "steps": [
+   [
+    "Sorun",
+    "Sesli mesaj, kullanıcı görmeden kod çalıştırıyor."
+   ],
+   [
+    "Neden",
+    "Dolby çözücüsünde bir hata, ardından her boyuta inanan bir sürücü."
+   ],
+   [
+    "Etki",
+    "İki hatayla mesajdan çekirdeğe."
+   ],
+   [
+    "Sonuç",
+    "Ocak ve Şubat 2026 yamaları. Her eşlemeyi sınırla."
+   ]
+  ]
+ },
+ "bixby-chain": {
+  "h1": "Her uygulama bir öncekine güvendi",
+  "lead": "Dokunulan tek bir link, hazır kurulu üç Samsung uygulamasından geçip Galaxy S25'in denetimiyle bitti. Dimitrios Valsamaras ve Ken Gannon'ın çalışması, yamaları kendin kurduğun bir modelle anlatılıyor.",
+  "desc": "Pwn2Own Ireland 2025'teki Bixby zinciri üzerine saha notu: tek link Samsung Members ve Samsung Account üzerinden Bixby'ye nasıl ulaştı ve kendi uygulamanda ilk kapı nasıl kapanır. Araştırma: Dimitrios Valsamaras ve Ken Gannon.",
+  "steps": [
+   [
+    "Sorun",
+    "Bir web sayfası, sistem uygulamasının sesiyle konuşuyor."
+   ],
+   [
+    "Neden",
+    "Kimsenin denetlemediği bir adres, sonra uygulamadan uygulamaya aktarılan güven."
+   ],
+   [
+    "Etki",
+    "Tek dokunuşla Galaxy S25'te sistem düzeyinde erişim."
+   ],
+   [
+    "Sonuç",
+    "Kasım ve Aralık 2025 yamaları. İsteği kimin yazdığını denetle."
+   ]
+  ]
+ },
+ "bing-files": {
+  "h1": "Dört küçük delik, açık bir giriş",
+  "lead": "Dört zayıflığın hiçbiri tek başına pek bir şeye yaramıyordu. Arka arkaya gelince bir linkten Microsoft hesabının saklanan girişine ulaştılar. Mohamed Sadek'in araştırması, tutmayan ve tutan yamayla birlikte anlatılıyor.",
+  "desc": "Bing for Android'deki dosya erişim zinciri üzerine saha notu: arka arkaya dört küçük zayıflık, aşılabilen ilk yama ve işi bitiren WebView ayarları. Araştırma: Mohamed Sadek.",
+  "steps": [
+   [
+    "Sorun",
+    "Bir link, yalnızca uygulamanın görmesi gereken dosyaları okuyabiliyor."
+   ],
+   [
+    "Neden",
+    "Linkten dosyaya kadar arka arkaya dört zayıf ayar."
+   ],
+   [
+    "Etki",
+    "Tek dokunuşla Microsoft hesabının token'ları okunabiliyor."
+   ],
+   [
+    "Sonuç",
+    "33.3 sürümü yalnızca yolu değil, kökü de kaldırıyor."
+   ]
+  ]
  }
 }

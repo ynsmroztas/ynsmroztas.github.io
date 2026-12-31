@@ -1,5 +1,171 @@
 [
  {
+  "slug": "ghostbroker",
+  "title": "GhostBroker, malware that roots the phone",
+  "tag": "malware",
+  "blurb": "A fake investment app uses two known kernel flaws and switches its own permissions on. Found by ESET.",
+  "index_meta": "",
+  "h1": "It does not ask for permission",
+  "lead": "An investment app takes over the phone without a single question on the screen. ESET took it apart. Their findings, retold stage by stage on a phone you can step through.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "CVE-2026-43284",
+   "Linux kernel",
+   "accessibility"
+  ],
+  "cve": "CVE-2026-43499",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "An app from a website becomes root and grants itself everything."
+   ],
+   [
+    "Cause",
+    "Two kernel flaws, public for months before the Android patch level."
+   ],
+   [
+    "Effect",
+    "The operators see the screen, tap and type from afar."
+   ],
+   [
+    "Outcome",
+    "Patch level 5 November 2026. Apps from the store only."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on GhostBroker, Android malware that uses GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284) to become root: the stages, the patch gap, and how to check a phone. Research by ESET.",
+  "surface": "mobile",
+  "credit": "Lukas Stefanko and Lukáš Kolaja, ESET",
+  "fixed": "2026-11-05"
+ },
+ {
+  "slug": "pixel-zero-click",
+  "title": "Pixel 10, root from an audio message",
+  "tag": "zero click",
+  "blurb": "The phone decodes a message before anyone opens it, and a video driver opens the kernel. Built by Google Project Zero.",
+  "index_meta": "",
+  "h1": "The phone listens before you do",
+  "lead": "No tap, no link, not even an opened chat. Google’s own researchers went from an audio message to the kernel of a Pixel 10. Retold with a memory window you can pull open.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "Pixel 9",
+   "Pixel 10",
+   "kernel driver"
+  ],
+  "cve": "CVE-2025-54957",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "An audio message runs code before the user sees it."
+   ],
+   [
+    "Cause",
+    "A bug in the Dolby decoder, then a driver that believes any size."
+   ],
+   [
+    "Effect",
+    "From a message to the kernel with two bugs."
+   ],
+   [
+    "Outcome",
+    "Patches in January and February 2026. Bound every mapping."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on the Pixel 10 zero-click chain by Google Project Zero: a Dolby decoder bug (CVE-2025-54957) and a video driver without a size check, with a memory window you can move.",
+  "surface": "mobile",
+  "credit": "Google Project Zero",
+  "fixed": "Jan and Feb 2026",
+  "reported": "2025-06-26"
+ },
+ {
+  "slug": "bixby-chain",
+  "title": "Bixby, one link through three trusted apps",
+  "tag": "WebView",
+  "blurb": "A tapped link passes through Samsung Members and Samsung Account and ends at Bixby. Found by Dimitrios Valsamaras and Ken Gannon.",
+  "index_meta": "",
+  "h1": "Every app trusted the one before it",
+  "lead": "One tapped link went through three preinstalled Samsung apps and ended with control of a Galaxy S25. Work by Dimitrios Valsamaras and Ken Gannon, retold with a model in which you install the patches.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "CVE-2025-58486",
+   "CVE-2025-58487",
+   "Pwn2Own"
+  ],
+  "cve": "CVE-2025-21079",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "A web page speaks with the voice of a system app."
+   ],
+   [
+    "Cause",
+    "An address nobody checked, then trust passed on from app to app."
+   ],
+   [
+    "Effect",
+    "System-level access on a Galaxy S25 after one tap."
+   ],
+   [
+    "Outcome",
+    "Patches in November and December 2025. Check who wrote a request."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on the Bixby chain from Pwn2Own Ireland 2025: how one link passed through Samsung Members and Samsung Account to Bixby, and how to close the first door in your own app. Research by Dimitrios Valsamaras and Ken Gannon.",
+  "surface": "mobile",
+  "credit": "Dimitrios Valsamaras and Ken Gannon",
+  "fixed": "Nov and Dec 2025",
+  "reported": "Oct 2025, at Pwn2Own"
+ },
+ {
+  "slug": "bing-files",
+  "title": "Bing for Android, four holes in a row",
+  "tag": "file access",
+  "blurb": "Four small weaknesses line up and a link reads the stored login. The first patch did not hold. Found by Mohamed Sadek.",
+  "index_meta": "",
+  "h1": "Four small holes, one open login",
+  "lead": "None of the four weaknesses was worth much alone. In a row they led from a link to the stored login of a Microsoft account. Research by Mohamed Sadek, retold with the patch that failed and the one that held.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "WebView",
+   "file://",
+   "patch bypass"
+  ],
+  "cve": null,
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "A link can read files that only the app should see."
+   ],
+   [
+    "Cause",
+    "Four weak settings in a row, from the link to the file."
+   ],
+   [
+    "Effect",
+    "Tokens of a Microsoft account readable after one tap."
+   ],
+   [
+    "Outcome",
+    "Version 33.3 removes the root, not only the route."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on a file access chain in Bing for Android: four small weaknesses in a row, a first patch that could be bypassed, and the WebView settings that ended it. Research by Mohamed Sadek.",
+  "surface": "mobile",
+  "credit": "Mohamed Sadek, Zerodroid Labs",
+  "fixed": "Version 33.3"
+ },
+ {
   "slug": "sms-negative-length",
   "title": "SMS of Death, a length gone negative",
   "tag": "denial of service",

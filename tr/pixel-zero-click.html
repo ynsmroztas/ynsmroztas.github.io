@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr" data-page="pixel-zero-click">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Telefon senden önce dinliyor | mitsec</title>
+<meta name="description" content="Google Project Zero'nun Pixel 10 sıfır tık zinciri üzerine saha notu: Dolby çözücüsünde bir hata (CVE-2025-54957) ve boyut denetimi olmayan bir video sürücüsü, oynatabileceğin bir bellek penceresiyle.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/pixel-zero-click.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/pixel-zero-click.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/pixel-zero-click.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Telefon senden önce dinliyor | mitsec">
+<meta property="og:description" content="Google Project Zero'nun Pixel 10 sıfır tık zinciri üzerine saha notu: Dolby çözücüsünde bir hata (CVE-2025-54957) ve boyut denetimi olmayan bir video sürücüsü, oynatabileceğin bir bellek penceresiyle.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/pixel-zero-click.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/pixel-zero-click.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Telefon senden önce dinliyor","description":"Google Project Zero'nun Pixel 10 sıfır tık zinciri üzerine saha notu: Dolby çözücüsünde bir hata (CVE-2025-54957) ve boyut denetimi olmayan bir video sürücüsü, oynatabileceğin bir bellek penceresiyle.","inLanguage":"tr","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/pixel-zero-click.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/pixel-zero-click.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="pixel-zero-click.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Telefon senden önce dinliyor</h1><p class="big">Dokunuş yok, link yok, açılmış bir sohbet bile yok. Google'ın kendi araştırmacıları bir sesli mesajdan Pixel 10'un çekirdeğine ulaştı. Burada, çekip açabileceğin bir bellek penceresiyle anlatılıyor.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/pixel-zero-click.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-12-31">31 Ara 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Bulan</dt><dd>Google Project Zero</dd></div><div><dt>Bildirim</dt><dd>26 Haz 2025</dd></div><div><dt>Düzeltme</dt><dd>Oca ve Şub 2026</dd></div><div><dt>CVE</dt><dd>CVE-2025-54957</dd></div><div><dt>Etiketler</dt><dd>Pixel 9, Pixel 10, çekirdek sürücüsü</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Sesli mesaj, kullanıcı görmeden kod çalıştırıyor.</p></li><li><h2>Neden</h2><p>Dolby çözücüsünde bir hata, ardından her boyuta inanan bir sürücü.</p></li><li><h2>Etki</h2><p>İki hatayla mesajdan çekirdeğe.</p></li><li><h2>Sonuç</h2><p>Ocak ve Şubat 2026 yamaları. Her eşlemeyi sınırla.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/pixel-zero-click.html#summary">Özet</a></li><li><a href="tr/pixel-zero-click.html#the-phone-listens-first">Önce telefon dinliyor</a></li><li><a href="tr/pixel-zero-click.html#a-window-that-is-too-large">Fazla büyük bir pencere</a></li><li><a href="tr/pixel-zero-click.html#how-long-the-patches-took">Yamalar ne kadar sürdü</a></li><li><a href="tr/pixel-zero-click.html#write-the-check-once">Denetimi bir kez yaz</a></li><li><a href="tr/pixel-zero-click.html#fix">Çözüm</a></li><li><a href="tr/pixel-zero-click.html#credit">Kaynak</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+<p>Biri sana sesli mesaj gönderiyor. Telefonun, metne çevirebilmek için mesajı sen sohbeti açmadan çözüyor. Çözücüdeki bir hata, gönderenin kodunun o anda çalışmaya başlaması demek. Video sürücüsündeki ikinci hata oradan çekirdeğe götürüyor.</p>
+<p>Google'ın Project Zero ekibi bu zinciri önce Pixel 9, sonra Pixel 10 için kurdu. Amaç bunun ne kadar iş gerektirdiğini görmekti. İki hata da düzeltildi.</p>
+<div class="call">Tür: ses çözücüde bellek bozulması, ardından sürücüde eksik boyut denetimi. Bu sayfada ses dosyası, adres veya exploit kodu yok.</div>
+<h2 id="the-phone-listens-first">Önce telefon dinliyor</h2>
+<figure class="fig" data-fig="wave">
+  <div class="fv"><div class="fv-b" aria-hidden="true"><i style="--h:16%"></i><i style="--h:38%"></i><i style="--h:48%"></i><i style="--h:90%"></i><i style="--h:53%"></i><i style="--h:68%"></i><i style="--h:62%"></i><i style="--h:24%"></i><i style="--h:29%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:71%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:43%"></i><i style="--h:16%"></i><i style="--h:36%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:95%"></i><i style="--h:71%"></i><i style="--h:57%"></i><i style="--h:26%"></i><i style="--h:32%"></i><i style="--h:41%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:83%"></i><i style="--h:57%"></i><i style="--h:31%"></i><i style="--h:17%"></i><i style="--h:36%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:22%"></i><i style="--h:29%"></i><i style="--h:53%"></i><i style="--h:50%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:46%"></i><i style="--h:39%"></i><i style="--h:18%"></i><i style="--h:45%"></i><i style="--h:77%"></i></div></div>
+  <dl class="fg-d"><div><dt>Telefonun çözdüğü</dt><dd data-o>0%</dd></div><div><dt>Senin açtığın</dt><dd>Hayır</dd></div></dl>
+  <div class="fg-c"><button type="button" class="btn" data-again>Yeniden gönder</button></div>
+  <figcaption>Sıfır tık bu demek. İş, mesaj gelince yapılıyor.</figcaption>
+</figure>
+<p>Çözücü, birçok Android telefonun kullandığı Dolby Unified Decoder. Hata <code>CVE-2025-54957</code>. Mesajlar bu biçimde nadiren gelir. Ekip böyle çözücülerin otomatik yoldan çıkarılmasını öneriyor.</p>
+<h2 id="a-window-that-is-too-large">Fazla büyük bir pencere</h2>
+<p>Çözücü kısıtlı bir süreçte çalışıyor. Bu süreç video yongasıyla konuşabiliyor ve sürücü, yonganın yazmaçlarını kendi belleğine eşlemesine izin veriyor. Sürücü istenen boyutu olduğu gibi kabul ediyordu. Kaydırıcıyı çek ve pencereye neyin girdiğine bak.</p>
+<figure class="fig" data-fig="map" data-j="{&quot;a&quot;: [&quot;Video yongasının yazmaçları&quot;, &quot;Yazmaçlar ve arkasındaki bellek&quot;, &quot;Çekirdek de&quot;], &quot;b&quot;: [&quot;Hayır&quot;, &quot;Evet, okuma ve yazma&quot;], &quot;x&quot;: &quot;Hiçbir şey, istek reddediliyor&quot;}">
+  <canvas aria-hidden="true"></canvas>
+  <p class="fm-k"><span class="r">Yazmaçlar</span><span class="m">Eşlenen</span><span class="k">Çekirdek</span></p>
+  <label for="f-map">İstenen boyut <output data-o></output></label>
+  <input id="f-map" type="range" min="0" max="100" value="0">
+  <div class="fg-c" role="group" aria-label="Sürücü"><button type="button" class="btn alt" data-m aria-pressed="true">Eski sürücü</button><button type="button" class="btn alt" data-m aria-pressed="false">Boyut denetimiyle</button></div>
+  <dl class="fg-d" aria-live="polite"><div><dt>Penceredeki</dt><dd data-a></dd></div><div><dt>Çekirdek değiştirilebilir mi</dt><dd data-b></dd></div></dl>
+  <figcaption>Ölçekli değil. Pixel'de çekirdek hep aynı fiziksel adreste başlıyor, bu yüzden kimsenin onu araması gerekmiyor.</figcaption>
+</figure>
+<p>Seth Jenkins ve Jann Horn bunu sürücüyü iki saat okuyarak buldu. Jenkins'in bununla çekirdek belleğini okuyup yazması yaklaşık beş satır kod aldı.</p>
+<h2 id="how-long-the-patches-took">Yamalar ne kadar sürdü</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 254" role="img" aria-label="Çubuklar: Samsung yaması 139 gün, Pixel yaması 193 gün, video sürücüsü 71 gün.">
+  <rect width="800" height="254" fill="var(--x-070B2E)"/><text class="s" x="40" y="42" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Ses çözücü, Samsung</text><rect class="bar" x="40" y="54" width="445" height="30" fill="var(--x-54E6FF)"/><text class="m" x="498" y="76" fill="var(--x-E6EBFF)" font-size="18">139 gün</text><text class="s" x="40" y="118" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Ses çözücü, Pixel</text><rect class="bar" x="40" y="130" width="618" height="30" fill="var(--x-FF7A8F)"/><text class="m" x="671" y="152" fill="var(--x-E6EBFF)" font-size="18">193 gün</text><text class="s" x="40" y="194" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Video sürücüsü, Pixel 10</text><rect class="bar" x="40" y="206" width="227" height="30" fill="var(--x-54E6FF)"/><text class="m" x="281" y="228" fill="var(--x-E6EBFF)" font-size="18">71 gün</text>
+  </svg></div>
+  <figcaption>Bildirimden telefonlardaki yamaya kadar geçen gün.</figcaption>
+</figure>
+<ol class="tl"><li><b>26 Haz 2025</b><span>Çözücü hatası Dolby'ye bildirildi</span></li><li><b>15 Eki 2025</b><span>Ayrıntılar yayımlandı</span></li><li><b>5 Oca 2026</b><span>Pixel telefonlara çözücü düzeltmesi geldi</span></li><li><b>Şub 2026</b><span>Pixel 10'da video sürücüsü düzeltildi</span></li></ol>
+<p>Hata 82 gün boyunca herkesçe biliniyordu ve Pixel telefonlar buna açıktı. Sürücüde iş daha hızlı ilerledi. Jenkins, bildirdiği Android sürücü hataları arasında 90 gün içinde yamalanan ilk örneğin bu olduğunu yazıyor.</p>
+<h2 id="write-the-check-once">Denetimi bir kez yaz</h2>
+<p>Linux'ta istenen boyutu gerçek boyutla karşılaştıran hazır bir işlev var. Çıplak çağrı yerine onu kullan, pencere büyüyemez.</p>
+<pre class="term">static int lab_mmap(struct file *f, struct vm_area_struct *vma)
+{
+  <span class="ok">return vm_iomap_memory(vma, REG_START, REG_SIZE);</span>
+}</pre>
+<ul>
+<li>Her <code>mmap</code> işleyicisinde, çağırandan gelen ve hiçbir şeyle karşılaştırılmayan bir boyut ara.</li>
+<li>Uygulamanın sorulmadan çözdüğü şeyleri listele: önizleme, küçük resim, metne çevirme. O listedeki her biçime dışarıdan ulaşılabilir.</li>
+<li>Bir sürücüde hata çıkınca aynı ekibin diğer sürücülerini de oku. Bu hata böyle bulundu.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Şubat 2026 veya sonrası güncellemeyi almış bir Pixel'de iki düzeltme de var. Diğer telefonlarda çözücü için Ocak 2026 yama seviyesi yeterli. Özel risk altındakiler Gelişmiş Koruma'yı açabilir, yeni Pixel'lerde bellek etiketlemeyi de etkinleştiriyor.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Google Project Zero. Bu not için okunanlar: Seth Jenkins'in <a href="https://projectzero.google/2026/05/pixel-10-exploit.html" rel="noopener" target="_blank">Pixel 10 zinciri</a> yazısı ve Natalie Silvanovich'in <a href="https://projectzero.google/2026/01/pixel-0-click-part-3.html" rel="noopener" target="_blank">Pixel 9'dan çıkan dersler</a> yazısı. Çözücünün tarihleri ikincisinde.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Herkese açık araştırma, yeniden anlatım. Araç yok.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/ghostbroker.html" rel="prev"><span>Önceki</span>GhostBroker, telefonu root'layan zararlı</a><a class="n" href="tr/bixby-chain.html" rel="next"><span>Sonraki</span>Bixby, güvenilen üç uygulamadan geçen link</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Hareketi aç</button><button type="button" data-motion="off" hidden>Hareketi kapat</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=492d62f6" defer></script>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>

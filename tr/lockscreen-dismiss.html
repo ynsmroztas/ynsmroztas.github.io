@@ -26,8 +26,8 @@
 <link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/theme.js?v=173cf5ba"></script>
-<link rel="stylesheet" href="assets/css/main.css?v=d223ddbd">
-<link rel="stylesheet" href="assets/css/motion.css?v=39f737d7" media="(prefers-reduced-motion:no-preference)" data-moves>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bir dismiss fazla","description":"CVE-2022-20465 (Pixel kilit ekranı atlatma) üzerine saha notu: iki doğru kod arasındaki yarış, düzeltmeden önce ve sonra adım adım. Araştırma: David Schütz.","inLanguage":"tr","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/lockscreen-dismiss.png"}</script>
 </head>
 <body class="p-note">
@@ -46,7 +46,7 @@
   <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Bir dismiss fazla</h1><p class="big">Bir SIM kart, bir PUK kodu ve kendiliğinden açılan kilitli bir telefon. David Schütz'ün bulduğu 70.000 dolarlık hata, adım adım.</p></div>
   <img class="map big" src="assets/t/carbon/maps/lockscreen-dismiss.png" width="64" height="64" alt="" loading="lazy">
 </header>
-<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-12-31">31 Ara 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Bulan</dt><dd>David Schütz</dd></div><div><dt>Bildirim</dt><dd>Haziran 2022</dd></div><div><dt>Düzeltme</dt><dd>5 Kas 2022</dd></div><div><dt>CVE</dt><dd>CVE-2022-20465</dd></div><div><dt>Etiketler</dt><dd>Android 10-13, keyguard, lock screen</dd></div></dl>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-12-31">31 Ara 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Bulan</dt><dd>David Schütz</dd></div><div><dt>Bildirim</dt><dd>Haziran 2022</dd></div><div><dt>Düzeltme</dt><dd>5 Kas 2022</dd></div><div><dt>CVE</dt><dd>CVE-2022-20465</dd></div><div><dt>Etiketler</dt><dd>Android 10-13, keyguard, kilit ekranı</dd></div></dl>
 <ol class="steps4"><li><h2>Sorun</h2><p>SIM kart sıfırlanınca kilitli bir Pixel açıldı.</p></li><li><h2>Neden</h2><p>dismiss() en üstteki ekranı kapattı, en üstteki ise az önce değişmişti.</p></li><li><h2>Etki</h2><p>Telefonu ve kendi SIM kartını elinde tutan herkese tam erişim.</p></li><li><h2>Sonuç</h2><p>Çağıran artık kastettiği ekranı söylüyor. Kasım 2022'de düzeltildi.</p></li></ol>
 <section class="note-x" data-top>
   <div class="as-l"><h2>Ekranın altında</h2><p class="note-xi">Merceği gezdir veya bir parça seç. Laboratuvar değerleriyle yeniden çizildi.</p>
@@ -125,6 +125,6 @@
 <script src="assets/js/main.js?v=eb86dc38" defer></script>
 <script src="assets/js/fx.js?v=bdd793de" defer></script>
 <script src="assets/js/lens.js?v=3c0ca1b7" defer></script>
-<script src="assets/js/figures.js?v=2ad79423" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
 </body>
 </html>

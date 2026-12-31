@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-page="bixby-chain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Every app trusted the one before it | mitsec</title>
+<meta name="description" content="Field note on the Bixby chain from Pwn2Own Ireland 2025: how one link passed through Samsung Members and Samsung Account to Bixby, and how to close the first door in your own app. Research by Dimitrios Valsamaras and Ken Gannon.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/bixby-chain.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/bixby-chain.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/bixby-chain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Every app trusted the one before it | mitsec">
+<meta property="og:description" content="Field note on the Bixby chain from Pwn2Own Ireland 2025: how one link passed through Samsung Members and Samsung Account to Bixby, and how to close the first door in your own app. Research by Dimitrios Valsamaras and Ken Gannon.">
+<meta property="og:url" content="https://ynsmroztas.github.io/bixby-chain.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/bixby-chain.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Every app trusted the one before it","description":"Field note on the Bixby chain from Pwn2Own Ireland 2025: how one link passed through Samsung Members and Samsung Account to Bixby, and how to close the first door in your own app. Research by Dimitrios Valsamaras and Ken Gannon.","inLanguage":"en","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/bixby-chain.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/bixby-chain.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>Every app trusted the one before it</h1><p class="big">One tapped link went through three preinstalled Samsung apps and ended with control of a Galaxy S25. Work by Dimitrios Valsamaras and Ken Gannon, retold with a model in which you install the patches.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/bixby-chain.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-31">31 Dec 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Found by</dt><dd>Dimitrios Valsamaras and Ken Gannon</dd></div><div><dt>Reported</dt><dd>Oct 2025, at Pwn2Own</dd></div><div><dt>Fixed</dt><dd>Nov and Dec 2025</dd></div><div><dt>CVE</dt><dd>CVE-2025-21079</dd></div><div><dt>Tags</dt><dd>CVE-2025-58486, CVE-2025-58487, Pwn2Own</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>A web page speaks with the voice of a system app.</p></li><li><h2>Cause</h2><p>An address nobody checked, then trust passed on from app to app.</p></li><li><h2>Effect</h2><p>System-level access on a Galaxy S25 after one tap.</p></li><li><h2>Outcome</h2><p>Patches in November and December 2025. Check who wrote a request.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#walk-the-chain">Walk the chain</a></li><li><a href="#the-side-entrance">The side entrance</a></li><li><a href="#what-it-needed">What it needed</a></li><li><a href="#from-contest-to-patch">From contest to patch</a></li><li><a href="#check-your-own-app">Check your own app</a></li><li><a href="#fix">Fix</a></li><li><a href="#credit">Credit</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+<p>A Galaxy phone ships with apps that trust each other. Samsung Members is for help and tips, Samsung Account for the login, Bixby for voice commands. Dimitrios Valsamaras and Ken Gannon found a flaw in the first, two in the second and a way to misuse the third. Chained together, one tapped link was enough to take over a Galaxy S25.</p>
+<p>They showed it at Pwn2Own Ireland in October 2025 and won 50,000 dollars. The talk followed at Black Hat in August 2026.</p>
+<div class="call">Class: a chain of trusted apps, starting with an unchecked address in a WebView. No link, parameter or script from the chain on this page.</div>
+<h2 id="walk-the-chain">Walk the chain</h2>
+<p>Each step up can do more than the one before. Follow the link once, then install one of the patches and try again.</p>
+<figure class="fig" data-fig="relay" data-j="{&quot;s&quot;: [&quot;A page in the browser. It can draw in its own tab and nothing more. The victim taps a link on it.&quot;, &quot;The app opens the address it was handed and does not check it. The outside page now runs inside a trusted app, and from there it can start the next one.&quot;, &quot;The account app is led to an outside page as well. A script flaw there makes the app carry out what the page wants.&quot;, &quot;The account app holds a special permission for Bixby. Its request is accepted, although a stranger wrote it.&quot;, &quot;Bixby drives hidden services inside other apps, called capsules. Used against their purpose, they gave system-level access.&quot;], &quot;x&quot;: {&quot;1&quot;: &quot;Stopped at the first door. The November 2025 version of Samsung Members closes this way in, so the page stays in the browser.&quot;, &quot;2&quot;: &quot;Stopped at the second door. Members is still open, but the December 2025 version of Samsung Account no longer passes the request on.&quot;}, &quot;of&quot;: &quot;Step {0} of {1}&quot;}">
+  <div class="fr"><ol><li style="--k:0"><b>Web page</b></li><li style="--k:1"><b>Samsung Members</b></li><li style="--k:2"><b>Samsung Account</b></li><li style="--k:3"><b>Bixby</b></li><li style="--k:4"><b>System</b></li></ol><i class="fr-p" aria-hidden="true"></i></div>
+  <div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div>
+  <div class="fg-c"><button type="button" class="btn" data-next>Next step</button><button type="button" class="btn alt" data-again>Start again</button></div>
+  <div class="fr-c"><label><input type="checkbox" data-c="1"><span>Samsung Members patch, November 2025</span></label><label><input type="checkbox" data-c="2"><span>Samsung Account patch, December 2025</span></label></div>
+  <figcaption>One closed door is enough. That is why a chain is worth breaking at every link.</figcaption>
+</figure>
+<h2 id="the-side-entrance">The side entrance</h2>
+<p>Bixby does not take orders from any app. Samsung Account may reach one of its entry points, because the two work together. The researchers call it a side entrance. The check asks which app is speaking. It cannot tell who put the words in its mouth.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Diagram: another app is refused by Bixby, Samsung Account passes through a side entrance and reaches the capsules.">
+  <rect width="800" height="330" fill="var(--x-070B2E)"/><rect x="40" y="40" width="220" height="70" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="150" y="82" fill="var(--x-E6EBFF)" font-size="18" font-weight="600" text-anchor="middle">Any other app</text><path d="M260 75H396" stroke="var(--x-A3AFE6)" stroke-width="3"/><path d="M404 30V120" stroke="var(--x-E6EBFF)" stroke-width="10"/><text class="s" x="424" y="70" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Refused</text><text class="s" x="424" y="95" fill="var(--x-A3AFE6)" font-size="17">no permission</text><rect x="40" y="190" width="220" height="70" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="150" y="232" fill="var(--x-E6EBFF)" font-size="18" font-weight="600" text-anchor="middle">Samsung Account</text><path class="flow" d="M260 225H502" stroke="var(--x-FFE45C)" stroke-width="4" fill="none"/><path d="M516 225l-14 -9v18z" fill="var(--x-FFE45C)"/><text class="s" x="382" y="208" fill="var(--x-FFE45C)" font-size="17" text-anchor="middle">side entrance</text><rect x="516" y="150" width="110" height="150" fill="var(--x-25318A)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="571" y="232" fill="var(--x-E6EBFF)" font-size="20" font-weight="700" text-anchor="middle">Bixby</text><path class="flow" d="M626 225L666 173" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="155" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="179" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">capsule</text><path class="flow" d="M626 225L666 223" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="205" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="229" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">capsule</text><path class="flow" d="M626 225L666 273" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="255" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="279" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">capsule</text>
+  </svg></div>
+  <figcaption>The permission belongs to the app. The page inside the app gets to use it.</figcaption>
+</figure>
+<h2 id="what-it-needed">What it needed</h2>
+<ul>
+<li>One tap on a link, for example in an ad or a chat.</li>
+<li>All three apps on the phone. Flagship models ship with them.</li>
+<li>A phone without the updates of late 2025. The team reproduced it on the S25, the S24 and the Flip 7.</li>
+</ul>
+<h2 id="from-contest-to-patch">From contest to patch</h2>
+<ol class="tl"><li><b>Oct 2025</b><span>Shown at Pwn2Own Ireland</span></li><li><b>Nov 2025</b><span>Samsung Members is fixed</span></li><li><b>Dec 2025</b><span>Samsung Account is fixed</span></li><li><b>Aug 2026</b><span>Talk at Black Hat and first detailed writeup</span></li></ol>
+<p>The three numbers are <code>CVE-2025-21079</code> for Members and <code>CVE-2025-58486</code> and <code>CVE-2025-58487</code> for Account.</p>
+<h2 id="check-your-own-app">Check your own app</h2>
+<p>The first door is the one most apps have too. An address arrives from outside and lands in a WebView. Check it before the first load and again on every redirect, and never let a page start other apps.</p>
+<pre class="term">fun trusted(u: Uri) = u.scheme == "https" &amp;&amp; u.host in HOSTS
+
+<span class="ok">if (trusted(target))</span> web.loadUrl(target.toString()) else finish()
+
+override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) =
+  <span class="ok">!trusted(r.url)</span></pre>
+<ul>
+<li>Compare the whole host. A test for “ends with” or “contains” lets lookalikes pass.</li>
+<li>Look for <code>Intent.parseUri</code> behind a WebView. A page must not choose which screen opens.</li>
+<li>If your app holds a permission others lack, ask before each use who wrote the request.</li>
+</ul>
+<h2 id="fix">Fix</h2>
+<p>Install the system update of December 2025 or later, and update Samsung Members, Samsung Account and Bixby in the Galaxy Store. Members is safe from version 5.5.01.3.</p>
+<h2 id="credit">Credit</h2>
+<p>Research by Dimitrios Valsamaras and Ken Gannon. Read for this note: <a href="https://djini.ai/posts/pwn2own-2025-samsung-members-webview-takeover-and-intent-redirection/" rel="noopener" target="_blank">Gannon’s writeup of the first step</a> and the report on the whole chain in <a href="https://www.securityweek.com/how-a-50000-exploit-chain-turned-bixby-against-samsung-phones/" rel="noopener" target="_blank">SecurityWeek</a>.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Public research, retold. No kit.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="pixel-zero-click.html" rel="prev"><span>Previous</span>Pixel 10, root from an audio message</a><a class="n" href="bing-files.html" rel="next"><span>Next</span>Bing for Android, four holes in a row</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Turn motion on</button><button type="button" data-motion="off" hidden>Turn motion off</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>

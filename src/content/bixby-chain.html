@@ -1,0 +1,47 @@
+<h2>Summary</h2>
+<p>A Galaxy phone ships with apps that trust each other. Samsung Members is for help and tips, Samsung Account for the login, Bixby for voice commands. Dimitrios Valsamaras and Ken Gannon found a flaw in the first, two in the second and a way to misuse the third. Chained together, one tapped link was enough to take over a Galaxy S25.</p>
+<p>They showed it at Pwn2Own Ireland in October 2025 and won 50,000 dollars. The talk followed at Black Hat in August 2026.</p>
+<div class="call">Class: a chain of trusted apps, starting with an unchecked address in a WebView. No link, parameter or script from the chain on this page.</div>
+<h2>Walk the chain</h2>
+<p>Each step up can do more than the one before. Follow the link once, then install one of the patches and try again.</p>
+<figure class="fig" data-fig="relay" data-j="{&quot;s&quot;: [&quot;A page in the browser. It can draw in its own tab and nothing more. The victim taps a link on it.&quot;, &quot;The app opens the address it was handed and does not check it. The outside page now runs inside a trusted app, and from there it can start the next one.&quot;, &quot;The account app is led to an outside page as well. A script flaw there makes the app carry out what the page wants.&quot;, &quot;The account app holds a special permission for Bixby. Its request is accepted, although a stranger wrote it.&quot;, &quot;Bixby drives hidden services inside other apps, called capsules. Used against their purpose, they gave system-level access.&quot;], &quot;x&quot;: {&quot;1&quot;: &quot;Stopped at the first door. The November 2025 version of Samsung Members closes this way in, so the page stays in the browser.&quot;, &quot;2&quot;: &quot;Stopped at the second door. Members is still open, but the December 2025 version of Samsung Account no longer passes the request on.&quot;}, &quot;of&quot;: &quot;Step {0} of {1}&quot;}">
+  <div class="fr"><ol><li style="--k:0"><b>Web page</b></li><li style="--k:1"><b>Samsung Members</b></li><li style="--k:2"><b>Samsung Account</b></li><li style="--k:3"><b>Bixby</b></li><li style="--k:4"><b>System</b></li></ol><i class="fr-p" aria-hidden="true"></i></div>
+  <div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div>
+  <div class="fg-c"><button type="button" class="btn" data-next>Next step</button><button type="button" class="btn alt" data-again>Start again</button></div>
+  <div class="fr-c"><label><input type="checkbox" data-c="1"><span>Samsung Members patch, November 2025</span></label><label><input type="checkbox" data-c="2"><span>Samsung Account patch, December 2025</span></label></div>
+  <figcaption>One closed door is enough. That is why a chain is worth breaking at every link.</figcaption>
+</figure>
+<h2>The side entrance</h2>
+<p>Bixby does not take orders from any app. Samsung Account may reach one of its entry points, because the two work together. The researchers call it a side entrance. The check asks which app is speaking. It cannot tell who put the words in its mouth.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Diagram: another app is refused by Bixby, Samsung Account passes through a side entrance and reaches the capsules.">
+  <rect width="800" height="330" fill="#070B2E"/><rect x="40" y="40" width="220" height="70" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="150" y="82" fill="#E6EBFF" font-size="18" font-weight="600" text-anchor="middle">Any other app</text><path d="M260 75H396" stroke="#A3AFE6" stroke-width="3"/><path d="M404 30V120" stroke="#E6EBFF" stroke-width="10"/><text class="s" x="424" y="70" fill="#E6EBFF" font-size="18" font-weight="600">Refused</text><text class="s" x="424" y="95" fill="#A3AFE6" font-size="17">no permission</text><rect x="40" y="190" width="220" height="70" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="150" y="232" fill="#E6EBFF" font-size="18" font-weight="600" text-anchor="middle">Samsung Account</text><path class="flow" d="M260 225H502" stroke="#FFE45C" stroke-width="4" fill="none"/><path d="M516 225l-14 -9v18z" fill="#FFE45C"/><text class="s" x="382" y="208" fill="#FFE45C" font-size="17" text-anchor="middle">side entrance</text><rect x="516" y="150" width="110" height="150" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="571" y="232" fill="#E6EBFF" font-size="20" font-weight="700" text-anchor="middle">Bixby</text><path class="flow" d="M626 225L666 173" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="155" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="179" fill="#E6EBFF" font-size="16" text-anchor="middle">capsule</text><path class="flow" d="M626 225L666 223" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="205" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="229" fill="#E6EBFF" font-size="16" text-anchor="middle">capsule</text><path class="flow" d="M626 225L666 273" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="255" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="279" fill="#E6EBFF" font-size="16" text-anchor="middle">capsule</text>
+  </svg></div>
+  <figcaption>The permission belongs to the app. The page inside the app gets to use it.</figcaption>
+</figure>
+<h2>What it needed</h2>
+<ul>
+<li>One tap on a link, for example in an ad or a chat.</li>
+<li>All three apps on the phone. Flagship models ship with them.</li>
+<li>A phone without the updates of late 2025. The team reproduced it on the S25, the S24 and the Flip 7.</li>
+</ul>
+<h2>From contest to patch</h2>
+<ol class="tl"><li><b>Oct 2025</b><span>Shown at Pwn2Own Ireland</span></li><li><b>Nov 2025</b><span>Samsung Members is fixed</span></li><li><b>Dec 2025</b><span>Samsung Account is fixed</span></li><li><b>Aug 2026</b><span>Talk at Black Hat and first detailed writeup</span></li></ol>
+<p>The three numbers are <code>CVE-2025-21079</code> for Members and <code>CVE-2025-58486</code> and <code>CVE-2025-58487</code> for Account.</p>
+<h2>Check your own app</h2>
+<p>The first door is the one most apps have too. An address arrives from outside and lands in a WebView. Check it before the first load and again on every redirect, and never let a page start other apps.</p>
+<pre class="term">fun trusted(u: Uri) = u.scheme == "https" &amp;&amp; u.host in HOSTS
+
+<span class="ok">if (trusted(target))</span> web.loadUrl(target.toString()) else finish()
+
+override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) =
+  <span class="ok">!trusted(r.url)</span></pre>
+<ul>
+<li>Compare the whole host. A test for “ends with” or “contains” lets lookalikes pass.</li>
+<li>Look for <code>Intent.parseUri</code> behind a WebView. A page must not choose which screen opens.</li>
+<li>If your app holds a permission others lack, ask before each use who wrote the request.</li>
+</ul>
+<h2>Fix</h2>
+<p>Install the system update of December 2025 or later, and update Samsung Members, Samsung Account and Bixby in the Galaxy Store. Members is safe from version 5.5.01.3.</p>
+<h2>Credit</h2>
+<p>Research by Dimitrios Valsamaras and Ken Gannon. Read for this note: <a href="https://djini.ai/posts/pwn2own-2025-samsung-members-webview-takeover-and-intent-redirection/" rel="noopener" target="_blank">Gannon’s writeup of the first step</a> and the report on the whole chain in <a href="https://www.securityweek.com/how-a-50000-exploit-chain-turned-bixby-against-samsung-phones/" rel="noopener" target="_blank">SecurityWeek</a>.</p>

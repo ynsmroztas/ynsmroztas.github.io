@@ -1,0 +1,47 @@
+<h2 id="summary">Özet</h2>
+<p>Galaxy telefonlar birbirine güvenen uygulamalarla gelir. Samsung Members yardım ve ipuçları, Samsung Account giriş, Bixby sesli komutlar içindir. Dimitrios Valsamaras ve Ken Gannon ilkinde bir, ikincisinde iki açık, üçüncüsünde de kötüye kullanım yolu buldu. Zincirlenince, dokunulan tek bir link Galaxy S25'i ele geçirmeye yetti.</p>
+<p>Bunu Ekim 2025'te Pwn2Own Ireland'da gösterip 50.000 dolar kazandılar. Sunumu Ağustos 2026'da Black Hat'te yaptılar.</p>
+<div class="call">Tür: birbirine güvenen uygulamalardan oluşan bir zincir. WebView'da denetlenmeyen bir adresle başlıyor. Bu sayfada zincire ait link, parametre veya betik yok.</div>
+<h2 id="walk-the-chain">Zinciri yürü</h2>
+<p>Her basamak bir öncekinden fazlasını yapabiliyor. Önce linki bir kez izle, sonra yamalardan birini kurup yeniden dene.</p>
+<figure class="fig" data-fig="relay" data-j="{&quot;s&quot;: [&quot;Tarayıcıdaki bir sayfa. Yalnızca kendi sekmesine çizebiliyor. Kurban üzerindeki bir linke dokunuyor.&quot;, &quot;Uygulama kendisine verilen adresi denetlemeden açıyor. Yabancı sayfa artık güvenilen bir uygulamanın içinde ve buradan sıradakini başlatabiliyor.&quot;, &quot;Hesap uygulaması da yabancı bir sayfaya yönlendiriliyor. Oradaki betik açığı, uygulamaya sayfanın istediğini yaptırıyor.&quot;, &quot;Hesap uygulamasının Bixby için özel bir izni var. İsteği bir yabancı yazmış olsa da kabul ediliyor.&quot;, &quot;Bixby, diğer uygulamaların içindeki kapsül denen gizli servisleri yönetiyor. Amacı dışında kullanılınca sistem düzeyinde erişim verdiler.&quot;], &quot;x&quot;: {&quot;1&quot;: &quot;İlk kapıda durdu. Samsung Members'ın Kasım 2025 sürümü bu girişi kapatıyor, sayfa tarayıcıda kalıyor.&quot;, &quot;2&quot;: &quot;İkinci kapıda durdu. Members hâlâ açık, ama Samsung Account'un Aralık 2025 sürümü isteği artık iletmiyor.&quot;}, &quot;of&quot;: &quot;Adım {0} / {1}&quot;}">
+  <div class="fr"><ol><li style="--k:0"><b>Web sayfası</b></li><li style="--k:1"><b>Samsung Members</b></li><li style="--k:2"><b>Samsung Account</b></li><li style="--k:3"><b>Bixby</b></li><li style="--k:4"><b>Sistem</b></li></ol><i class="fr-p" aria-hidden="true"></i></div>
+  <div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div>
+  <div class="fg-c"><button type="button" class="btn" data-next>Sonraki adım</button><button type="button" class="btn alt" data-again>Baştan başla</button></div>
+  <div class="fr-c"><label><input type="checkbox" data-c="1"><span>Samsung Members yaması, Kasım 2025</span></label><label><input type="checkbox" data-c="2"><span>Samsung Account yaması, Aralık 2025</span></label></div>
+  <figcaption>Tek bir kapalı kapı yetiyor. Bir zinciri her halkasından kırmaya bu yüzden değer.</figcaption>
+</figure>
+<h2 id="the-side-entrance">Yan giriş</h2>
+<p>Bixby her uygulamadan emir almıyor. Samsung Account ise birlikte çalıştıkları için giriş noktalarından birine ulaşabiliyor. Araştırmacılar buna yan giriş diyor. Denetim hangi uygulamanın konuştuğunu soruyor. O sözleri ona kimin söylettiğini bilemiyor.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Şema: Bixby başka bir uygulamayı reddediyor, Samsung Account yan girişten geçip kapsüllere ulaşıyor.">
+  <rect width="800" height="330" fill="#070B2E"/><rect x="40" y="40" width="220" height="70" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="150" y="82" fill="#E6EBFF" font-size="18" font-weight="600" text-anchor="middle">Başka bir uygulama</text><path d="M260 75H396" stroke="#A3AFE6" stroke-width="3"/><path d="M404 30V120" stroke="#E6EBFF" stroke-width="10"/><text class="s" x="424" y="70" fill="#E6EBFF" font-size="18" font-weight="600">Reddedildi</text><text class="s" x="424" y="95" fill="#A3AFE6" font-size="17">izni yok</text><rect x="40" y="190" width="220" height="70" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="150" y="232" fill="#E6EBFF" font-size="18" font-weight="600" text-anchor="middle">Samsung Account</text><path class="flow" d="M260 225H502" stroke="#FFE45C" stroke-width="4" fill="none"/><path d="M516 225l-14 -9v18z" fill="#FFE45C"/><text class="s" x="382" y="208" fill="#FFE45C" font-size="17" text-anchor="middle">yan giriş</text><rect x="516" y="150" width="110" height="150" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="571" y="232" fill="#E6EBFF" font-size="20" font-weight="700" text-anchor="middle">Bixby</text><path class="flow" d="M626 225L666 173" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="155" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="179" fill="#E6EBFF" font-size="16" text-anchor="middle">kapsül</text><path class="flow" d="M626 225L666 223" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="205" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="229" fill="#E6EBFF" font-size="16" text-anchor="middle">kapsül</text><path class="flow" d="M626 225L666 273" stroke="#FFE45C" stroke-width="3" fill="none"/><rect x="666" y="255" width="104" height="36" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="718" y="279" fill="#E6EBFF" font-size="16" text-anchor="middle">kapsül</text>
+  </svg></div>
+  <figcaption>İzin uygulamaya ait. Uygulamanın içindeki sayfa da onu kullanıyor.</figcaption>
+</figure>
+<h2 id="what-it-needed">Ne gerekiyordu</h2>
+<ul>
+<li>Örneğin bir reklamda veya sohbette, bir linke tek dokunuş.</li>
+<li>Üç uygulamanın da telefonda olması. Üst modellerde hazır geliyorlar.</li>
+<li>2025 sonundaki güncellemeleri almamış bir telefon. Ekip bunu S25, S24 ve Flip 7'de tekrarladı.</li>
+</ul>
+<h2 id="from-contest-to-patch">Yarışmadan yamaya</h2>
+<ol class="tl"><li><b>Eki 2025</b><span>Pwn2Own Ireland'da gösterildi</span></li><li><b>Kas 2025</b><span>Samsung Members düzeltildi</span></li><li><b>Ara 2025</b><span>Samsung Account düzeltildi</span></li><li><b>Ağu 2026</b><span>Black Hat sunumu ve ilk ayrıntılı yazı</span></li></ol>
+<p>Üç numara şöyle: Members için <code>CVE-2025-21079</code>, Account için <code>CVE-2025-58486</code> ve <code>CVE-2025-58487</code>.</p>
+<h2 id="check-your-own-app">Kendi uygulamanı denetle</h2>
+<p>İlk kapı çoğu uygulamada da var. Dışarıdan bir adres geliyor ve WebView'a iniyor. Onu ilk yüklemeden önce ve her yönlendirmede yeniden denetle, bir sayfanın başka uygulama başlatmasına asla izin verme.</p>
+<pre class="term">fun trusted(u: Uri) = u.scheme == "https" &amp;&amp; u.host in HOSTS
+
+<span class="ok">if (trusted(target))</span> web.loadUrl(target.toString()) else finish()
+
+override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) =
+  <span class="ok">!trusted(r.url)</span></pre>
+<ul>
+<li>Alan adının tamamını karşılaştır. “Şununla bitiyor” veya “içeriyor” denetimi benzerlerini geçirir.</li>
+<li>WebView arkasında <code>Intent.parseUri</code> ara. Hangi ekranın açılacağını sayfa seçmemeli.</li>
+<li>Uygulamanda başkalarında olmayan bir izin varsa, her kullanımdan önce isteği kimin yazdığını sor.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Aralık 2025 veya sonrası sistem güncellemesini kur, Galaxy Store'dan Samsung Members, Samsung Account ve Bixby'yi güncelle. Members'ta düzeltme 5.5.01.3 sürümüyle geldi.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Dimitrios Valsamaras ve Ken Gannon. Bu not için okunanlar: <a href="https://djini.ai/posts/pwn2own-2025-samsung-members-webview-takeover-and-intent-redirection/" rel="noopener" target="_blank">Gannon'ın ilk adımı anlattığı yazı</a> ve zincirin tamamı için <a href="https://www.securityweek.com/how-a-50000-exploit-chain-turned-bixby-against-samsung-phones/" rel="noopener" target="_blank">SecurityWeek</a> haberi.</p>

@@ -1,0 +1,48 @@
+<h2>Summary</h2>
+<p>Someone sends you an audio message. Your phone decodes it to offer a transcript, before you have opened the chat. A bug in the decoder means that the sender’s code is already running at that moment. A second bug, in a video driver, leads from there to the kernel.</p>
+<p>Google’s Project Zero built this chain for the Pixel 9 and then for the Pixel 10, to find out how much work it takes. Both bugs are fixed.</p>
+<div class="call">Class: memory corruption in an audio decoder, then a missing size check in a driver. No audio file, no addresses and no exploit code on this page.</div>
+<h2>The phone listens first</h2>
+<figure class="fig" data-fig="wave">
+  <div class="fv"><div class="fv-b" aria-hidden="true"><i style="--h:16%"></i><i style="--h:38%"></i><i style="--h:48%"></i><i style="--h:90%"></i><i style="--h:53%"></i><i style="--h:68%"></i><i style="--h:62%"></i><i style="--h:24%"></i><i style="--h:29%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:71%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:43%"></i><i style="--h:16%"></i><i style="--h:36%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:95%"></i><i style="--h:71%"></i><i style="--h:57%"></i><i style="--h:26%"></i><i style="--h:32%"></i><i style="--h:41%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:83%"></i><i style="--h:57%"></i><i style="--h:31%"></i><i style="--h:17%"></i><i style="--h:36%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:22%"></i><i style="--h:29%"></i><i style="--h:53%"></i><i style="--h:50%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:46%"></i><i style="--h:39%"></i><i style="--h:18%"></i><i style="--h:45%"></i><i style="--h:77%"></i></div></div>
+  <dl class="fg-d"><div><dt>Decoded by the phone</dt><dd data-o>0%</dd></div><div><dt>Opened by you</dt><dd>No</dd></div></dl>
+  <div class="fg-c"><button type="button" class="btn" data-again>Send it again</button></div>
+  <figcaption>This is what zero click means. The work happens on arrival.</figcaption>
+</figure>
+<p>The decoder is the Dolby Unified Decoder, which many Android phones use. The bug is <code>CVE-2025-54957</code>. Messages rarely arrive in this format, and the team recommends taking such decoders out of the automatic path.</p>
+<h2>A window that is too large</h2>
+<p>The decoder runs in a confined process. That process may talk to the video chip, and the driver lets it map the chip’s registers into its own memory. The driver took the requested size as given. Pull the slider and see what comes into view.</p>
+<figure class="fig" data-fig="map" data-j="{&quot;a&quot;: [&quot;The registers of the video chip&quot;, &quot;Registers and memory behind them&quot;, &quot;The kernel too&quot;], &quot;b&quot;: [&quot;No&quot;, &quot;Yes, read and write&quot;], &quot;x&quot;: &quot;Nothing, the request is refused&quot;}">
+  <canvas aria-hidden="true"></canvas>
+  <p class="fm-k"><span class="r">Registers</span><span class="m">Mapped</span><span class="k">Kernel</span></p>
+  <label for="f-map">Requested size <output data-o></output></label>
+  <input id="f-map" type="range" min="0" max="100" value="0">
+  <div class="fg-c" role="group" aria-label="Driver"><button type="button" class="btn alt" data-m aria-pressed="true">As shipped</button><button type="button" class="btn alt" data-m aria-pressed="false">With a size check</button></div>
+  <dl class="fg-d" aria-live="polite"><div><dt>In the window</dt><dd data-a></dd></div><div><dt>Kernel can be changed</dt><dd data-b></dd></div></dl>
+  <figcaption>Not to scale. On a Pixel the kernel always starts at the same physical address, so nobody has to search for it.</figcaption>
+</figure>
+<p>Seth Jenkins and Jann Horn found this in two hours of reading the driver. Jenkins needed about five lines of code to read and write kernel memory with it.</p>
+<h2>How long the patches took</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 254" role="img" aria-label="Bars: 139 days to the Samsung patch, 193 to the Pixel patch, 71 for the video driver.">
+  <rect width="800" height="254" fill="#070B2E"/><text class="s" x="40" y="42" fill="#E6EBFF" font-size="18" font-weight="600">Audio decoder, Samsung</text><rect class="bar" x="40" y="54" width="445" height="30" fill="#54E6FF"/><text class="m" x="498" y="76" fill="#E6EBFF" font-size="18">139 days</text><text class="s" x="40" y="118" fill="#E6EBFF" font-size="18" font-weight="600">Audio decoder, Pixel</text><rect class="bar" x="40" y="130" width="618" height="30" fill="#FF7A8F"/><text class="m" x="671" y="152" fill="#E6EBFF" font-size="18">193 days</text><text class="s" x="40" y="194" fill="#E6EBFF" font-size="18" font-weight="600">Video driver, Pixel 10</text><rect class="bar" x="40" y="206" width="227" height="30" fill="#54E6FF"/><text class="m" x="281" y="228" fill="#E6EBFF" font-size="18">71 days</text>
+  </svg></div>
+  <figcaption>Days from the report to a patch on phones.</figcaption>
+</figure>
+<ol class="tl"><li><b>26 Jun 2025</b><span>Decoder bug reported to Dolby</span></li><li><b>15 Oct 2025</b><span>Details are public</span></li><li><b>5 Jan 2026</b><span>Pixel phones get the decoder fix</span></li><li><b>Feb 2026</b><span>Video driver fixed on the Pixel 10</span></li></ol>
+<p>For 82 days the bug was public and Pixel phones were open to it. The driver went faster, and Jenkins calls it the first Android driver bug of his that was patched within 90 days.</p>
+<h2>Write the check once</h2>
+<p>Linux has a helper that compares the requested size with the real one. Use it instead of the bare call, and the window cannot grow.</p>
+<pre class="term">static int lab_mmap(struct file *f, struct vm_area_struct *vma)
+{
+  <span class="ok">return vm_iomap_memory(vma, REG_START, REG_SIZE);</span>
+}</pre>
+<ul>
+<li>In every <code>mmap</code> handler, look for a size that comes from the caller and is compared with nothing.</li>
+<li>List what your app decodes without being asked: previews, thumbnails, transcripts. Every format on that list is reachable from outside.</li>
+<li>After one bug in a driver, read the drivers of the same team. This one was found that way.</li>
+</ul>
+<h2>Fix</h2>
+<p>A Pixel with the update of February 2026 or later has both fixes. On other phones the January 2026 patch level covers the decoder. People at special risk can turn on Advanced Protection, which also switches on memory tagging on newer Pixels.</p>
+<h2>Credit</h2>
+<p>Research by Google Project Zero. Read for this note: <a href="https://projectzero.google/2026/05/pixel-10-exploit.html" rel="noopener" target="_blank">the Pixel 10 chain</a> by Seth Jenkins and <a href="https://projectzero.google/2026/01/pixel-0-click-part-3.html" rel="noopener" target="_blank">the lessons from the Pixel 9</a> by Natalie Silvanovich, which also has the dates of the decoder.</p>

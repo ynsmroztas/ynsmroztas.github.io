@@ -1,0 +1,48 @@
+<h2 id="summary">Özet</h2>
+<p>Biri sana sesli mesaj gönderiyor. Telefonun, metne çevirebilmek için mesajı sen sohbeti açmadan çözüyor. Çözücüdeki bir hata, gönderenin kodunun o anda çalışmaya başlaması demek. Video sürücüsündeki ikinci hata oradan çekirdeğe götürüyor.</p>
+<p>Google'ın Project Zero ekibi bu zinciri önce Pixel 9, sonra Pixel 10 için kurdu. Amaç bunun ne kadar iş gerektirdiğini görmekti. İki hata da düzeltildi.</p>
+<div class="call">Tür: ses çözücüde bellek bozulması, ardından sürücüde eksik boyut denetimi. Bu sayfada ses dosyası, adres veya exploit kodu yok.</div>
+<h2 id="the-phone-listens-first">Önce telefon dinliyor</h2>
+<figure class="fig" data-fig="wave">
+  <div class="fv"><div class="fv-b" aria-hidden="true"><i style="--h:16%"></i><i style="--h:38%"></i><i style="--h:48%"></i><i style="--h:90%"></i><i style="--h:53%"></i><i style="--h:68%"></i><i style="--h:62%"></i><i style="--h:24%"></i><i style="--h:29%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:71%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:43%"></i><i style="--h:16%"></i><i style="--h:36%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:95%"></i><i style="--h:71%"></i><i style="--h:57%"></i><i style="--h:26%"></i><i style="--h:32%"></i><i style="--h:41%"></i><i style="--h:61%"></i><i style="--h:84%"></i><i style="--h:83%"></i><i style="--h:57%"></i><i style="--h:31%"></i><i style="--h:17%"></i><i style="--h:36%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:62%"></i><i style="--h:82%"></i><i style="--h:59%"></i><i style="--h:22%"></i><i style="--h:29%"></i><i style="--h:53%"></i><i style="--h:50%"></i><i style="--h:73%"></i><i style="--h:90%"></i><i style="--h:46%"></i><i style="--h:39%"></i><i style="--h:18%"></i><i style="--h:45%"></i><i style="--h:77%"></i></div></div>
+  <dl class="fg-d"><div><dt>Telefonun çözdüğü</dt><dd data-o>0%</dd></div><div><dt>Senin açtığın</dt><dd>Hayır</dd></div></dl>
+  <div class="fg-c"><button type="button" class="btn" data-again>Yeniden gönder</button></div>
+  <figcaption>Sıfır tık bu demek. İş, mesaj gelince yapılıyor.</figcaption>
+</figure>
+<p>Çözücü, birçok Android telefonun kullandığı Dolby Unified Decoder. Hata <code>CVE-2025-54957</code>. Mesajlar bu biçimde nadiren gelir. Ekip böyle çözücülerin otomatik yoldan çıkarılmasını öneriyor.</p>
+<h2 id="a-window-that-is-too-large">Fazla büyük bir pencere</h2>
+<p>Çözücü kısıtlı bir süreçte çalışıyor. Bu süreç video yongasıyla konuşabiliyor ve sürücü, yonganın yazmaçlarını kendi belleğine eşlemesine izin veriyor. Sürücü istenen boyutu olduğu gibi kabul ediyordu. Kaydırıcıyı çek ve pencereye neyin girdiğine bak.</p>
+<figure class="fig" data-fig="map" data-j="{&quot;a&quot;: [&quot;Video yongasının yazmaçları&quot;, &quot;Yazmaçlar ve arkasındaki bellek&quot;, &quot;Çekirdek de&quot;], &quot;b&quot;: [&quot;Hayır&quot;, &quot;Evet, okuma ve yazma&quot;], &quot;x&quot;: &quot;Hiçbir şey, istek reddediliyor&quot;}">
+  <canvas aria-hidden="true"></canvas>
+  <p class="fm-k"><span class="r">Yazmaçlar</span><span class="m">Eşlenen</span><span class="k">Çekirdek</span></p>
+  <label for="f-map">İstenen boyut <output data-o></output></label>
+  <input id="f-map" type="range" min="0" max="100" value="0">
+  <div class="fg-c" role="group" aria-label="Sürücü"><button type="button" class="btn alt" data-m aria-pressed="true">Eski sürücü</button><button type="button" class="btn alt" data-m aria-pressed="false">Boyut denetimiyle</button></div>
+  <dl class="fg-d" aria-live="polite"><div><dt>Penceredeki</dt><dd data-a></dd></div><div><dt>Çekirdek değiştirilebilir mi</dt><dd data-b></dd></div></dl>
+  <figcaption>Ölçekli değil. Pixel'de çekirdek hep aynı fiziksel adreste başlıyor, bu yüzden kimsenin onu araması gerekmiyor.</figcaption>
+</figure>
+<p>Seth Jenkins ve Jann Horn bunu sürücüyü iki saat okuyarak buldu. Jenkins'in bununla çekirdek belleğini okuyup yazması yaklaşık beş satır kod aldı.</p>
+<h2 id="how-long-the-patches-took">Yamalar ne kadar sürdü</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 254" role="img" aria-label="Çubuklar: Samsung yaması 139 gün, Pixel yaması 193 gün, video sürücüsü 71 gün.">
+  <rect width="800" height="254" fill="#070B2E"/><text class="s" x="40" y="42" fill="#E6EBFF" font-size="18" font-weight="600">Ses çözücü, Samsung</text><rect class="bar" x="40" y="54" width="445" height="30" fill="#54E6FF"/><text class="m" x="498" y="76" fill="#E6EBFF" font-size="18">139 gün</text><text class="s" x="40" y="118" fill="#E6EBFF" font-size="18" font-weight="600">Ses çözücü, Pixel</text><rect class="bar" x="40" y="130" width="618" height="30" fill="#FF7A8F"/><text class="m" x="671" y="152" fill="#E6EBFF" font-size="18">193 gün</text><text class="s" x="40" y="194" fill="#E6EBFF" font-size="18" font-weight="600">Video sürücüsü, Pixel 10</text><rect class="bar" x="40" y="206" width="227" height="30" fill="#54E6FF"/><text class="m" x="281" y="228" fill="#E6EBFF" font-size="18">71 gün</text>
+  </svg></div>
+  <figcaption>Bildirimden telefonlardaki yamaya kadar geçen gün.</figcaption>
+</figure>
+<ol class="tl"><li><b>26 Haz 2025</b><span>Çözücü hatası Dolby'ye bildirildi</span></li><li><b>15 Eki 2025</b><span>Ayrıntılar yayımlandı</span></li><li><b>5 Oca 2026</b><span>Pixel telefonlara çözücü düzeltmesi geldi</span></li><li><b>Şub 2026</b><span>Pixel 10'da video sürücüsü düzeltildi</span></li></ol>
+<p>Hata 82 gün boyunca herkesçe biliniyordu ve Pixel telefonlar buna açıktı. Sürücüde iş daha hızlı ilerledi. Jenkins, bildirdiği Android sürücü hataları arasında 90 gün içinde yamalanan ilk örneğin bu olduğunu yazıyor.</p>
+<h2 id="write-the-check-once">Denetimi bir kez yaz</h2>
+<p>Linux'ta istenen boyutu gerçek boyutla karşılaştıran hazır bir işlev var. Çıplak çağrı yerine onu kullan, pencere büyüyemez.</p>
+<pre class="term">static int lab_mmap(struct file *f, struct vm_area_struct *vma)
+{
+  <span class="ok">return vm_iomap_memory(vma, REG_START, REG_SIZE);</span>
+}</pre>
+<ul>
+<li>Her <code>mmap</code> işleyicisinde, çağırandan gelen ve hiçbir şeyle karşılaştırılmayan bir boyut ara.</li>
+<li>Uygulamanın sorulmadan çözdüğü şeyleri listele: önizleme, küçük resim, metne çevirme. O listedeki her biçime dışarıdan ulaşılabilir.</li>
+<li>Bir sürücüde hata çıkınca aynı ekibin diğer sürücülerini de oku. Bu hata böyle bulundu.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Şubat 2026 veya sonrası güncellemeyi almış bir Pixel'de iki düzeltme de var. Diğer telefonlarda çözücü için Ocak 2026 yama seviyesi yeterli. Özel risk altındakiler Gelişmiş Koruma'yı açabilir, yeni Pixel'lerde bellek etiketlemeyi de etkinleştiriyor.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Google Project Zero. Bu not için okunanlar: Seth Jenkins'in <a href="https://projectzero.google/2026/05/pixel-10-exploit.html" rel="noopener" target="_blank">Pixel 10 zinciri</a> yazısı ve Natalie Silvanovich'in <a href="https://projectzero.google/2026/01/pixel-0-click-part-3.html" rel="noopener" target="_blank">Pixel 9'dan çıkan dersler</a> yazısı. Çözücünün tarihleri ikincisinde.</p>

@@ -1,0 +1,45 @@
+<h2 id="summary">Özet</h2>
+<p>Bing for Android'de dört zayıflık vardı. Hiçbiri tek başına ciddi görünmüyordu. Birlikte, bir linke tek dokunuş, uygulamanın Microsoft hesabı girişini sakladığı dosyaları okumaya yetiyordu.</p>
+<p>Zerodroid Labs'tan Mohamed Sadek zinciri Microsoft'a bildirdi. İlk yama tutmadı. İkincisi tuttu ve okumaya değer olan, ikisi arasındaki fark.</p>
+<div class="call">Tür: WebView üzerinden dosya erişimi. Bu sayfada zincire ait link, köprü çağrısı veya sayfa yok.</div>
+<h2 id="four-walls-one-line">Dört duvar, tek çizgi</h2>
+<p>Her zayıflık bir duvardaki delik. Yol yalnızca dört delik aynı hizadayken açık. Bir sürüm seç ve hâlâ neyin geçtiğine bak.</p>
+<figure class="fig" data-fig="walls" data-j="{&quot;v&quot;: [{&quot;n&quot;: &quot;32.8&quot;, &quot;w&quot;: [1, 1, 1, 1], &quot;t&quot;: &quot;Dört delik de açık. Yabancı sayfa bir dosya kaydediyor, onu yerel sayfa olarak yeniden açıyor ve girişi okuyor.&quot;, &quot;r&quot;: &quot;Giriş okunabiliyor&quot;}, {&quot;n&quot;: &quot;33.0&quot;, &quot;w&quot;: [1, 0, 2, 1], &quot;t&quot;: &quot;Dosya artık kaydedilemiyor, dosyaya giden linkler reddediliyor. Farklı türde bir link yine de üçüncü adıma ulaşıyordu. Başka yol bulunamadığı için dosya testte telefona kabloyla kondu.&quot;, &quot;r&quot;: &quot;Dolaylı yoldan okunabiliyor&quot;}, {&quot;n&quot;: &quot;33.3&quot;, &quot;w&quot;: [1, 0, 2, 0], &quot;t&quot;: &quot;Dosyadan açılan bir sayfa artık başka dosyaları okuyamıyor. Oraya nasıl geldiğinin önemi kalmadı.&quot;, &quot;r&quot;: &quot;Kapalı&quot;}], &quot;s&quot;: [&quot;kapalı&quot;, &quot;açık&quot;, &quot;kapalı, ama çevresinden yol var&quot;]}">
+  <div class="fg-c" role="group" aria-label="Uygulama sürümü"><button type="button" class="btn alt" data-m aria-pressed="true">Sürüm 32.8</button><button type="button" class="btn alt" data-m aria-pressed="false">Sürüm 33.0</button><button type="button" class="btn alt" data-m aria-pressed="false">Sürüm 33.3</button></div>
+  <canvas aria-hidden="true"></canvas>
+  <ol class="fw-l"><li><b>Link, uygulamanın içinde her adresi açıyor</b><span data-w></span></li><li><b>Her sayfa İndirilenler'e dosya kaydedebiliyor</b><span data-w></span></li><li><b>Link bir dosyayı da gösterebiliyor</b><span data-w></span></li><li><b>Dosyadan açılan sayfa uygulamanın özel dosyalarını okuyabiliyor</b><span data-w></span></li></ol>
+  <div aria-live="polite"><p class="fg-n" data-r></p><p data-t></p></div>
+  <figcaption>Solda yabancı sayfa, sağda saklanan giriş.</figcaption>
+</figure>
+<h2 id="what-lay-in-the-files">Dosyalarda ne vardı</h2>
+<ul>
+<li>Erişim ve yenileme token'ları. Yenileme token'ı, şifre istemeden yeni erişim token'ı alır.</li>
+<li>E-posta adresi, görünen ad ve hesap numaraları.</li>
+<li>Oturum kimlikleri, ayarlar ve arama verileri.</li>
+</ul>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 312" role="img" aria-label="Şema: indirilenler klasörüne kaydedilen bir sayfa, uygulamanın özel klasöründeki dosyaları okuyor.">
+  <rect width="800" height="312" fill="#070B2E"/><rect x="40" y="56" width="270" height="190" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="60" y="90" fill="#E6EBFF" font-size="20" font-weight="700">İndirilenler</text><text class="s" x="60" y="116" fill="#A3AFE6" font-size="17">başkalarına açık</text><rect x="60" y="146" width="190" height="66" fill="#25318A" stroke="#FFE45C" stroke-width="2"/><text class="s" x="80" y="186" fill="#E6EBFF" font-size="18" font-weight="600">kaydedilen sayfa</text><rect x="490" y="56" width="270" height="190" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="510" y="90" fill="#E6EBFF" font-size="20" font-weight="700">Uygulamanın özel klasörü</text><rect x="510" y="112" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="134" fill="#E6EBFF" font-size="17">token'lar</text><rect x="510" y="154" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="176" fill="#E6EBFF" font-size="17">hesap</text><rect x="510" y="196" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="218" fill="#E6EBFF" font-size="17">geçmiş</text><path d="M400 40V262" stroke="#E6EBFF" stroke-width="10" stroke-dasharray="104 14 200"/><path class="flow" d="M252 179H330C380 179 350 151 400 151S440 128 494 128" stroke="#FFE45C" stroke-width="4" fill="none"/><path d="M508 128l-14 -9v18z" fill="#FFE45C"/><text class="s" x="400" y="290" fill="#A3AFE6" font-size="17" text-anchor="middle">sandbox duvarı, tek bir ayar açık kalmış</text>
+  </svg></div>
+  <figcaption>Android bu klasöre başka uygulamaları sokmaz. Sayfanın başka bir uygulama olması gerekmiyordu, Bing'in içinde çalışıyordu.</figcaption>
+</figure>
+<h2 id="why-the-first-patch-did-not-hold">İlk yama neden tutmadı</h2>
+<p>Bildirimde kullanılan kapıları kapattı. Köprüyü kimin çağırabileceğini ve linkin hangi adresi taşıyabileceğini denetledi. Aynı odaya giden bir başka yol bildirimde yoktu. İkinci yama ödülü odadan aldı: yerel bir sayfanın dosya okumasına izin veren iki ayar artık kapalı.</p>
+<p>Rapor yazan herkes için: yolu anlatırken kökü de adıyla yaz. Yalnızca yol anlatılırsa yalnızca yol kapanır.</p>
+<h2 id="check-your-own-app">Kendi uygulamanı denetle</h2>
+<pre class="term"><span class="ok">settings.allowFileAccess = false</span>
+settings.allowFileAccessFromFileURLs = false
+settings.allowUniversalAccessFromFileURLs = false
+
+WebViewCompat.addWebMessageListener(
+  web, "app", <span class="ok">setOf("https://www.example.com")</span>, listener)</pre>
+<ul>
+<li>Kodda bu üç ayarı ara. <code>true</code> değerinin çok iyi bir nedeni olmalı.</li>
+<li><code>addJavascriptInterface</code> ile eklenen köprü, WebView'ın yüklediği her sayfaya açıktır. Yukarıdaki dinleyici yalnızca adını verdiğin sunuculara yanıt verir.</li>
+<li>Yerel içeriği <code>WebViewAssetLoader</code> ile yükle. Dosyalara https adresi verir, dosya erişimi kapalı kalabilir.</li>
+<li>Yamadan sonra son adımı tek başına dene. Hâlâ çalışıyorsa bir sonraki yol da bulunur.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Bing 33.3 veya sonrası. Şirkette yönetilen telefonlardaki sürümü denetle, uygulama iş hesabını da taşıyabiliyor.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Mohamed Sadek. 1 Haziran 2026 tarihli <a href="https://www.zerodroid.io/research/bing-ato" rel="noopener" target="_blank">kendi yazısında</a> anlatıyor. Yazıda sürümler var, bildirim tarihi ve CVE numarası yok.</p>

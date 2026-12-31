@@ -1,0 +1,45 @@
+<h2>Summary</h2>
+<p>Bing for Android had four weaknesses. None of them looked serious alone. Together, one tap on a link was enough to read the files in which the app keeps the login of a Microsoft account.</p>
+<p>Mohamed Sadek of Zerodroid Labs reported the chain to Microsoft. The first patch did not hold. The second one did, and the difference between the two is the reason to read on.</p>
+<div class="call">Class: file access from a WebView. No link, no bridge call and no page from the chain here.</div>
+<h2>Four walls, one line</h2>
+<p>Each weakness is a hole in a wall. The way is open only while all four holes line up. Pick a version and see what still gets through.</p>
+<figure class="fig" data-fig="walls" data-j="{&quot;v&quot;: [{&quot;n&quot;: &quot;32.8&quot;, &quot;w&quot;: [1, 1, 1, 1], &quot;t&quot;: &quot;All four holes are open. An outside page stores a file, opens it again as a local page and reads the login.&quot;, &quot;r&quot;: &quot;Login readable&quot;}, {&quot;n&quot;: &quot;33.0&quot;, &quot;w&quot;: [1, 0, 2, 1], &quot;t&quot;: &quot;The file can no longer be saved, and links to files are refused. A different kind of link still reached the third step. For the test the file was put on the phone by cable, because no other way was found.&quot;, &quot;r&quot;: &quot;Readable by a detour&quot;}, {&quot;n&quot;: &quot;33.3&quot;, &quot;w&quot;: [1, 0, 2, 0], &quot;t&quot;: &quot;A page opened from a file may no longer read other files. It does not matter any more how it got there.&quot;, &quot;r&quot;: &quot;Closed&quot;}], &quot;s&quot;: [&quot;closed&quot;, &quot;open&quot;, &quot;closed, but there is a way around&quot;]}">
+  <div class="fg-c" role="group" aria-label="Version of the app"><button type="button" class="btn alt" data-m aria-pressed="true">Version 32.8</button><button type="button" class="btn alt" data-m aria-pressed="false">Version 33.0</button><button type="button" class="btn alt" data-m aria-pressed="false">Version 33.3</button></div>
+  <canvas aria-hidden="true"></canvas>
+  <ol class="fw-l"><li><b>A link opens any address inside the app</b><span data-w></span></li><li><b>Every page may save a file to Downloads</b><span data-w></span></li><li><b>The link may also point to a file</b><span data-w></span></li><li><b>A page opened from a file may read the app’s private files</b><span data-w></span></li></ol>
+  <div aria-live="polite"><p class="fg-n" data-r></p><p data-t></p></div>
+  <figcaption>On the left the outside page, on the right the stored login.</figcaption>
+</figure>
+<h2>What lay in the files</h2>
+<ul>
+<li>Access and refresh tokens. A refresh token gets new access tokens without a password.</li>
+<li>Email address, display name and account numbers.</li>
+<li>Session identifiers, settings and search data.</li>
+</ul>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 312" role="img" aria-label="Diagram: a page saved in the downloads folder reads files in the private folder of the app.">
+  <rect width="800" height="312" fill="#070B2E"/><rect x="40" y="56" width="270" height="190" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="60" y="90" fill="#E6EBFF" font-size="20" font-weight="700">Downloads</text><text class="s" x="60" y="116" fill="#A3AFE6" font-size="17">open to others</text><rect x="60" y="146" width="190" height="66" fill="#25318A" stroke="#FFE45C" stroke-width="2"/><text class="s" x="80" y="186" fill="#E6EBFF" font-size="18" font-weight="600">saved page</text><rect x="490" y="56" width="270" height="190" fill="#1A2570" stroke="#5A68C9" stroke-width="2"/><text class="s" x="510" y="90" fill="#E6EBFF" font-size="20" font-weight="700">Private folder of the app</text><rect x="510" y="112" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="134" fill="#E6EBFF" font-size="17">tokens</text><rect x="510" y="154" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="176" fill="#E6EBFF" font-size="17">account</text><rect x="510" y="196" width="190" height="32" fill="#25318A" stroke="#5A68C9" stroke-width="2"/><text class="s" x="526" y="218" fill="#E6EBFF" font-size="17">history</text><path d="M400 40V262" stroke="#E6EBFF" stroke-width="10" stroke-dasharray="104 14 200"/><path class="flow" d="M252 179H330C380 179 350 151 400 151S440 128 494 128" stroke="#FFE45C" stroke-width="4" fill="none"/><path d="M508 128l-14 -9v18z" fill="#FFE45C"/><text class="s" x="400" y="290" fill="#A3AFE6" font-size="17" text-anchor="middle">the sandbox wall, with one setting left open</text>
+  </svg></div>
+  <figcaption>Android keeps other apps out of this folder. The page did not need to be another app, it ran inside Bing.</figcaption>
+</figure>
+<h2>Why the first patch did not hold</h2>
+<p>It closed the doors that the report had used. It checked who may call the bridge and which addresses a link may carry. Another route into the same room had not been in the report. The second patch took the prize out of the room: two settings that let a local page read files are now off.</p>
+<p>For anyone who writes reports: name the root as well as the route. If only the route is described, only the route is closed.</p>
+<h2>Check your own app</h2>
+<pre class="term"><span class="ok">settings.allowFileAccess = false</span>
+settings.allowFileAccessFromFileURLs = false
+settings.allowUniversalAccessFromFileURLs = false
+
+WebViewCompat.addWebMessageListener(
+  web, "app", <span class="ok">setOf("https://www.example.com")</span>, listener)</pre>
+<ul>
+<li>Search the code for these three settings. A <code>true</code> needs a very good reason.</li>
+<li>A bridge added with <code>addJavascriptInterface</code> is there for every page the WebView loads. The listener above answers only the hosts you name.</li>
+<li>Load local content with <code>WebViewAssetLoader</code>. It gives files an https address, and file access can stay off.</li>
+<li>After a patch, test the last step on its own. If it still works, the next route will be found.</li>
+</ul>
+<h2>Fix</h2>
+<p>Bing 33.3 or later. In a company, check the version on managed phones, since the app holds the work account too.</p>
+<h2>Credit</h2>
+<p>Research by Mohamed Sadek, who tells it in <a href="https://www.zerodroid.io/research/bing-ato" rel="noopener" target="_blank">his own writeup</a> of 1 June 2026. It gives versions, but no report dates and no CVE number.</p>

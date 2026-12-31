@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr" data-page="bixby-chain">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Her uygulama bir öncekine güvendi | mitsec</title>
+<meta name="description" content="Pwn2Own Ireland 2025'teki Bixby zinciri üzerine saha notu: tek link Samsung Members ve Samsung Account üzerinden Bixby'ye nasıl ulaştı ve kendi uygulamanda ilk kapı nasıl kapanır. Araştırma: Dimitrios Valsamaras ve Ken Gannon.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/bixby-chain.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/bixby-chain.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/bixby-chain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="Her uygulama bir öncekine güvendi | mitsec">
+<meta property="og:description" content="Pwn2Own Ireland 2025'teki Bixby zinciri üzerine saha notu: tek link Samsung Members ve Samsung Account üzerinden Bixby'ye nasıl ulaştı ve kendi uygulamanda ilk kapı nasıl kapanır. Araştırma: Dimitrios Valsamaras ve Ken Gannon.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/bixby-chain.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/bixby-chain.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Her uygulama bir öncekine güvendi","description":"Pwn2Own Ireland 2025'teki Bixby zinciri üzerine saha notu: tek link Samsung Members ve Samsung Account üzerinden Bixby'ye nasıl ulaştı ve kendi uygulamanda ilk kapı nasıl kapanır. Araştırma: Dimitrios Valsamaras ve Ken Gannon.","inLanguage":"tr","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/bixby-chain.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/bixby-chain.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="bixby-chain.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>Her uygulama bir öncekine güvendi</h1><p class="big">Dokunulan tek bir link, hazır kurulu üç Samsung uygulamasından geçip Galaxy S25'in denetimiyle bitti. Dimitrios Valsamaras ve Ken Gannon'ın çalışması, yamaları kendin kurduğun bir modelle anlatılıyor.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/bixby-chain.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-12-31">31 Ara 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Bulan</dt><dd>Dimitrios Valsamaras ve Ken Gannon</dd></div><div><dt>Bildirim</dt><dd>Eki 2025, Pwn2Own'da</dd></div><div><dt>Düzeltme</dt><dd>Kas ve Ara 2025</dd></div><div><dt>CVE</dt><dd>CVE-2025-21079</dd></div><div><dt>Etiketler</dt><dd>CVE-2025-58486, CVE-2025-58487, Pwn2Own</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Bir web sayfası, sistem uygulamasının sesiyle konuşuyor.</p></li><li><h2>Neden</h2><p>Kimsenin denetlemediği bir adres, sonra uygulamadan uygulamaya aktarılan güven.</p></li><li><h2>Etki</h2><p>Tek dokunuşla Galaxy S25'te sistem düzeyinde erişim.</p></li><li><h2>Sonuç</h2><p>Kasım ve Aralık 2025 yamaları. İsteği kimin yazdığını denetle.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/bixby-chain.html#summary">Özet</a></li><li><a href="tr/bixby-chain.html#walk-the-chain">Zinciri yürü</a></li><li><a href="tr/bixby-chain.html#the-side-entrance">Yan giriş</a></li><li><a href="tr/bixby-chain.html#what-it-needed">Ne gerekiyordu</a></li><li><a href="tr/bixby-chain.html#from-contest-to-patch">Yarışmadan yamaya</a></li><li><a href="tr/bixby-chain.html#check-your-own-app">Kendi uygulamanı denetle</a></li><li><a href="tr/bixby-chain.html#fix">Çözüm</a></li><li><a href="tr/bixby-chain.html#credit">Kaynak</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+<p>Galaxy telefonlar birbirine güvenen uygulamalarla gelir. Samsung Members yardım ve ipuçları, Samsung Account giriş, Bixby sesli komutlar içindir. Dimitrios Valsamaras ve Ken Gannon ilkinde bir, ikincisinde iki açık, üçüncüsünde de kötüye kullanım yolu buldu. Zincirlenince, dokunulan tek bir link Galaxy S25'i ele geçirmeye yetti.</p>
+<p>Bunu Ekim 2025'te Pwn2Own Ireland'da gösterip 50.000 dolar kazandılar. Sunumu Ağustos 2026'da Black Hat'te yaptılar.</p>
+<div class="call">Tür: birbirine güvenen uygulamalardan oluşan bir zincir. WebView'da denetlenmeyen bir adresle başlıyor. Bu sayfada zincire ait link, parametre veya betik yok.</div>
+<h2 id="walk-the-chain">Zinciri yürü</h2>
+<p>Her basamak bir öncekinden fazlasını yapabiliyor. Önce linki bir kez izle, sonra yamalardan birini kurup yeniden dene.</p>
+<figure class="fig" data-fig="relay" data-j="{&quot;s&quot;: [&quot;Tarayıcıdaki bir sayfa. Yalnızca kendi sekmesine çizebiliyor. Kurban üzerindeki bir linke dokunuyor.&quot;, &quot;Uygulama kendisine verilen adresi denetlemeden açıyor. Yabancı sayfa artık güvenilen bir uygulamanın içinde ve buradan sıradakini başlatabiliyor.&quot;, &quot;Hesap uygulaması da yabancı bir sayfaya yönlendiriliyor. Oradaki betik açığı, uygulamaya sayfanın istediğini yaptırıyor.&quot;, &quot;Hesap uygulamasının Bixby için özel bir izni var. İsteği bir yabancı yazmış olsa da kabul ediliyor.&quot;, &quot;Bixby, diğer uygulamaların içindeki kapsül denen gizli servisleri yönetiyor. Amacı dışında kullanılınca sistem düzeyinde erişim verdiler.&quot;], &quot;x&quot;: {&quot;1&quot;: &quot;İlk kapıda durdu. Samsung Members'ın Kasım 2025 sürümü bu girişi kapatıyor, sayfa tarayıcıda kalıyor.&quot;, &quot;2&quot;: &quot;İkinci kapıda durdu. Members hâlâ açık, ama Samsung Account'un Aralık 2025 sürümü isteği artık iletmiyor.&quot;}, &quot;of&quot;: &quot;Adım {0} / {1}&quot;}">
+  <div class="fr"><ol><li style="--k:0"><b>Web sayfası</b></li><li style="--k:1"><b>Samsung Members</b></li><li style="--k:2"><b>Samsung Account</b></li><li style="--k:3"><b>Bixby</b></li><li style="--k:4"><b>Sistem</b></li></ol><i class="fr-p" aria-hidden="true"></i></div>
+  <div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div>
+  <div class="fg-c"><button type="button" class="btn" data-next>Sonraki adım</button><button type="button" class="btn alt" data-again>Baştan başla</button></div>
+  <div class="fr-c"><label><input type="checkbox" data-c="1"><span>Samsung Members yaması, Kasım 2025</span></label><label><input type="checkbox" data-c="2"><span>Samsung Account yaması, Aralık 2025</span></label></div>
+  <figcaption>Tek bir kapalı kapı yetiyor. Bir zinciri her halkasından kırmaya bu yüzden değer.</figcaption>
+</figure>
+<h2 id="the-side-entrance">Yan giriş</h2>
+<p>Bixby her uygulamadan emir almıyor. Samsung Account ise birlikte çalıştıkları için giriş noktalarından birine ulaşabiliyor. Araştırmacılar buna yan giriş diyor. Denetim hangi uygulamanın konuştuğunu soruyor. O sözleri ona kimin söylettiğini bilemiyor.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Şema: Bixby başka bir uygulamayı reddediyor, Samsung Account yan girişten geçip kapsüllere ulaşıyor.">
+  <rect width="800" height="330" fill="var(--x-070B2E)"/><rect x="40" y="40" width="220" height="70" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="150" y="82" fill="var(--x-E6EBFF)" font-size="18" font-weight="600" text-anchor="middle">Başka bir uygulama</text><path d="M260 75H396" stroke="var(--x-A3AFE6)" stroke-width="3"/><path d="M404 30V120" stroke="var(--x-E6EBFF)" stroke-width="10"/><text class="s" x="424" y="70" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Reddedildi</text><text class="s" x="424" y="95" fill="var(--x-A3AFE6)" font-size="17">izni yok</text><rect x="40" y="190" width="220" height="70" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="150" y="232" fill="var(--x-E6EBFF)" font-size="18" font-weight="600" text-anchor="middle">Samsung Account</text><path class="flow" d="M260 225H502" stroke="var(--x-FFE45C)" stroke-width="4" fill="none"/><path d="M516 225l-14 -9v18z" fill="var(--x-FFE45C)"/><text class="s" x="382" y="208" fill="var(--x-FFE45C)" font-size="17" text-anchor="middle">yan giriş</text><rect x="516" y="150" width="110" height="150" fill="var(--x-25318A)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="571" y="232" fill="var(--x-E6EBFF)" font-size="20" font-weight="700" text-anchor="middle">Bixby</text><path class="flow" d="M626 225L666 173" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="155" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="179" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">kapsül</text><path class="flow" d="M626 225L666 223" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="205" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="229" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">kapsül</text><path class="flow" d="M626 225L666 273" stroke="var(--x-FFE45C)" stroke-width="3" fill="none"/><rect x="666" y="255" width="104" height="36" fill="var(--x-1A2570)" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="718" y="279" fill="var(--x-E6EBFF)" font-size="16" text-anchor="middle">kapsül</text>
+  </svg></div>
+  <figcaption>İzin uygulamaya ait. Uygulamanın içindeki sayfa da onu kullanıyor.</figcaption>
+</figure>
+<h2 id="what-it-needed">Ne gerekiyordu</h2>
+<ul>
+<li>Örneğin bir reklamda veya sohbette, bir linke tek dokunuş.</li>
+<li>Üç uygulamanın da telefonda olması. Üst modellerde hazır geliyorlar.</li>
+<li>2025 sonundaki güncellemeleri almamış bir telefon. Ekip bunu S25, S24 ve Flip 7'de tekrarladı.</li>
+</ul>
+<h2 id="from-contest-to-patch">Yarışmadan yamaya</h2>
+<ol class="tl"><li><b>Eki 2025</b><span>Pwn2Own Ireland'da gösterildi</span></li><li><b>Kas 2025</b><span>Samsung Members düzeltildi</span></li><li><b>Ara 2025</b><span>Samsung Account düzeltildi</span></li><li><b>Ağu 2026</b><span>Black Hat sunumu ve ilk ayrıntılı yazı</span></li></ol>
+<p>Üç numara şöyle: Members için <code>CVE-2025-21079</code>, Account için <code>CVE-2025-58486</code> ve <code>CVE-2025-58487</code>.</p>
+<h2 id="check-your-own-app">Kendi uygulamanı denetle</h2>
+<p>İlk kapı çoğu uygulamada da var. Dışarıdan bir adres geliyor ve WebView'a iniyor. Onu ilk yüklemeden önce ve her yönlendirmede yeniden denetle, bir sayfanın başka uygulama başlatmasına asla izin verme.</p>
+<pre class="term">fun trusted(u: Uri) = u.scheme == "https" &amp;&amp; u.host in HOSTS
+
+<span class="ok">if (trusted(target))</span> web.loadUrl(target.toString()) else finish()
+
+override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) =
+  <span class="ok">!trusted(r.url)</span></pre>
+<ul>
+<li>Alan adının tamamını karşılaştır. “Şununla bitiyor” veya “içeriyor” denetimi benzerlerini geçirir.</li>
+<li>WebView arkasında <code>Intent.parseUri</code> ara. Hangi ekranın açılacağını sayfa seçmemeli.</li>
+<li>Uygulamanda başkalarında olmayan bir izin varsa, her kullanımdan önce isteği kimin yazdığını sor.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Aralık 2025 veya sonrası sistem güncellemesini kur, Galaxy Store'dan Samsung Members, Samsung Account ve Bixby'yi güncelle. Members'ta düzeltme 5.5.01.3 sürümüyle geldi.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Dimitrios Valsamaras ve Ken Gannon. Bu not için okunanlar: <a href="https://djini.ai/posts/pwn2own-2025-samsung-members-webview-takeover-and-intent-redirection/" rel="noopener" target="_blank">Gannon'ın ilk adımı anlattığı yazı</a> ve zincirin tamamı için <a href="https://www.securityweek.com/how-a-50000-exploit-chain-turned-bixby-against-samsung-phones/" rel="noopener" target="_blank">SecurityWeek</a> haberi.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Herkese açık araştırma, yeniden anlatım. Araç yok.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><a href="tr/pixel-zero-click.html" rel="prev"><span>Önceki</span>Pixel 10, sesli mesajdan root'a</a><a class="n" href="tr/bing-files.html" rel="next"><span>Sonraki</span>Bing for Android, sıraya giren dört delik</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Hareketi aç</button><button type="button" data-motion="off" hidden>Hareketi kapat</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=492d62f6" defer></script>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>

@@ -25,8 +25,8 @@
 <link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/theme.js?v=173cf5ba"></script>
-<link rel="stylesheet" href="assets/css/main.css?v=d223ddbd">
-<link rel="stylesheet" href="assets/css/motion.css?v=39f737d7" media="(prefers-reduced-motion:no-preference)" data-moves>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
 </head>
 <body class="p-writeups">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,9 +42,33 @@
 <section class="sec list" data-list>
   <div class="tools-bar">
     <input type="search" placeholder="Filter by CVE, class or keyword" aria-label="Filter writeups" data-q autocomplete="off">
-    <div class="chips" role="group" aria-label="Surface"><button type="button" aria-pressed="true" data-f="">All <i>28</i></button><button type="button" aria-pressed="false" data-f="mobile">Mobile <i>20</i></button><button type="button" aria-pressed="false" data-f="platform">Platform <i>6</i></button><button type="button" aria-pressed="false" data-f="web">Web <i>1</i></button><button type="button" aria-pressed="false" data-f="fintech">Fintech <i>1</i></button></div>
+    <div class="chips" role="group" aria-label="Surface"><button type="button" aria-pressed="true" data-f="">All <i>32</i></button><button type="button" aria-pressed="false" data-f="mobile">Mobile <i>24</i></button><button type="button" aria-pressed="false" data-f="platform">Platform <i>6</i></button><button type="button" aria-pressed="false" data-f="web">Web <i>1</i></button><button type="button" aria-pressed="false" data-f="fintech">Fintech <i>1</i></button></div>
   </div>
-  <div class="rows"><a class="row" href="sms-negative-length.html" data-surface="mobile" data-text="sms of death, a length gone negative denial of service a length in a hidden message flips its sign and takes the phone process down. found by mark blaszczyk. cve-2026-58882 android 14-17 telephony integer cast sms of death, eksiye dönen uzunluk gizli bir mesajdaki uzunluk işaret değiştiriyor ve telefon sürecini çökertiyor. bulan: mark blaszczyk.">
+  <div class="rows"><a class="row" href="ghostbroker.html" data-surface="mobile" data-text="ghostbroker, malware that roots the phone malware a fake investment app uses two known kernel flaws and switches its own permissions on. found by eset. cve-2026-43499 cve-2026-43284 linux kernel accessibility ghostbroker, telefonu root'layan zararlı sahte bir yatırım uygulaması bilinen iki çekirdek açığını kullanıp izinlerini kendisi açıyor. bulan: eset.">
+  <img class="map " src="assets/t/carbon/maps/ghostbroker.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">GhostBroker, malware that roots the phone</span>
+  <span class="row-b">A fake investment app uses two known kernel flaws and switches its own permissions on. Found by ESET.</span>
+  <span class="row-m"><b>CVE-2026-43499</b><span>Mobile</span></span>
+</a>
+<a class="row" href="pixel-zero-click.html" data-surface="mobile" data-text="pixel 10, root from an audio message zero click the phone decodes a message before anyone opens it, and a video driver opens the kernel. built by google project zero. cve-2025-54957 pixel 9 pixel 10 kernel driver pixel 10, sesli mesajdan root'a telefon mesajı kimse açmadan çözüyor, bir video sürücüsü de çekirdeği açıyor. kuran: google project zero.">
+  <img class="map " src="assets/t/carbon/maps/pixel-zero-click.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Pixel 10, root from an audio message</span>
+  <span class="row-b">The phone decodes a message before anyone opens it, and a video driver opens the kernel. Built by Google Project Zero.</span>
+  <span class="row-m"><b>CVE-2025-54957</b><span>Mobile</span></span>
+</a>
+<a class="row" href="bixby-chain.html" data-surface="mobile" data-text="bixby, one link through three trusted apps webview a tapped link passes through samsung members and samsung account and ends at bixby. found by dimitrios valsamaras and ken gannon. cve-2025-21079 cve-2025-58486 cve-2025-58487 pwn2own bixby, güvenilen üç uygulamadan geçen link dokunulan link samsung members ve samsung account'tan geçip bixby'ye ulaşıyor. bulan: dimitrios valsamaras ve ken gannon.">
+  <img class="map " src="assets/t/carbon/maps/bixby-chain.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Bixby, one link through three trusted apps</span>
+  <span class="row-b">A tapped link passes through Samsung Members and Samsung Account and ends at Bixby. Found by Dimitrios Valsamaras and Ken Gannon.</span>
+  <span class="row-m"><b>CVE-2025-21079</b><span>Mobile</span></span>
+</a>
+<a class="row" href="bing-files.html" data-surface="mobile" data-text="bing for android, four holes in a row file access four small weaknesses line up and a link reads the stored login. the first patch did not hold. found by mohamed sadek. webview file:// patch bypass bing for android, sıraya giren dört delik dört küçük zayıflık hizalanıyor ve bir link saklanan girişi okuyor. i̇lk yama tutmadı. bulan: mohamed sadek.">
+  <img class="map " src="assets/t/carbon/maps/bing-files.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Bing for Android, four holes in a row</span>
+  <span class="row-b">Four small weaknesses line up and a link reads the stored login. The first patch did not hold. Found by Mohamed Sadek.</span>
+  <span class="row-m"><span>file access</span><span>Mobile</span></span>
+</a>
+<a class="row" href="sms-negative-length.html" data-surface="mobile" data-text="sms of death, a length gone negative denial of service a length in a hidden message flips its sign and takes the phone process down. found by mark blaszczyk. cve-2026-58882 android 14-17 telephony integer cast sms of death, eksiye dönen uzunluk gizli bir mesajdaki uzunluk işaret değiştiriyor ve telefon sürecini çökertiyor. bulan: mark blaszczyk.">
   <img class="map " src="assets/t/carbon/maps/sms-negative-length.png" width="64" height="64" alt="" loading="lazy">
   <span class="row-t">SMS of Death, a length gone negative<em>with lens</em></span>
   <span class="row-b">A length in a hidden message flips its sign and takes the phone process down. Found by Mark Blaszczyk.</span>

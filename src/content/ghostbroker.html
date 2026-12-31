@@ -1,0 +1,43 @@
+<h2>Summary</h2>
+<p>Most Android fraud apps need your help. They ask for accessibility access and explain at length why you should allow it. GhostBroker does not ask. It attacks the kernel, becomes root for a while and switches everything on by itself.</p>
+<p>Lukas Stefanko and Lukáš Kolaja of ESET described it on 17 December 2026. They had not seen the GhostLock flaw used by Android malware before.</p>
+<div class="call">Class: malware that uses two known kernel flaws. No sample, no server name and no exploit on this page.</div>
+<h2>The bait</h2>
+<p>According to ESET the victims were approached one by one and invited to an investment platform. Later their money was frozen. The platform spoke of hackers, said its website would close and offered an app as the way to get the money back. The app came from the website, never from Google Play.</p>
+<h2>What the phone does by itself</h2>
+<p>Go through the stages. Then switch to a phone with the November 2026 patch level.</p>
+<figure class="fig" data-fig="ghost" data-j="{&quot;n&quot;: [&quot;Installed&quot;, &quot;Root&quot;, &quot;Switches&quot;, &quot;Remote hand&quot;, &quot;Restart&quot;], &quot;s&quot;: [[&quot;The app shows balances and a frozen withdrawal. It looks like any other trading app.&quot;, &quot;The app shows balances and a frozen withdrawal. It looks like any other trading app.&quot;], [&quot;It looks for the profile that fits this phone. The file holds 133 of them. A kernel flaw then gives it root, without a question on the screen.&quot;, &quot;Both kernel flaws are closed. No root. What it wants from here on it would have to ask you for.&quot;], [&quot;Accessibility, device administrator and screen capture go on, one after the other. Nobody tapped anything.&quot;, &quot;The switches stay off until you turn them on. Do not.&quot;], [&quot;The screen is mirrored to the operators. They tap, swipe and type from afar, and see passwords and one-time codes.&quot;, &quot;No mirrored screen and no foreign hand. The fraud behind the app is still there, so the money is still gone.&quot;], [&quot;A restart takes root away. The app starts along with the phone and tries again.&quot;, &quot;It tries again after the restart and fails again. Now remove it.&quot;]], &quot;chip&quot;: [&quot;App&quot;, &quot;Root&quot;], &quot;of&quot;: &quot;Stage {0} of {1}: {2}&quot;}">
+  <div class="fg-c" role="group" aria-label="Patch level"><button type="button" class="btn alt" data-m aria-pressed="true">October 2026</button><button type="button" class="btn alt" data-m aria-pressed="false">November 2026</button></div>
+  <div class="gh"><div class="gh-p" data-k="0" aria-hidden="true"><p class="gh-h"><b>Lab Trade</b><em data-chip></em></p><svg viewBox="0 0 200 60"><path d="M0 48L28 40 52 44 80 26 108 32 136 14 164 20 200 6" fill="none" stroke="#070B2E" stroke-width="3"/></svg><p class="gh-m">41,200 USDT</p><p class="gh-w">Withdrawal frozen</p><ul><li>Accessibility<i></i></li><li>Device admin<i></i></li><li>Screen capture<i></i></li></ul><span class="gh-c"></span><span class="gh-r"><i></i></span></div>
+  <div class="gh-t"><div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div><div class="fg-c"><button type="button" class="btn" data-next>Next stage</button><button type="button" class="btn alt" data-again>Start again</button></div></div></div>
+  <figcaption>An invented app on a drawn phone. The order of the stages follows ESET’s report.</figcaption>
+</figure>
+<h2>Known for months, patched in November</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 276" role="img" aria-label="Timeline: Dirty Frag public from 7 May, GhostLock from 7 July, first sample on 30 October, Android patch level of 5 November.">
+  <rect width="800" height="276" fill="#070B2E"/><path d="M40 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="40" y="258" fill="#A3AFE6" font-size="17">Apr</text><path d="M124 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="124" y="258" fill="#A3AFE6" font-size="17">May</text><path d="M208 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="208" y="258" fill="#A3AFE6" font-size="17">Jun</text><path d="M292 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="292" y="258" fill="#A3AFE6" font-size="17">Jul</text><path d="M376 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="376" y="258" fill="#A3AFE6" font-size="17">Aug</text><path d="M460 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="460" y="258" fill="#A3AFE6" font-size="17">Sep</text><path d="M544 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="544" y="258" fill="#A3AFE6" font-size="17">Oct</text><path d="M628 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="628" y="258" fill="#A3AFE6" font-size="17">Nov</text><path d="M712 226v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="712" y="258" fill="#A3AFE6" font-size="17">Dec</text><path d="M40 226H784" stroke="#5A68C9" stroke-width="2"/><text class="s" x="40" y="34" fill="#E6EBFF" font-size="18" font-weight="600">Dirty Frag, public since 7 May</text><rect class="bar" x="141" y="46" width="498" height="30" fill="#54E6FF"/><text class="s" x="40" y="112" fill="#E6EBFF" font-size="18" font-weight="600">GhostLock, public since 7 July</text><rect class="bar" x="309" y="124" width="330" height="30" fill="#54E6FF"/><path d="M639 40V226" stroke="#E6EBFF" stroke-width="3"/><text class="s" x="649" y="66" fill="#E6EBFF" font-size="17" font-weight="600">Android</text><text class="s" x="649" y="88" fill="#A3AFE6" font-size="17">patch level</text><text class="s" x="649" y="110" fill="#A3AFE6" font-size="17">5 Nov</text><path d="M624 174V226" stroke="#FFE45C" stroke-width="3"/><rect x="617" y="174" width="14" height="14" fill="#FFE45C"/><text class="s" x="607" y="190" fill="#FFE45C" font-size="17" font-weight="600" text-anchor="end">30 Oct, first sample of GhostBroker</text>
+  </svg></div>
+  <figcaption>The bars show how long the flaws were public before the Android patch level that closes them.</figcaption>
+</figure>
+<p>Both are flaws in Linux itself. GhostLock, <code>CVE-2026-43499</code>, had been in the kernel since 2011. Nebula Security found it. Dirty Frag, <code>CVE-2026-43284</code>, was found by Hyunwoo Kim. Working examples were public, and the operators only had to adapt them to phones.</p>
+<p>It did not stay with one group. On 30 December Kaspersky warned of a fake VPN app that uses Dirty Frag to become root and takes the keys of crypto wallets.</p>
+<h2>Check a phone</h2>
+<pre class="term">$ adb shell getprop ro.build.version.security_patch
+<span class="ok">2026-11-05</span>
+
+$ adb shell settings get secure enabled_accessibility_services
+<span class="ok">null</span></pre>
+<ul>
+<li>The date has to be 2026-11-05 or later. 2026-11-01 is not enough, because kernel fixes come with the later level.</li>
+<li>The second line lists services that may read the screen and tap. You should know every entry.</li>
+<li>In an app, treat a tap as weak proof. For a payment, ask for the fingerprint and show the amount next to it.</li>
+</ul>
+<h2>If it is already there</h2>
+<ol>
+<li>Take away its device administrator right and turn off its accessibility service. Before that it cannot be removed.</li>
+<li>Uninstall it and restart the phone.</li>
+<li>Install the November 2026 patch level or later.</li>
+<li>Change passwords from another device. Move crypto to a new wallet.</li>
+</ol>
+<h2>Credit</h2>
+<p>Read for this note: <a href="https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/" rel="noopener" target="_blank">the ESET report</a>, which also covers the iPhone version, Google’s <a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01" rel="noopener" target="_blank">bulletin for November 2026</a> and a <a href="https://crypto.news/kaspersky-android-malware-fake-vpn-crypto-wallets/" rel="noopener" target="_blank">summary of the Kaspersky warning</a>.</p>

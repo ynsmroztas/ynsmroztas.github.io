@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr" data-page="ghostbroker">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>İzin istemiyor | mitsec</title>
+<meta name="description" content="GhostBroker üzerine saha notu: GhostLock (CVE-2026-43499) ve Dirty Frag (CVE-2026-43284) ile root olan Android zararlısı, aşamaları, yama boşluğu ve bir telefonun nasıl denetleneceği. Araştırma: ESET.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/tr/ghostbroker.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/ghostbroker.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/ghostbroker.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="İzin istemiyor | mitsec">
+<meta property="og:description" content="GhostBroker üzerine saha notu: GhostLock (CVE-2026-43499) ve Dirty Frag (CVE-2026-43284) ile root olan Android zararlısı, aşamaları, yama boşluğu ve bir telefonun nasıl denetleneceği. Araştırma: ESET.">
+<meta property="og:url" content="https://ynsmroztas.github.io/tr/ghostbroker.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/ghostbroker.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec yazıları" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=173cf5ba"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=8caa2eec">
+<link rel="stylesheet" href="assets/css/motion.css?v=31ffaa39" media="(prefers-reduced-motion:no-preference)" data-moves>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"İzin istemiyor","description":"GhostBroker üzerine saha notu: GhostLock (CVE-2026-43499) ve Dirty Frag (CVE-2026-43284) ile root olan Android zararlısı, aşamaları, yama boşluğu ve bir telefonun nasıl denetleneceği. Araştırma: ESET.","inLanguage":"tr","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/ghostbroker.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="tr/ghostbroker.html#main">İçeriğe geç</a>
+<header class="top">
+  <a class="brand" href="tr/" aria-label="mitsec, ana sayfa"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Ana menü"><a href="tr/">Ana sayfa<kbd>1</kbd></a><a href="tr/androscope.html">AndroScope<kbd>2</kbd></a><a href="tr/tools.html">Araçlar<kbd>3</kbd></a><a href="tr/writeups.html" aria-current="page">Yazılar<kbd>4</kbd></a><a href="tr/research.html">Araştırma<kbd>5</kbd></a><div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="ghostbroker.html" hreflang="en" lang="en" title="English">EN</a>
+  <button class="find" type="button" data-find>Ara<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menü</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="tr/writeups.html">Yazılar</a></p><h1>İzin istemiyor</h1><p class="big">Bir yatırım uygulaması, ekranda tek soru çıkmadan telefonu ele geçiriyor. ESET onu parçalarına ayırdı. Bulguları burada, adım adım ilerletebileceğin bir telefonda anlatılıyor.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/ghostbroker.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Yayın</dt><dd><time datetime="2026-12-31">31 Ara 2026</time></dd></div><div><dt>Alan</dt><dd>Mobil</dd></div><div><dt>Bulan</dt><dd>Lukas Stefanko ve Lukáš Kolaja, ESET</dd></div><div><dt>Düzeltme</dt><dd>5 Kas 2026</dd></div><div><dt>CVE</dt><dd>CVE-2026-43499</dd></div><div><dt>Etiketler</dt><dd>CVE-2026-43284, Linux çekirdeği, erişilebilirlik</dd></div></dl>
+<ol class="steps4"><li><h2>Sorun</h2><p>Siteden kurulan bir uygulama root oluyor ve her izni kendine veriyor.</p></li><li><h2>Neden</h2><p>Android yama seviyesinden aylar önce herkese açık olan iki çekirdek açığı.</p></li><li><h2>Etki</h2><p>Operatörler ekranı görüyor, uzaktan dokunuyor ve yazıyor.</p></li><li><h2>Sonuç</h2><p>5 Kasım 2026 yama seviyesi. Uygulamayı yalnızca mağazadan kur.</p></li></ol>
+<div class="note-b"><nav class="toc" aria-label="Bu sayfada"><ul><li><a href="tr/ghostbroker.html#summary">Özet</a></li><li><a href="tr/ghostbroker.html#the-bait">Yem</a></li><li><a href="tr/ghostbroker.html#what-the-phone-does-by-itself">Telefon kendi kendine ne yapıyor</a></li><li><a href="tr/ghostbroker.html#known-for-months-patched-in-november">Aylardır biliniyordu, Kasım'da yamalandı</a></li><li><a href="tr/ghostbroker.html#check-a-phone">Bir telefonu denetle</a></li><li><a href="tr/ghostbroker.html#if-it-is-already-there">Zaten kuruluysa</a></li><li><a href="tr/ghostbroker.html#credit">Kaynak</a></li></ul></nav><div class="prose">
+<h2 id="summary">Özet</h2>
+<p>Android'deki dolandırıcı uygulamaların çoğu yardımına muhtaç. Erişilebilirlik izni isterler ve neden vermen gerektiğini uzun uzun anlatırlar. GhostBroker sormuyor. Çekirdeğe saldırıyor, bir süreliğine root oluyor ve her şeyi kendisi açıyor.</p>
+<p>ESET'ten Lukas Stefanko ve Lukáš Kolaja onu 17 Aralık 2026'da anlattı. GhostLock açığını kullanan bir Android zararlısını daha önce görmemişlerdi.</p>
+<div class="call">Tür: bilinen iki çekirdek açığını kullanan zararlı yazılım. Bu sayfada örnek dosya, sunucu adı veya exploit yok.</div>
+<h2 id="the-bait">Yem</h2>
+<p>ESET'in aktardığına göre kurbanlara tek tek yaklaşılıp bir yatırım platformuna davet edildiler. Sonra paraları donduruldu. Platform saldırıya uğradığını söyledi, sitesinin kapanacağını duyurdu ve parayı geri almanın yolu olarak bir uygulama sundu. Uygulama siteden geliyordu, Google Play'de hiç olmadı.</p>
+<h2 id="what-the-phone-does-by-itself">Telefon kendi kendine ne yapıyor</h2>
+<p>Aşamaları sırayla geç. Sonra Kasım 2026 yama seviyesine sahip bir telefona geç.</p>
+<figure class="fig" data-fig="ghost" data-j="{&quot;n&quot;: [&quot;Kuruldu&quot;, &quot;Root&quot;, &quot;Anahtarlar&quot;, &quot;Uzaktaki el&quot;, &quot;Yeniden başlatma&quot;], &quot;s&quot;: [[&quot;Uygulama bakiyeyi ve dondurulmuş bir para çekme işlemini gösteriyor. Diğer yatırım uygulamalarından farkı yok.&quot;, &quot;Uygulama bakiyeyi ve dondurulmuş bir para çekme işlemini gösteriyor. Diğer yatırım uygulamalarından farkı yok.&quot;], [&quot;Bu telefona uyan profili arıyor. Dosyada bunlardan 133 tane var. Ardından bir çekirdek açığı ona root veriyor, ekranda soru çıkmadan.&quot;, &quot;İki çekirdek açığı da kapalı. Root yok. Buradan sonra ne istiyorsa sana sormak zorunda.&quot;], [&quot;Erişilebilirlik, cihaz yöneticisi ve ekran yakalama art arda açılıyor. Kimse bir yere dokunmadı.&quot;, &quot;Sen açmadıkça anahtarlar kapalı kalıyor. Açma.&quot;], [&quot;Ekran operatörlere aktarılıyor. Uzaktan dokunuyor, kaydırıyor ve yazıyorlar, şifreleri ve tek kullanımlık kodları görüyorlar.&quot;, &quot;Aktarılan ekran yok, yabancı el yok. Uygulamanın arkasındaki dolandırıcılık ise sürüyor, para yine gitmiş durumda.&quot;], [&quot;Yeniden başlatma root'u alıyor. Uygulama telefonla birlikte açılıyor ve yeniden deniyor.&quot;, &quot;Yeniden başlatınca bir daha deniyor, yine başaramıyor. Şimdi kaldır.&quot;]], &quot;chip&quot;: [&quot;Uygulama&quot;, &quot;Root&quot;], &quot;of&quot;: &quot;Aşama {0} / {1}: {2}&quot;}">
+  <div class="fg-c" role="group" aria-label="Yama seviyesi"><button type="button" class="btn alt" data-m aria-pressed="true">Ekim 2026</button><button type="button" class="btn alt" data-m aria-pressed="false">Kasım 2026</button></div>
+  <div class="gh"><div class="gh-p" data-k="0" aria-hidden="true"><p class="gh-h"><b>Lab Yatırım</b><em data-chip></em></p><svg viewBox="0 0 200 60"><path d="M0 48L28 40 52 44 80 26 108 32 136 14 164 20 200 6" fill="none" stroke="var(--x-070B2E)" stroke-width="3"/></svg><p class="gh-m">41.200 USDT</p><p class="gh-w">Para çekme donduruldu</p><ul><li>Erişilebilirlik<i></i></li><li>Cihaz yöneticisi<i></i></li><li>Ekran yakalama<i></i></li></ul><span class="gh-c"></span><span class="gh-r"><i></i></span></div>
+  <div class="gh-t"><div aria-live="polite"><p class="fg-n" data-n></p><p data-t></p></div><div class="fg-c"><button type="button" class="btn" data-next>Sonraki aşama</button><button type="button" class="btn alt" data-again>Baştan başla</button></div></div></div>
+  <figcaption>Çizilmiş telefonda uydurma bir uygulama. Aşamaların sırası ESET raporuna göre.</figcaption>
+</figure>
+<h2 id="known-for-months-patched-in-november">Aylardır biliniyordu, Kasım'da yamalandı</h2>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 276" role="img" aria-label="Zaman çizelgesi: Dirty Frag 7 Mayıs, GhostLock 7 Temmuz'da yayımlandı, ilk örnek 30 Ekim, Android yama seviyesi 5 Kasım.">
+  <rect width="800" height="276" fill="var(--x-070B2E)"/><path d="M40 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="40" y="258" fill="var(--x-A3AFE6)" font-size="17">Nis</text><path d="M124 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="124" y="258" fill="var(--x-A3AFE6)" font-size="17">May</text><path d="M208 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="208" y="258" fill="var(--x-A3AFE6)" font-size="17">Haz</text><path d="M292 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="292" y="258" fill="var(--x-A3AFE6)" font-size="17">Tem</text><path d="M376 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="376" y="258" fill="var(--x-A3AFE6)" font-size="17">Ağu</text><path d="M460 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="460" y="258" fill="var(--x-A3AFE6)" font-size="17">Eyl</text><path d="M544 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="544" y="258" fill="var(--x-A3AFE6)" font-size="17">Eki</text><path d="M628 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="628" y="258" fill="var(--x-A3AFE6)" font-size="17">Kas</text><path d="M712 226v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="712" y="258" fill="var(--x-A3AFE6)" font-size="17">Ara</text><path d="M40 226H784" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="s" x="40" y="34" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Dirty Frag, 7 Mayıs'tan beri herkese açık</text><rect class="bar" x="141" y="46" width="498" height="30" fill="var(--x-54E6FF)"/><text class="s" x="40" y="112" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">GhostLock, 7 Temmuz'dan beri herkese açık</text><rect class="bar" x="309" y="124" width="330" height="30" fill="var(--x-54E6FF)"/><path d="M639 40V226" stroke="var(--x-E6EBFF)" stroke-width="3"/><text class="s" x="649" y="66" fill="var(--x-E6EBFF)" font-size="17" font-weight="600">Android</text><text class="s" x="649" y="88" fill="var(--x-A3AFE6)" font-size="17">yama seviyesi</text><text class="s" x="649" y="110" fill="var(--x-A3AFE6)" font-size="17">5 Kas</text><path d="M624 174V226" stroke="var(--x-FFE45C)" stroke-width="3"/><rect x="617" y="174" width="14" height="14" fill="var(--x-FFE45C)"/><text class="s" x="607" y="190" fill="var(--x-FFE45C)" font-size="17" font-weight="600" text-anchor="end">30 Eki, ilk GhostBroker örneği</text>
+  </svg></div>
+  <figcaption>Çubuklar, açıkların kapatıldığı Android yama seviyesinden önce ne kadar süre herkese açık kaldığını gösteriyor.</figcaption>
+</figure>
+<p>İkisi de Linux'un kendi açığı. GhostLock, yani <code>CVE-2026-43499</code>, 2011'den beri çekirdekteydi. Onu Nebula Security buldu. Dirty Frag'i, yani <code>CVE-2026-43284</code> açığını, Hyunwoo Kim buldu. Çalışan örnekler herkese açıktı, operatörlere onları telefonlara uyarlamak kaldı.</p>
+<p>Tek bir grupla da kalmadı. Kaspersky 30 Aralık'ta, Dirty Frag ile root olan ve kripto cüzdanlarının anahtarlarını alan sahte bir VPN uygulamasına karşı uyardı.</p>
+<h2 id="check-a-phone">Bir telefonu denetle</h2>
+<pre class="term">$ adb shell getprop ro.build.version.security_patch
+<span class="ok">2026-11-05</span>
+
+$ adb shell settings get secure enabled_accessibility_services
+<span class="ok">null</span></pre>
+<ul>
+<li>Tarih 2026-11-05 veya sonrası olmalı. 2026-11-01 yetmiyor, çünkü çekirdek düzeltmeleri ikinci seviyeyle geliyor.</li>
+<li>İkinci satır, ekranı okuyup dokunabilen servisleri listeler. Her birini tanıyor olman gerekir.</li>
+<li>Uygulamanda bir dokunuşu zayıf kanıt say. Ödemede parmak izi iste ve tutarı yanında göster.</li>
+</ul>
+<h2 id="if-it-is-already-there">Zaten kuruluysa</h2>
+<ol>
+<li>Cihaz yöneticisi yetkisini al ve erişilebilirlik servisini kapat. Bunlar açıkken kaldırılamaz.</li>
+<li>Uygulamayı kaldır ve telefonu yeniden başlat.</li>
+<li>Kasım 2026 veya sonrası yama seviyesini kur.</li>
+<li>Şifreleri başka bir cihazdan değiştir. Kripto varlıklarını yeni bir cüzdana taşı.</li>
+</ol>
+<h2 id="credit">Kaynak</h2>
+<p>Bu not için okunanlar: iPhone sürümünü de anlatan <a href="https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/" rel="noopener" target="_blank">ESET raporu</a>, Google'ın <a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01" rel="noopener" target="_blank">Kasım 2026 bülteni</a> ve <a href="https://crypto.news/kaspersky-android-malware-fake-vpn-crypto-wallets/" rel="noopener" target="_blank">Kaspersky uyarısının özeti</a>.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Herkese açık araştırma, yeniden anlatım. Araç yok.</p>
+</div></div>
+<nav class="pn" aria-label="Diğer yazılar"><span></span><a class="n" href="tr/pixel-zero-click.html" rel="next"><span>Sonraki</span>Pixel 10, sesli mesajdan root'a</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Özel programlar, laboratuvar çalışmaları, iş birliği.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Adresi kopyala</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Tema"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon teması"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal teması"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor teması"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="mo"><button type="button" data-motion="on" hidden>Hareketi aç</button><button type="button" data-motion="off" hidden>Hareketi kapat</button></p>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Yalnızca izinli güvenlik araştırması.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Sitenin kaynağı</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Sitede ara">
+  <input type="search" placeholder="Yazı, CVE veya araç ara" aria-label="Yazı, CVE veya araç ara" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/tr.js?v=492d62f6" defer></script>
+<script src="assets/js/main.js?v=eb86dc38" defer></script>
+<script src="assets/js/fx.js?v=bdd793de" defer></script>
+<script src="assets/js/figures.js?v=e96ef5d2" defer></script>
+</body>
+</html>
