@@ -29,18 +29,7 @@
    "https://app.intigriti.com/researcher/mitsec"
   ]
  ],
- "home": [
-  "wpsniper",
-  "car-scheme",
-  "nextforge",
-  "scheme-token",
-  "gitlab-sniper",
-  "msa-deeplink",
-  "keycloak-reset",
-  "artifactory-join",
-  "provider-sqli",
-  "dex-load"
- ],
+ "home": ["sms-negative-length", "wpsniper", "pixnapping", "taptrap", "car-scheme", "nextforge", "scheme-token", "gitlab-sniper", "msa-deeplink", "keycloak-reset"],
  "notes": {
   "WPSniper": "wpsniper",
   "NextForge": "nextforge",

@@ -1,0 +1,47 @@
+<h2 id="summary">Özet</h2>
+<p>Telefon kısa mesajları yalnızca göstermez. Bazıları sistem için veri olarak gelir ve gelen kutusuna hiç düşmez. Android'de bu mesajları işleyen kodlardan biri, mesajın içinden bir uzunluk okuyor ve ona inanıyor. Sayı yeterince büyükse yolda eksiye dönüyor; aramaları, mesajları ve mobil veriyi yürüten süreç çöküyor.</p>
+<p>Açığı Mark Blaszczyk buldu, 5 Mayıs 2026'da Google'a bildirdi ve 29 Ekim'de “SMS of Death” adıyla yayımladı. Google onu Kasım 2026 bülteninde <code>CVE-2026-58882</code> koduyla, kritik bir hizmet engelleme açığı olarak listeliyor.</p>
+<div class="call">Tür: ağdan alınan bir uzunluk, daha küçük bir türe sıkıştırılıyor ve boyut olarak kullanılıyor. Bu sayfada mesaj içeriği, gönderici ve test uygulaması yok.</div>
+<h2 id="how-a-length-becomes-negative">Uzunluk nasıl eksiye döner</h2>
+<p>İşleyen kod <code>WapPushOverSms</code> içindeki <code>decodeWapPdu()</code>. Mesaj, başlığının ne kadar uzun olduğunu söylüyor. Bu değer bir <code>int</code> içine sığmayacak kadar büyük olabilir, ama yine de ona çevriliyor. Bir <code>int</code> değerinin en üst biti işaretidir. Kaydırıcıyı 31 bitin ötesine taşı ve işaretin döndüğünü gör.</p>
+<figure class="fig" data-fig="bits">
+  <label for="f-bits">Mesajın bildirdiği uzunluk</label>
+  <input id="f-bits" type="range" min="0" max="5" step="1" value="0" data-v="12,240,65536,2147483647,2147483648,4294967284">
+  <div class="fg-b" aria-hidden="true"><i class=s></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-on></i><i data-on></i><i></i><i></i></div>
+  <p class="fg-k">İlk kare işaret biti.</p>
+  <dl class="fg-d" aria-live="polite"><div><dt>Bildirildiği gibi</dt><dd data-l>12</dd></div><div><dt>int türüne çevrilince</dt><dd data-i>12</dd></div><div><dt>new byte[length]</dt><dd data-r data-ok="{0} bayt ayrıldı" data-big="Artı değer, ama hiçbir mesajın taşıyamayacağı kadar büyük" data-bad="NegativeArraySizeException, kimse yakalamıyor">12 bayt ayrıldı</dd></div></dl>
+  <figcaption>Bu bir mesaj değil, hatanın aritmetiği. Java'da long'dan int'e her çevrim böyle çalışır.</figcaption>
+</figure>
+<h2 id="why-a-restart-does-not-help">Yeniden başlatmak neden yetmiyor</h2>
+<p>Tek bir çökme bir iki saniyeye mal olurdu. Asıl etki, sistemin başka yerlerindeki iyi niyetten geliyor. Telefon onaylamazsa ağ mesajı yeniden gönderir; telefon da hiçbiri kaybolmasın diye bitmemiş mesajları saklar. İkisi de normal mesajlar için doğru. Okuyanı öldüren bir mesajda ise döngü kuruyorlar.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Şema: saklanan mesaj telefon sürecini çökertiyor, süreç yeniden başlayıp aynı mesajı tekrar okuyor.">
+  <rect width="800" height="330" fill="#070B2E"/>
+  <path d="M250 66H286" fill="none" stroke="#54E6FF" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(286 66) rotate(0)" fill="#54E6FF"/><path d="M510 66H546" fill="none" stroke="#54E6FF" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(546 66) rotate(0)" fill="#54E6FF"/><path d="M660 114V206" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(660 206) rotate(90)" fill="#FF7A8F"/><path d="M550 260H514" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(514 260) rotate(180)" fill="#FF7A8F"/><path d="M400 212V120" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(400 120) rotate(270)" fill="#FF7A8F"/>
+  <rect x="30" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="48" y="58" fill="#E6EBFF" font-size="21" font-weight="600">Ağ</text><text class="s" x="48" y="88" fill="#A3AFE6" font-size="17">mesajı gönderir</text><rect x="290" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="308" y="58" fill="#E6EBFF" font-size="21" font-weight="600">SMS deposu</text><text class="s" x="308" y="88" fill="#A3AFE6" font-size="17">işlenene dek saklar</text><rect x="550" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="568" y="58" fill="#E6EBFF" font-size="21" font-weight="600">Telefon süreci</text><text class="s" x="568" y="88" fill="#A3AFE6" font-size="17">uzunluğu okur</text><rect x="550" y="214" width="220" height="92" fill="#3A1250" stroke="#FF7A8F" stroke-width="2"/><text class="m" x="568" y="252" fill="#E6EBFF" font-size="21" font-weight="600">Çökme</text><text class="s" x="568" y="282" fill="#A3AFE6" font-size="17">aramalar düşer</text><rect x="290" y="214" width="220" height="92" fill="#3A1250" stroke="#FF7A8F" stroke-width="2"/><text class="m" x="308" y="252" fill="#E6EBFF" font-size="21" font-weight="600">Yeniden başlama</text><text class="s" x="308" y="282" fill="#A3AFE6" font-size="17">depoyu yine okur</text>
+  <text class="s" x="30" y="252" fill="#A3AFE6" font-size="17">Kırmızı kısım</text><text class="s" x="30" y="276" fill="#A3AFE6" font-size="17">kendi kendine döner.</text>
+  </svg></div>
+  <figcaption>Zehirli mesaj. Anlaşılmadan önce kaydediliyor, bu yüzden her açılış onunla yeniden karşılaşıyor.</figcaption>
+</figure>
+<h2 id="what-was-measured">Ne ölçüldü</h2>
+<ul>
+<li>Her çökme telefon işlevlerini bir iki saniye kesti ve süren aramayı bitirdi, acil aramalar dahil.</li>
+<li>Yeniden gönderim yüzünden tek bir mesaj bir haftaya kadar sorun çıkardı.</li>
+<li>Android 12 yüklü bir telefon yaklaşık her 90 saniyede bir kurtarma ekranına düştü.</li>
+<li>Denemeler Nisan 2026 yazılımlı bir Pixel 9 ve birkaç Samsung Galaxy telefonda yapıldı.</li>
+</ul>
+<p>Bunlar araştırmacının sonuçları. Ben tekrarlamadım, canlı bir ağda kimse de tekrarlamamalı. Acil numaraya ulaşamayan bir telefon laboratuvar değildir.</p>
+<h2 id="from-report-to-fix">Bildirimden düzeltmeye</h2>
+<ol class="tl"><li><b>5 May 2026</b><span>Google'a bildirildi</span></li><li><b>15 Haz 2026</b><span>Düzeltme Android kaynağına girdi</span></li><li><b>29 Eki 2026</b><span>Yazı yayımlandı</span></li><li><b>2 Kas 2026</b><span>Kritik olarak listelendi, Android 14'ten 17'ye</span></li></ol>
+<p>Araştırmacı uzunluğun denetlenmesini önermişti. Basına göre yayımlanan düzeltme başka bir yol izliyor: hatayı yakalıyor ve ona yol açan mesajı siliyor. Bu, döngüyü kırıyor; çevrimin kendisi ise duruyor. Bülten Android 14, 15, 16 ve 17'yi listeliyor. Araştırmacının ayrıca saydığı 12 ve 13 için bir kayıt yok.</p>
+<h2 id="look-for-it-in-your-own-code">Kendi kodunda ara</h2>
+<ul>
+<li>Dışarıdan gelen boyutları ara: uzunluk alanı, başlık, dosya, push. Kullanmadan önce tamponda gerçekten kalanla karşılaştır.</li>
+<li>Önce sıkıştırıp sonra denetleme. Düz çevrim susar, <code>Math.toIntExact()</code> hata verir.</li>
+<li>Bir kuyruk yeniden başlatmadan sağ çıkıyorsa denemeleri say. İkinci başarısızlıktan sonra mesajı kenara ayır.</li>
+<li>Türün sınır değerleriyle fuzzing yap: 0, en büyük <code>int</code> ve bir fazlası.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>2026-11-01 veya daha yeni bir güvenlik yaması kur. Tarih, Ayarlar'da Android sürümünün altında yazar. Bu işleyiciyi kapatan bir ayar yok.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: Mark Blaszczyk. Bu not için okunanlar: <a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01" rel="noopener" target="_blank">Android Güvenlik Bülteni, Kasım 2026</a>, teknik ayrıntılar için <a href="https://www.it-connect.tech/androids-sms-of-death-bug-can-drop-calls-with-an-invisible-wap-push/" rel="noopener" target="_blank">IT-Connect</a> ve <a href="https://cyberinsider.com/android-sms-telephony-crash-vulnerability/" rel="noopener" target="_blank">CyberInsider</a>.</p>

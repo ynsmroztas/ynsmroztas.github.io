@@ -15,7 +15,7 @@ const text = {
 'Read the writeups': 'Yazıları oku', 'See AndroScope': "AndroScope'a bak", 'See the public record': 'Herkese açık kayda bak',
 'Previous': 'Önceki', 'Next': 'Sonraki', 'Pause': 'Duraklat', 'Play': 'Oynat', 'Back': 'Geri',
 'Each layer is one writeup, drawn from its own bytes. Open one and the lion stands up out of them.': 'Her katman bir yazı ve kendi baytlarından çizildi. Birini açınca aslan o baytlardan yükseliyor.',
-'All 24 writeups': '24 yazının tümü', 'Open on X': "X'te aç", 'Pinned': 'Sabitlendi', 'Follow on X': "X'te takip et", 'Posts from X': 'X paylaşımları',
+'Open on X': "X'te aç", 'Pinned': 'Sabitlendi', 'Follow on X': "X'te takip et", 'Posts from X': 'X paylaşımları',
 'A phone with a banking app. A round lens shows what each part of the screen does underneath.': 'Bankacılık uygulaması açık bir telefon. Yuvarlak mercek, ekranın her parçasının altında ne olduğunu gösteriyor.',
 'A rootless Android pentest framework. It reads an app, writes a test plan for it, and runs that plan from inside an authorized lab build.': 'Root istemeyen bir Android sızma testi aracı. Uygulamayı okur, ona özel bir test planı yazar ve planı izinli bir laboratuvar kopyasının içinden uygular.',
 'Prepare': 'Hazırla', 'Bytes in.': 'Dosya girer.', 'Lab variant. Gadget in-process. Store APK untouched.': 'Laboratuvar kopyası, içinde ajan. Mağazadaki APK değişmez.',
@@ -130,6 +130,7 @@ const html = [
   ['<b>100+</b> Hall of Fame entries. <b>2,430+</b> vulnerabilities reported. <b>1,100+</b> P1 critical. <b>12+</b> years.', '<b>100+</b> Hall of Fame kaydı. <b>2.430+</b> bildirilen açık. <b>1.100+</b> P1 kritik. <b>12+</b> yıl.'],
 ];
 const rules = [
+  [/^All (\d+) writeups$/, '$1 yazının tümü'],
   [/^([\d.]+K?) views$/, '$1 görüntülenme'], [/^(\d+) likes$/, '$1 beğeni'], [/^(\d+) reposts$/, '$1 yeniden paylaşım'], [/^since (\d{4})$/, "$1'dan beri"], [/^(\d+) of (\d+)$/, '$1 / $2'],
   [/^(\d+) steps and (\d+) modules, with the priorities of version ([\d.]+)\. The code behind them stays private\.$/, '$1 adım ve $2 modül, öncelikler $3 sürümünden. Arkasındaki kod özel.'],
   [/^Real screens from version ([\d.]+), fed with an invented lab app\.$/, '$1 sürümünden gerçek ekranlar, uydurma bir laboratuvar uygulamasıyla.'],

@@ -16,6 +16,7 @@ No dependencies. Commit the result and GitHub Pages publishes `main`.
 | `src/content/<slug>.html` | Body of each writeup |
 | `src/content/tr/<slug>.html` | The same body in Turkish. Code, links and images must match, the build checks it |
 | `src/link-check/` | Example manifest and assetlinks.json for the deep link check. The tool itself is `assets/js/link-check.js` |
+| `assets/js/figures.js` | The moving figures in the Android research notes, computed in the page |
 | `src/content/tr/meta.json` | Turkish title, intro, description and the four steps |
 | `src/site.json` | Profiles, X posts, CVE table, Hall of Fame, homepage picks |
 | `src/repos.json` | Tool list shown when the GitHub API cannot be reached |

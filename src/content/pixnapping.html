@@ -1,0 +1,45 @@
+<h2>Summary</h2>
+<p>Android keeps apps apart. One app cannot read another app’s files, and it cannot take a screenshot without asking. Pixnapping does neither. It lets the system draw the other app, puts an effect on top, and measures how long the drawing takes. Light and dark pixels cost different amounts of time. Enough measurements give the picture back.</p>
+<p>The work comes from seven researchers at UC Berkeley, the University of Washington, UC San Diego and Carnegie Mellon. They reported it to Google on 24 February 2025. It is tracked as <code>CVE-2025-48561</code>.</p>
+<div class="call">Class: a side channel across apps. The app needs no permission, so there is no prompt to refuse. This page simulates the idea in your browser and carries no Android code.</div>
+<h2>Three layers, one stopwatch</h2>
+<p>Android can show windows from several apps at once and blends them into one frame. That is the whole trick. The lower layer belongs to the target, the upper ones to the app that watches.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 400" role="img" aria-label="Diagram: three stacked windows. The other app at the bottom, a blur over one spot in the middle, the watching app on top.">
+  <rect width="800" height="400" fill="#070B2E"/>
+  <path d="M80 332L250 262L440 304L270 374z" fill="#0D1445" stroke="#54E6FF" stroke-width="2.5"/><path d="M190 292.0l15 3.4l-13 5.4l-15 -3.4z" fill="#25318A"/><path d="M170 300.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M150 309.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M130 317.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M216 298.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M196 306.5l15 3.4l-13 5.4l-15 -3.4z" fill="#25318A"/><path d="M176 315.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M156 323.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M242 304.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M222 312.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M202 321.0l15 3.4l-13 5.4l-15 -3.4z" fill="#25318A"/><path d="M182 329.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M268 310.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M248 318.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M228 327.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M208 335.5l15 3.4l-13 5.4l-15 -3.4z" fill="#25318A"/><path d="M294 316.0l15 3.4l-13 5.4l-15 -3.4z" fill="#25318A"/><path d="M274 324.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M254 333.0l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M234 341.5l15 3.4l-13 5.4l-15 -3.4z" fill="#54E6FF"/><path d="M80 212L250 142L440 184L270 254z" fill="none" stroke="#5A68C9" stroke-width="2.5"/><path d="M252 196l26 5.8l-22 9l-26 -5.8z" fill="#FFE45C"/><path d="M252 208V316" stroke="#FFE45C" stroke-width="2" stroke-dasharray="5 5"/><path d="M80 96L250 26L440 68L270 138z" fill="#131C60" stroke="#A78BFF" stroke-width="2.5"/><path d="M252 80V196" stroke="#FFE45C" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M436 68H480" stroke="#5A68C9" stroke-width="1.5" fill="none"/><text class="m" x="492" y="70" fill="#E6EBFF" font-size="21" font-weight="600">The watching app</text><text class="s" x="492" y="96" fill="#A3AFE6" font-size="17">sees only frame times</text><path d="M436 184H480" stroke="#5A68C9" stroke-width="1.5" fill="none"/><text class="m" x="492" y="186" fill="#E6EBFF" font-size="21" font-weight="600">Blur over one spot</text><text class="s" x="492" y="212" fill="#A3AFE6" font-size="17">work depends on the pixel</text><path d="M436 304H480" stroke="#5A68C9" stroke-width="1.5" fill="none"/><text class="m" x="492" y="306" fill="#E6EBFF" font-size="21" font-weight="600">The other app</text><text class="s" x="492" y="332" fill="#A3AFE6" font-size="17">draws its screen as usual</text>
+  </svg></div>
+  <figcaption>No layer breaks a rule. The leak is in the time the blend takes.</figcaption>
+</figure>
+<ol>
+<li>The app opens a screen of the target, so its content enters the drawing pipeline.</li>
+<li>It lays its own windows on top and asks for a blur on one chosen spot.</li>
+<li>It reads the time of each frame. The graphics chip compresses what it draws, and how well that works depends on the colour. The researchers call this older channel GPU.zip.</li>
+</ol>
+<h2>Rebuild a code from times</h2>
+<p>On the left is what the app receives: one time per spot, with noise. On the right is what it can conclude. Move the slider to give it more measurements.</p>
+<figure class="fig" data-fig="pixels">
+  <div class="fg-p"><div><canvas data-a width="390" height="130" role="img" aria-label="Grid of measured drawing times, brighter means slower"></canvas><p>Times, one per spot</p></div><div><canvas data-b width="390" height="130" role="img" aria-label="The picture rebuilt from those times"></canvas><p>What they add up to</p></div></div>
+  <label for="f-px">Spots measured <output data-o>75%</output></label>
+  <input id="f-px" type="range" min="0" max="100" value="75">
+  <figcaption>A simulation with invented numbers. The real attack picks only the spots it needs, because a login code expires.</figcaption>
+</figure>
+<h2>How well it worked</h2>
+<p>The target was the six-digit code in Google Authenticator, which changes every 30 seconds. The share of codes recovered in full differed from phone to phone.</p>
+<figure class="fig"><dl class="fg-h"><div><dt>Pixel 6</dt><dd><i style="--w:73%"></i><b>73%</b></dd></div><div><dt>Pixel 7</dt><dd><i style="--w:53%"></i><b>53%</b></dd></div><div><dt>Pixel 8</dt><dd><i style="--w:29%"></i><b>29%</b></dd></div><div><dt>Pixel 9</dt><dd><i style="--w:53%"></i><b>53%</b></dd></div><div><dt>Galaxy S25</dt><dd><i style="--w:0%"></i><b>not within 30 s</b></dd></div></dl><figcaption>Share of trials in which the whole code was recovered. Figures from the paper, as reported by Lifehacker.</figcaption></figure>
+<p>The team tested Android 13 to 16. Beyond codes, they read content from Gmail, Signal, Venmo and Google Maps. Only what is drawn can be read. A secret that never reaches the screen stays safe.</p>
+<h2>From report to fix</h2>
+<ol class="tl"><li><b>24 Feb 2025</b><span>Reported to Google</span></li><li><b>2 Sep 2025</b><span>First patch, limits the blur</span></li><li><b>8 Sep 2025</b><span>A way around the patch is reported</span></li><li><b>Dec 2025</b><span>Second patch announced by Google</span></li></ol>
+<p>The first patch limits how many windows an app may blur. The team found a way around it within two days. Google announced a second patch for December 2025. I found no public confirmation from the researchers that it closes the workaround, so I leave that open. The channel in the graphics chip is a separate problem. As of October 2025 no chip vendor had promised a fix.</p>
+<h2>What an app can do</h2>
+<p>The authors know of no complete defence inside an app. What remains is showing less, for a shorter time.</p>
+<ul>
+<li>Keep codes and balances covered until the user taps them, and cover them again after a few seconds.</li>
+<li>Do not let other apps open a screen that shows a secret. Check which activities are exported.</li>
+<li>Prefer a passkey over a code that has to be read from a screen.</li>
+</ul>
+<h2>Fix</h2>
+<p>Keep the monthly update current, December 2025 or later. An app from outside the store that asks for nothing is not harmless for that reason.</p>
+<h2>Credit</h2>
+<p>Alan Wang, Pranav Gopalkrishnan, Yingchen Wang, Christopher Fletcher, Hovav Shacham, David Kohlbrenner and Riccardo Paccagnella. Read for this note: the <a href="https://www.pixnapping.com/" rel="noopener" target="_blank">project page</a>, the <a href="https://dl.acm.org/doi/pdf/10.1145/3719027.3765093" rel="noopener" target="_blank">paper at ACM CCS 2025</a>, <a href="https://thehackernews.com/2025/10/new-pixnapping-android-flaw-lets-rogue.html" rel="noopener" target="_blank">The Hacker News</a> for Google’s statement and <a href="https://tech.yahoo.com/cybersecurity/articles/pixnapping-attack-steal-2fa-codes-190000982.html" rel="noopener" target="_blank">Lifehacker</a> for the rates.</p>

@@ -311,6 +311,7 @@ function prose(slug, src = body[slug]) {
 }
 function facts(c, d = (x) => x) {
   const f = [['Published', `<time datetime="${c.date}">${day(c.date)}</time>`], ['Surface', SURFACE[c.surface]]];
+  if (c.credit) f.push(['Found by', c.credit], ['Reported', /^\d{4}-/.test(c.reported) ? day(c.reported) : c.reported], [c.slug === 'pixnapping' ? 'First patch' : 'Fixed', day(c.fixed)]);
   if (c.cve) f.push(['CVE', c.cve]);
   for (const x of c.facts) {
     const w = x.match(/(CWE-\d+)(?: · CVSS ([\d.]+))?/);
@@ -324,7 +325,7 @@ function facts(c, d = (x) => x) {
   const seen = f.map((y) => y[1]);
   const tags = c.tags.filter((t) => !seen.includes(t));
   if (tags.length) f.push(['Tags', tags.map(esc).join(', ')]);
-  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${['Published', 'Surface', 'Test account'].includes(a) ? b : d(b)}</dd></div>`).join('')}</dl>`;
+  return `<dl class="facts">${f.map(([a, b]) => `<div><dt>${a}</dt><dd>${['Published', 'Surface', 'Test account', 'Found by', 'Reported', 'Fixed', 'First patch'].includes(a) ? b : d(b)}</dd></div>`).join('')}</dl>`;
 }
 const stepsHtml = (c) => (c.steps.length ? `<ol class="steps4">${c.steps.map(([a, b]) => `<li><h2>${a}</h2><p>${b}</p></li>`).join('')}</ol>` : '');
 const sign = (c) => { const p = c.signoff.split('·').map((s) => s.trim()).slice(2).filter((s) => !s.includes('@')).map((s) => s.toLowerCase()); return `<p class="sign">${site.name}, mitsec.${p.length ? ' ' + p.map((s) => s[0].toUpperCase() + s.slice(1) + '.').join(' ') : ''}</p>`; };
@@ -366,7 +367,7 @@ ${LINKED.includes(c.slug) ? `<p class="try"><a class="btn alt" href="link-check.
 <nav class="pn" aria-label="More writeups">${p ? `<a href="${p.slug}.html" rel="prev"><span>Previous</span>${esc(p.title)}</a>` : '<span></span>'}${n ? `<a class="n" href="${n.slug}.html" rel="next"><span>Next</span>${esc(n.title)}</a>` : `<a class="n" href="androscope.html"><span>Next</span>AndroScope</a>`}</nav>
 </article>`;
   page({
-    file: c.slug, active: 'writeups', article: true, og: c.slug, title: `${c.h1} | mitsec`, desc: c.desc, scripts: LENSED[c.slug] ? ['assets/js/lens.js'] : [], ld: ld(c),
+    file: c.slug, active: 'writeups', article: true, og: c.slug, title: `${c.h1} | mitsec`, desc: c.desc, scripts: [...(LENSED[c.slug] ? ['assets/js/lens.js'] : []), ...(/data-fig=/.test(own) ? ['assets/js/figures.js'] : [])], ld: ld(c),
     main: main(c, prose(c.slug), (s) => s),
     tr: { title: done(`${m.h1} | mitsec`), desc: done(m.desc), main: main({ steps: [], ...m }, prose(c.slug, own), done), ld: ld(m, 1) },
   });
@@ -474,7 +475,7 @@ page({
 
 /* ---------- research ---------- */
 const now = 2026, from = 2015;
-const noted = cases.filter((c) => c.cve);
+const noted = cases.filter((c) => c.cve && !c.credit);
 page({
   file: 'research', active: 'research', title: 'Research, mitsec', desc: 'Public CVE slice and Hall of Fame programs for Yunus Emre Öztaş / mitsec.',
   main: `<section class="head"><h1>Research</h1><p class="big">Selected CVE notes and the programs that keep a public record. Private-program work stays off this list.</p></section>

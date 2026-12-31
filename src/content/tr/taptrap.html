@@ -1,0 +1,49 @@
+<h2 id="summary">Özet</h2>
+<p>Android'de bir ekran diğerini açtığında yenisi genellikle kayarak veya belirerek gelir. Animasyonu, ekranı açan uygulama seçebilir. TapTrap, yeni ekranı neredeyse görünmez tutan bir animasyon seçiyor. Kullanıcı hâlâ bir oyun görüyor. Dokunuşlar ise artık onun üstündeki ekrana ait ve bu bir izin sorusu olabilir.</p>
+<p>TU Wien'den Philipp Beer, Marco Squarcina ve Martina Lindorfer ile Bayreuth Üniversitesi'nden Sebastian Roth, açığı 31 Ekim 2024'te Google'a bildirdi. Android onu Aralık 2025 güncellemesiyle kapattı.</p>
+<div class="call">Tür: üst pencere kullanmayan dokunuş hırsızlığı. Android 12'den beri sistem, yabancı bir pencerenin içinden geçen dokunuşları engelliyor. Burada yabancı pencere yok, yalnızca bir animasyon var. Bu sayfada animasyon dosyası ve başlatma kodu yok.</div>
+<h2 id="what-you-see-what-you-tap">Ne görüyorsun, neye dokunuyorsun</h2>
+<p>Üstte ne olduğunu görmek için opaklığı artır. Alttaki satır değişmiyor, çünkü dokunuş hiçbir zaman görünene bağlı değildi.</p>
+<figure class="fig" data-fig="tap">
+  <div class="fg-t" style="--o:.01"><div class="fg-g" aria-hidden="true"><b>Böcek avı</b><i></i><i></i><i></i><i></i><i></i><span>Yakala</span></div><div class="fg-q" aria-hidden="true"><p>Böcek avı fotoğraf çekebilsin mi?</p><span>İzin ver</span><span>İzin verme</span></div></div>
+  <div class="fg-s"><label for="f-tap">Üstteki ekranın opaklığı <output data-o>1%</output></label>
+  <input id="f-tap" type="range" min="1" max="100" value="1">
+  <dl class="fg-d"><div><dt>Gördüğün</dt><dd data-see data-a="Bir oyun" data-b="Üstünde bir şey olan oyun" data-c="Bir izin sorusu">Bir oyun</dd></div><div><dt>Dokunuşun gittiği yer</dt><dd class="bad">İzin sorusu</dd></div></dl></div>
+  <figcaption>Yüzde birde soru görünmüyor. Yine de her dokunuşu o alıyor.</figcaption>
+</figure>
+<h2 id="six-seconds-instead-of-three">Üç saniye yerine altı</h2>
+<p>Android böyle bir animasyonu üç saniyeyle sınırlar. Ekip bu sınırın yanında, süreyi neredeyse altı saniyeye çıkaran bir sayma hatası buldu. Hızlı dokunuş isteyen bir oyuna daha azı yetiyor. Süre dolmadan uygulama kendini öne getiriyor ve soru görülmeden kayboluyor.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 236" role="img" aria-label="Şema: amaçlanan üç saniyelik sınır ve neredeyse altı saniyelik gerçek sınır.">
+  <rect width="800" height="236" fill="#070B2E"/><path d="M60 176H740" stroke="#5A68C9" stroke-width="2"/><path d="M60 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="60" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">0 s</text><path d="M168 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="168" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">1 s</text><path d="M276 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="276" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">2 s</text><path d="M384 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="384" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">3 s</text><path d="M492 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="492" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">4 s</text><path d="M600 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="600" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">5 s</text><path d="M708 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="708" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">6 s</text>
+  <rect x="60" y="40" width="324" height="40" fill="#54E6FF"/><rect x="60" y="112" width="648" height="40" fill="#FF7A8F"/>
+  <text class="s" x="60" y="30" fill="#E6EBFF" font-size="18" font-weight="600">Amaçlanan sınır</text><text class="s" x="60" y="104" fill="#E6EBFF" font-size="18" font-weight="600">Gerçekteki sınır</text>
+  <text class="s" x="400" y="66" fill="#A3AFE6" font-size="17">sonra soru görünür oluyor</text>
+  </svg></div>
+  <figcaption>Sayma hatası süreyi ikiye katladı. Saldırı o olmadan da çalışıyor.</figcaption>
+</figure>
+<h2 id="what-the-team-measured">Ekip ne ölçtü</h2>
+<ul>
+<li>Play Store'dan 99.705 uygulama incelediler. Yüzde 76,3'ünde bu yolla açılabilen en az bir ekran vardı.</li>
+<li>Test oyununu yirmi kişi oynadı. Hepsi en az bir türü fark etmedi.</li>
+<li>Bu yöntemi kötüye kullanan bir uygulama bulmadılar.</li>
+</ul>
+<p>Kamera, konum ve kişiler bir dokunuş uzakta. Daha fazla dokunuşla yöntem, bildirim erişimine ve telefonu silebilen cihaz yöneticiliğine kadar gidiyor. Uygulama içinde açılan sayfalar yüzünden tarayıcılar da etkilendi. Chrome 135 bunu <code>CVE-2025-3067</code>, Firefox 136 ise <code>CVE-2025-1939</code> koduyla düzeltti.</p>
+<h2 id="from-report-to-fix">Bildirimden düzeltmeye</h2>
+<ol class="tl"><li><b>31 Eki 2024</b><span>Google'a ve tarayıcılara bildirildi</span></li><li><b>Mar 2025</b><span>Chrome ve Firefox düzeltildi</span></li><li><b>Tem 2025</b><span>GrapheneOS düzeltildi</span></li><li><b>1 Ara 2025</b><span>Android 13'ten 16'ya düzeltildi</span></li></ol>
+<p>Google bildirimi önce daha eski birinin tekrarı sayarak kapatmıştı. Sayma hatasını da güvenlikle ilgisiz olarak işaretledi.</p>
+<h2 id="protect-your-own-screens">Kendi ekranlarını koru</h2>
+<p>Sistem artık kendi sorularını koruyor. Uygulamanda para gönderen veya şifre değiştiren bir ekran ise yine kendi kuralını hak ediyor: giriş animasyonu bitmeden hiçbir dokunuşu kabul etme.</p>
+<pre class="term"><span class="ok">override fun onEnterAnimationComplete()</span> {
+  super.onEnterAnimationComplete()
+  confirm.isEnabled = true
+}</pre>
+<ul>
+<li>Başka bir uygulamanın açması gerekmiyorsa ekranı dışa açma.</li>
+<li>Açman gerekiyorsa giriş animasyonunu kendin belirle, açanın seçimi geçerli olmasın.</li>
+<li>Testte ekranı ikinci bir uygulamadan yavaş animasyonla aç ve hemen dokun. Hiçbir şey olmamalı.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Aralık 2025 güncellemesini veya sonrasını kur. Artık güncelleme almayan bir telefonda, erişilebilirlik ayarlarından animasyonları kapatmak saldırıyı engelliyor.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Bu not için okunanlar: zaman çizelgesiyle birlikte <a href="https://taptrap.click/" rel="noopener" target="_blank">proje sayfası</a> ve <a href="https://www.usenix.org/system/files/usenixsecurity25-beer.pdf" rel="noopener" target="_blank">USENIX Security 2025 makalesi</a>. Proje sayfası 2023'te yapılmış, yayımlanmamış daha eski bir bildirimi de anıyor.</p>

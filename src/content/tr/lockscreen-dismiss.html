@@ -1,0 +1,39 @@
+<h2 id="summary">Özet</h2>
+<p>David Schütz 2022'de uzun bir yolculuktan şarjı bitmiş bir telefonla eve döndü, SIM kartının PIN kodunu üç kez yanlış girdi ve PUK kodunu aramak zorunda kaldı. Sıfırlamadan sonra telefon tuhaf davrandı. Yeniden denedi ve bu kez kilitli Pixel 6 hiçbir şey sormadan açıldı.</p>
+<p>Hata <code>CVE-2022-20465</code> kodunu aldı. Google onu 5 Kasım 2022'de Android 10'dan 13'e kadar düzeltti ve 70.000 dolar ödedi. Eski bir hata ve hâlâ en öğretici olanlardan biri, çünkü her parçası yazıldığı gibi çalışıyordu.</p>
+<div class="call">Tür: iki doğru kod arasında yarış. Biri “en üsttekini kapat” diyor, diğeri en üstte olanı değiştiriyor. Dört yıldır düzeltilmiş durumda ve burada herkese açık rapordan anlatılıyor.</div>
+<h2 id="a-stack-of-locks">Kilitlerden bir yığın</h2>
+<p>Android güvenlik ekranlarını bir yığında tutar: PIN, şifre, parmak izi, SIM PIN, SIM PUK. En üstteki gösterilir. Koşulu sağlanınca gider ve sıradaki gelir. Adım adım ilerle, sonra düzeltilmiş sürüme geç.</p>
+<figure class="fig" data-fig="race" data-j="{&quot;s&quot;: [[&quot;Telefon kilitli ve SIM kart PUK istiyor. PUK ekranı normal kilidin üstünde duruyor.&quot;, &quot;Telefon kilitli ve SIM kart PUK istiyor. PUK ekranı normal kilidin üstünde duruyor.&quot;], [&quot;PUK doğru. SIM hazır olduğunu bildiriyor, arka plandaki bir izleyici PUK ekranını kaldırıyor.&quot;, &quot;PUK doğru. SIM hazır olduğunu bildiriyor, arka plandaki bir izleyici PUK ekranını kaldırıyor.&quot;], [&quot;PUK kodu işini ancak şimdi bitiriyor. dismiss() çağırıyor, anlamı: en üstte ne varsa kapat.&quot;, &quot;PUK kodu işini ancak şimdi bitiriyor. dismiss(SimPuk) çağırıyor, anlamı: PUK ekranını kapat.&quot;], [&quot;En üstte kilidin kendisi vardı. Kapandı ve telefon açıldı. Kimse PIN girmedi.&quot;, &quot;PUK ekranı zaten gitmişti, hiçbir şey kapanmıyor. Telefon yine PIN istiyor.&quot;]], &quot;n&quot;: [&quot;PIN veya parmak izi&quot;, &quot;SIM PUK&quot;, &quot;Ana ekran&quot;], &quot;of&quot;: &quot;Adım {0} / {1}&quot;}">
+  <div class="chips" role="group" aria-label="Sürüm"><button type="button" data-m="0" aria-pressed="true">Düzeltmeden önce</button><button type="button" data-m="1" aria-pressed="false">Düzeltmeden sonra</button></div>
+  <div class="fg-r"><ol data-stack aria-label="Güvenlik ekranları, en üstteki önce"><li class="top">SIM PUK</li><li>PIN veya parmak izi</li><li class="home">Ana ekran</li></ol>
+  <div><p class="fg-n" data-n>Adım 1 / 4</p><p data-t aria-live="polite">Telefon kilitli ve SIM kart PUK istiyor. PUK ekranı normal kilidin üstünde duruyor.</p><p class="fg-c"><button type="button" class="btn" data-next>Sonraki adım</button><button type="button" class="btn alt" data-again>Baştan başla</button></p></div></div>
+  <figcaption>İki şey neredeyse aynı anda oluyor. Düzeltmeden önce telefonun kilitli kalıp kalmayacağını bunların sırası belirliyordu.</figcaption>
+</figure>
+<h2 id="why-one-word-was-enough">Neden tek kelime yetti</h2>
+<p>PUK ekranının kodu “işim bitti, beni kapat” demek istiyordu. “En üsttekini kapat” dedi. Yığını başka kimse oynatmadığı sürece ikisi aynı cümle. SIM kartı izleyen parça ise onu oynatıyor ve kendi zamanında çalışıyor.</p>
+<p>Düzeltme <code>dismiss()</code> çağrısına bir değer ekliyor. Çağıran, hangi ekranı kastettiğini söylüyor. O sırada üstte başkası varsa hiçbir şey olmuyor. Fikre indirgenmiş hali:</p>
+<pre class="term"><span class="bad">- dismiss()</span>
+<span class="ok">+ dismiss(SecurityMode.SimPuk)</span></pre>
+<p>Schütz bunun Google'ın açıklaması değil, değişikliği kendi okuması olduğunu söylüyor.</p>
+<h2 id="what-had-to-be-true">Neler gerekiyordu</h2>
+<ul>
+<li>Birinin telefonu eline alması.</li>
+<li>Yanında PUK kodunu bildiği kendi SIM kartını getirmesi. Sahibinin kartı gerekmiyor.</li>
+<li>Telefonun Kasım 2022 güncellemesini almamış olması.</li>
+</ul>
+<p>Hatayı Pixel 6 ve Pixel 5 üzerinde doğruladı ve başka üreticilerin telefonlarını da etkileyebileceğini yazdı.</p>
+<h2 id="from-report-to-fix">Bildirimden düzeltmeye</h2>
+<ol class="tl"><li><b>Haz 2022</b><span>Google'a bildirildi, 37 dakikada incelendi</span></li><li><b>31. gün</b><span>Tekrar sayılıp ödülsüz kapatıldı</span></li><li><b>Eyl 2022</b><span>Eylül güncellemesinden sonra hâlâ çalışıyor</span></li><li><b>5 Kas 2022</b><span>Düzeltildi, 70.000 dolar ödendi</span></li></ol>
+<p>Daha eski bildirim bir düzeltme getirmemişti, onunki getirdi. Hatayı Google çalışanlarına yüz yüze gösterdi, yayın için bir tarih verdi ve Google tekrar kuralında bir istisna yaptı. Açık bildiren herkes için bu kısım kod kadar değerli: kibar kal, düzenli aralıklarla sor ve kimsenin yanlış anlayamayacağı bir gösterim getir.</p>
+<h2 id="find-the-same-mistake-elsewhere">Aynı hatayı başka yerde bul</h2>
+<ul>
+<li>“Şu anki” şey üzerinde işlem yapan çağrıları ara: en üstteki pencere, etkin oturum, seçili hesap. Onu başka kim değiştirebilir, sor.</li>
+<li>Kastettiğin şeyin adını veya kimliğini ver, artık uymuyorsa hiçbir şey yapma.</li>
+<li>Testte adımın ortasında durumu değiştir. SIM kartı çıkar, ekranı döndür, ağı kes, ikinci bir cihazdan giriş yap.</li>
+<li>Kilit emin değilse kapalı kalır. Bir hata asla “çözüldü” sayılmamalı.</li>
+</ul>
+<h2 id="fix">Çözüm</h2>
+<p>Kasım 2022 veya sonrası bir güvenlik yaması olan her telefonda düzeltme var. Çekmecedeki eski test telefonları bunu denetlemek için iyi bir yer.</p>
+<h2 id="credit">Kaynak</h2>
+<p>Araştırma: David Schütz; hikâyenin tamamını <a href="https://bugs.xdavidhu.me/google/2022/11/10/accidental-70k-google-pixel-lock-screen-bypass/" rel="noopener" target="_blank">kendi yazısında</a> anlatıyor. Etkilenen sürümler ve CVE için ayrıca <a href="https://www.securityweek.com/google-pays-70k-android-lock-screen-bypass" rel="noopener" target="_blank">SecurityWeek</a>.</p>

@@ -1,25 +1,425 @@
 {
-"car-scheme":{"h1":"Sahipsiz araç uygulaması şeması","lead":"Bağlantılı araçlar için bir Android uygulaması girişi, yetki kodunu <code>carapp://redirect</code> adresine göndererek bitiriyor. Android özel şemanın sahibini doğrulamaz. Hiç izni olmayan 12 KB'lık bir laboratuvar uygulaması kodu aldı. Üretici adı ve tokenlar çıkarıldı.","desc":"Android araç uygulaması. Doğrulanmamış özel şemada OAuth kodu. AndroScope oturumu. Kendi hesabım."},
-"wpsniper":{"h1":"WPSniper: açığın türü, hazır exploit değil","lead":"WordPress <code>get_page_template()</code>, etkin temanın dışındaki okunabilir yerel bir <code>.php</code> dosyasını dahil edebiliyor. WPSniper siteyi tanır, yayımlanmış bir sayfa seçer ve yalnızca güçlü bir PEAR izi sadece deneme yanıtında varsa VULN yazar.","desc":"CVE-2026-87902 tespit aracı. get_page_template dosya dahil etme açığı. Sadece tespit. İzinli laboratuvar."},
-"nextforge":{"h1":"NextForge: açık tablosu, hazır exploit değil","lead":"Tek dosya. İzinli bir Next.js laboratuvarına yönelt. App Router, Pages, middleware ve Turbopack yapısını tanır, yalnızca uyan türü yakar, curl ve rapor parçası yazdırır. Sen istemedikçe kabuk kapalı kalır.","desc":"NextForge v2.1. Tek dosyalık Next.js laboratuvar tarayıcısı. Hedefi tanır, uyan RCE / SSRF / middleware türünü dener, curl ve rapor parçası verir."},
-"scheme-token":{"h1":"Doğrulanmamış şemada erişim tokenı","lead":"Rootsuz AndroScope oturumu. Üreticinin görselleri çıkarıldı. JWT'ler, çerezler, e-postalar ve gerçek hesap kimlikleri bu sayfada yok.","desc":"Gizlenmiş AndroScope vakası: sunucu, tam bir OAuth Bearer tokenını 302 ile özel şemaya gönderiyor. Uygulama seçicide araya girme türü."},
-"gitlab-sniper":{"h1":"Girişsiz dosya okuma türü","lead":"Kendi sunucunda çalışan GitLab CE/EE, depo yükleme alanından gelen tam yolu authenticate! çalışmadan önce açıyordu. Workhorse yolu kaçırdı, Puma çözdü. Bu sayfa açık türünü ve tespit yöntemini anlatıyor. Açık araç GitHub'da duruyor.","desc":"CVE-2026-85706 saha notu. GitLab CE/EE'de Workhorse ve Puma yol çözme farkı. Sınıflandırma aracı, hazır exploit değil."},
-"msa-deeplink":{"h1":"Sahipsiz ms-msa şeması","lead":"Authenticator, giriş bilgisi taşıyan özel bir şema üretiyordu. Aynı uygulama o şemayı sahiplenmemişti. Bulgu sahipliktir. Bu sayfa ikinci bir Authenticator değil.","desc":"Saha notu: CVE-2026-26123. Authenticator ms-msa:// üretti ama sahiplenmedi. Yalnızca açık türü."},
-"keycloak-reset":{"h1":"Şifre sıfırlamada hesap ele geçirme","lead":"Keycloak şifremi unuttum akışı bağlanmamış bir seçiciyi kabul ediyor, sonra kullanıcı kimliği tokenı olmadan e-posta adımını başarılı sayıyordu. Şifre formu e-posta tıklanmadan açılıyordu. Bu sayfa açık türünü anlatıyor, hazır exploit vermiyor.","desc":"CVE-2026-18963 saha notu. Keycloak şifre sıfırlama. Bağlanmamış seçici ve doğrulanmamış e-posta adımı. Yalnızca açık türü."},
-"artifactory-join":{"h1":"Boş katılım anahtarı, yönetici tokenı","lead":"Kendi sunucunda çalışan Artifactory Access, boş bir küme katılım anahtarına güveniyordu. 7.161.19 üzerindeki laboratuvar oturumu yönetici yetkili bir oturum yazdırdı. Sunucu ve token bu sayfada yok.","desc":"CVE-2026-82329 saha notu. Kendi sunucundaki Artifactory boş katılım anahtarına güvendi. Laboratuvar görüntüsü. Sunucu ve token çıkarıldı."},
-"provider-sqli":{"h1":"Provider seçimi doğrudan SQL","lead":"Dışa açık provider, çağıranın selection metnini alıp sorguya yapıştırıyordu. Parametre bağlama onu hiç görmedi.","desc":"AndroScope saha notu: dışa açık ContentProvider selection değerini birleştiriyor. Bu sayfada saldırı içeriği yok."},
-"dex-load":{"h1":"Yazılabilir yoldan DEX","lead":"Süreç, uygulamanın imzalamadığı bir yazma işleminden sonra DEX yüklüyordu. Bu, süreç içinde kod çalıştırmadır. Bu sayfada ikinci bir APK yok.","desc":"AndroScope saha notu: uygulama, başkasının yazabildiği bir yoldan kod yüklüyor. Yükleme aracı yok."},
-"jsbridge-rce":{"h1":"Yanlış sayfaya açılan köprü","lead":"WebView'in yüklediği her belgeye bir Java nesnesi ekleniyordu. O belge uygulamanın kendisi değildi.","desc":"AndroScope saha notu: addJavascriptInterface, uygulamanın sahibi olmadığı bir belgeden erişilebilir. Köprü aracı yok."},
-"conscrypt-mainline":{"h1":"CA listesi Conscrypt'in","lead":"Mainline, Conscrypt'i kendi takvimiyle yayımlar. Süreç, yamaladığını sandığın depoyu yüklemez.","desc":"AndroScope saha notu: CA listesi Mainline Conscrypt'in elinde. Kullanıcı CA'sı, sürecin yüklediği depo değil.","steps":[["Sorun","Kullanıcı CA'sı kurulu. El sıkışma yine başarısız. Conscrypt APEX deposu kazandı."],["Yöntem","Laboratuvar sürecinde AndroScope TLS gözlemcisi + istek analizi."],["Kanıt","Sağlayıcı Conscrypt. APEX cacerts mevcut. Kullanıcı CA'sı yüklenen listede yok."],["Sonuç","Depo yolunu yaz. Neyi amaçlıyorsan onu sabitle. Yeniden bağlama tarifi burada yok."]]},
-"wallet-link":{"h1":"Cüzdan bağlama, sabit istemci kimliği","lead":"Tek laboratuvar cüzdanında dört açık türü. Üretici sunucuları, PIN istemci kimliği, hesap dosyaları ve dokunma betikleri bu sayfada yok.","desc":"Gizlenmiş saha notu: sabit PIN istemci kimliği, bot denetimi olmayan bağlama API'si, bağlantı kesince sıfırlama, emülatör durumu. Üretici ve gizli bilgiler çıkarıldı.","steps":[["Sorun","Sabit PIN istemci kimliği ve iş yeri hakkını sıfırlayan bağlantı kesme."],["Yöntem","İzinli emülatör oturumunda açık dosya incelemesi + laboratuvar durumu. Ödeme yok."],["Kanıt","İstemci kimliği kabul edildi (401 değil). Bağlama denemelerinde bot denetimi yoktu. Uygulama taklit telefon iziyle çalıştı."],["Sonuç","Kimliği değiştir. Oturumlara bağla. Ödeme durumunu bağlantı kesilse de sakla. Keserken ek doğrulama iste."]]},
-"intent-redir":{"h1":"Intent yönlendirme","lead":"Dışa açık yönlendirici. İçine konmuş Intent. İzin listesi olmadan startActivity. targetSdk 34.","desc":"Saha notu: dışa açık yönlendirici içteki Intent extra değerini başlatıyor. Safer Intents devrede değil.","steps":[["Sorun",".RouterActivity bir extra Intent'i dışa açıp kendi kimliğiyle başlatıyordu."],["Yöntem","İzinli laboratuvar kopyasında manifest + çağrı noktası. İçerik yayımlanmadı."],["Kanıt","getParcelableExtra → startActivity. targetSdk 34. Safer Intents kapalı."],["Sonuç","Yabancı Intent başlatmayı bırak. targetSdk 36. removeLaunchSecurityProtection çağırma."]]},
-"fileprovider":{"h1":"FileProvider, root-path","lead":"paths.xml dosya sisteminin kökünü açıyordu. grantUriPermissions açıktı. Paylaşım ekranı content:// adresleri üretiyordu.","desc":"Saha notu: laboratuvar Android uygulamasında FileProvider root-path ve grantUriPermissions.","steps":[["Sorun","Provider ağacı / dizininden başlıyordu ve izinler kalıcıydı."],["Yöntem","İzinli laboratuvar APK'sında manifest + res/xml/paths.xml."],["Kanıt","root-path name=root path=. grantUriPermissions=true."],["Sonuç","Yalnızca files-path veya cache-path. Adresi daralt. Paylaşım kapanınca izni geri al."]]},
-"webview-intent":{"h1":"WebView, intent://","lead":"shouldOverrideUrlLoading adresi Intent olarak çözüp başlatıyordu. https şartı yoktu.","desc":"Saha notu: WebView shouldOverrideUrlLoading intent:// adresini çözüp startActivity çağırdı.","steps":[["Sorun","WebView içindeki bir sayfa, uygulamadan Intent başlatmasını isteyebiliyordu."],["Yöntem","İzinli laboratuvar kopyasında istemcinin override metodunu izle."],["Kanıt","Intent.parseUri(url) → startActivity. intent:// kabul edildi."],["Sonuç","Yalnızca https kabul et. Belge adresini asla parseUri ile startActivity'ye verme."]]},
-"sdk-proxy":{"h1":"Vekili SDK dışa açmış","lead":"Uygulama temiz görünüyor. AAR, içteki Intent'i uygulama kimliğiyle başlatan dışa açık bir ProxyActivity eklemiş.","desc":"Saha notu: üçüncü taraf AAR, içteki Intent'i uygulama kimliğiyle başlatan bir vekil ekranı dışa açmış.","steps":[["Sorun","Yönlendiriciyi uygulama dışa açmadı. Bağımlılık açtı."],["Yöntem","İzinli laboratuvar APK'sında birleştirilmiş manifest + DEX."],["Kanıt","lab.engage.ProxyActivity dışa açık. Extra Intent → startActivity."],["Sonuç","AAR'ı güncelle. Ekrana tools:node=\"remove\" koy. targetSdk'yı bekleme."]]},
-"deeplink-auth":{"h1":"Giriş akışına deep link","lead":"Dışa açık kapı, sunucu izin listesi yok, öbür tarafta özel giriş ekranı. Yalnızca laboratuvar adları.","desc":"Gizlenmiş saha notu: sunucu izin listesi olmayan dışa açık deep link işleyici, özel giriş ekranına aktarıyor.","steps":[["Sorun","Dışa açık işleyici, uygulama şemasında her sunucuyu kabul edip girişe aktarıyordu."],["Yöntem","İzinli laboratuvar kopyasında 14. modül. Manifest filtresi ve çalışma zamanındaki Intent."],["Kanıt","pathPrefix /auth. Sunucu denetlenmiyor. Fazladan next değeri .AuthFlow'a ulaştı."],["Sonuç","Sunucu ve yol için izin listesi. Metin parçası denetimini bırak. Girişi ham extra değerleriyle başlatma."]]},
-"wireless-adb":{"h1":"Kablosuz hata ayıklama, erken verilen güven","lead":"Uygulama hatası değil, platform türü. AndroScope hata ayıklama yüzeyini bildirir. Bu sayfa shell açmıyor.","desc":"Kablosuz hata ayıklama / adbd güven türü üzerine saha notu (CVE-2026-0073). Yalnızca durum. Shell aracı yok. Kaynak belirtildi.","steps":[["Sorun","Kablosuz hata ayıklama yerel ağda açık kalmış. adbd, güvenmemesi gereken bir cihaza güvenebiliyor."],["Yöntem","Yalnızca durumu oku: ayar açık mı, dinleme kapısı türü, yama düzeyi, eşleştirme kaydı var mı."],["Kanıt","Açık tür CVE-2026-0073. Aynı yerel ağ, özellik açıkken dokunuş gerekmiyor."],["Sonuç","Yama ≥ 2026-05-01. Özelliği kapat. Kafe ağını laboratuvar sayma."]]},
-"jwt-hardcoded":{"h1":"Açık JavaScript'te sabit yazılmış erişim tokenı","lead":"AndroScope PREPARE adımındaki metin aramasının aynısı: açık panel dosyasında JWT düzenli ifadesi. Üretici sunucusu, çalışan, kiracı ve token gövdesi çıkarıldı.","desc":"Gizlenmiş saha vakası: çalışana ait Entra erişim tokenı, açık panelin JavaScript dosyasında sabit yazılmış.","steps":[["Sorun","Canlı JS dosyası, rollerinde Admin olan geçerli bir çalışan Entra tokenı taşıyordu."],["Yöntem","Panele girişsiz GET, betik adreslerini çıkar, JWT düzenli ifadesi. AndroScope'un DEX metinlerinde yaptığı arama."],["Kanıt","Dosya adındaki tarih iat ile uyuştu. Alanlar: e-posta türü, tid, aud, Admin. Token gövdesi yayımlanmadı."],["Sonuç","Süresi dolmuş kopya. Yine de geliştirme süreci hatası. Çözüm: değerleri çıkar, yenile, sunucuyu tara."]]},
-"mtls-lab":{"h1":"Cihazda mTLS","lead":"AndroScope'ta zaten bir mTLS gözlemcisi var. Bu yazı yüzeyi anlatıyor, açık bir kırma aracı vermiyor.","desc":"AndroScope saha notu: istemci sertifikaları yazılımda mı AndroidKeyStore'da mı. Atlatma aracı yok.","steps":[["Sorun","İstemci anahtarı AndroidKeyStore'da değil, yazılım PKCS12 içinde duruyordu."],["Yöntem","İzinli laboratuvar sürecinde AndroScope mTLS gözlemcisi."],["Kanıt","Depo türü yazıldı. O ad için KeyStore kullanılmamış."],["Sonuç","Anahtarı KeyStore / StrongBox içinde tut. Çıkarma tarifi burada yok."]]},
-"creds-query":{"h1":"Adres satırında şifre","lead":"İzinli laboratuvar kopyasında AndroScope çalışması. Asıl cihaz görüntüleri yeniden çizildi. Üretici sunucusu ve gizli bilgiler çıkarıldı.","desc":"İzinli laboratuvar kopyasında AndroScope çalışması. Şifre sorgu satırında. Üretici sunucusu ve gizli bilgiler çıkarıldı.","steps":[["Sorun","Giriş POST isteği e-postayı ve şifreyi sorgu satırına koyuyordu."],["Yöntem","AndroScope, izinli laboratuvar kopyasında RN ağ köprüsünü izledi."],["Kanıt","Adres + hata SDK izi + keychain yazımı. Şifre burada gizlendi."],["Sonuç","Alanları POST gövdesine taşı. Giriş yolunu temizle."]]},
-"oauth-scheme":{"h1":"Özel şema, PKCE yok","lead":"İzinli laboratuvar kopyasında AndroScope oturumu. Üreticiyi belli eden her şey çıkarıldı. Bu sayfada exploit aracı yok.","desc":"Gizlenmiş AndroScope vakası: açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.","steps":[["Sorun","Açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi."],["Yöntem","İzinli laboratuvar kopyasında Giriş yap sırasında Intent.getData."],["Kanıt","Yetki adresinde code_challenge yok. Dönüş vulnauth:// üzerinde code= taşıdı."],["Sonuç","PKCE S256 + doğrulanmış App Links. Açık yakalama aracı yok."]]}
+ "car-scheme": {
+  "h1": "Sahipsiz araç uygulaması şeması",
+  "lead": "Bağlantılı araçlar için bir Android uygulaması girişi, yetki kodunu <code>carapp://redirect</code> adresine göndererek bitiriyor. Android özel şemanın sahibini doğrulamaz. Hiç izni olmayan 12 KB'lık bir laboratuvar uygulaması kodu aldı. Üretici adı ve tokenlar çıkarıldı.",
+  "desc": "Android araç uygulaması. Doğrulanmamış özel şemada OAuth kodu. AndroScope oturumu. Kendi hesabım."
+ },
+ "wpsniper": {
+  "h1": "WPSniper: açığın türü, hazır exploit değil",
+  "lead": "WordPress <code>get_page_template()</code>, etkin temanın dışındaki okunabilir yerel bir <code>.php</code> dosyasını dahil edebiliyor. WPSniper siteyi tanır, yayımlanmış bir sayfa seçer ve yalnızca güçlü bir PEAR izi sadece deneme yanıtında varsa VULN yazar.",
+  "desc": "CVE-2026-87902 tespit aracı. get_page_template dosya dahil etme açığı. Sadece tespit. İzinli laboratuvar."
+ },
+ "nextforge": {
+  "h1": "NextForge: açık tablosu, hazır exploit değil",
+  "lead": "Tek dosya. İzinli bir Next.js laboratuvarına yönelt. App Router, Pages, middleware ve Turbopack yapısını tanır, yalnızca uyan türü yakar, curl ve rapor parçası yazdırır. Sen istemedikçe kabuk kapalı kalır.",
+  "desc": "NextForge v2.1. Tek dosyalık Next.js laboratuvar tarayıcısı. Hedefi tanır, uyan RCE / SSRF / middleware türünü dener, curl ve rapor parçası verir."
+ },
+ "scheme-token": {
+  "h1": "Doğrulanmamış şemada erişim tokenı",
+  "lead": "Rootsuz AndroScope oturumu. Üreticinin görselleri çıkarıldı. JWT'ler, çerezler, e-postalar ve gerçek hesap kimlikleri bu sayfada yok.",
+  "desc": "Gizlenmiş AndroScope vakası: sunucu, tam bir OAuth Bearer tokenını 302 ile özel şemaya gönderiyor. Uygulama seçicide araya girme türü."
+ },
+ "gitlab-sniper": {
+  "h1": "Girişsiz dosya okuma türü",
+  "lead": "Kendi sunucunda çalışan GitLab CE/EE, depo yükleme alanından gelen tam yolu authenticate! çalışmadan önce açıyordu. Workhorse yolu kaçırdı, Puma çözdü. Bu sayfa açık türünü ve tespit yöntemini anlatıyor. Açık araç GitHub'da duruyor.",
+  "desc": "CVE-2026-85706 saha notu. GitLab CE/EE'de Workhorse ve Puma yol çözme farkı. Sınıflandırma aracı, hazır exploit değil."
+ },
+ "msa-deeplink": {
+  "h1": "Sahipsiz ms-msa şeması",
+  "lead": "Authenticator, giriş bilgisi taşıyan özel bir şema üretiyordu. Aynı uygulama o şemayı sahiplenmemişti. Bulgu sahipliktir. Bu sayfa ikinci bir Authenticator değil.",
+  "desc": "Saha notu: CVE-2026-26123. Authenticator ms-msa:// üretti ama sahiplenmedi. Yalnızca açık türü."
+ },
+ "keycloak-reset": {
+  "h1": "Şifre sıfırlamada hesap ele geçirme",
+  "lead": "Keycloak şifremi unuttum akışı bağlanmamış bir seçiciyi kabul ediyor, sonra kullanıcı kimliği tokenı olmadan e-posta adımını başarılı sayıyordu. Şifre formu e-posta tıklanmadan açılıyordu. Bu sayfa açık türünü anlatıyor, hazır exploit vermiyor.",
+  "desc": "CVE-2026-18963 saha notu. Keycloak şifre sıfırlama. Bağlanmamış seçici ve doğrulanmamış e-posta adımı. Yalnızca açık türü."
+ },
+ "artifactory-join": {
+  "h1": "Boş katılım anahtarı, yönetici tokenı",
+  "lead": "Kendi sunucunda çalışan Artifactory Access, boş bir küme katılım anahtarına güveniyordu. 7.161.19 üzerindeki laboratuvar oturumu yönetici yetkili bir oturum yazdırdı. Sunucu ve token bu sayfada yok.",
+  "desc": "CVE-2026-82329 saha notu. Kendi sunucundaki Artifactory boş katılım anahtarına güvendi. Laboratuvar görüntüsü. Sunucu ve token çıkarıldı."
+ },
+ "provider-sqli": {
+  "h1": "Provider seçimi doğrudan SQL",
+  "lead": "Dışa açık provider, çağıranın selection metnini alıp sorguya yapıştırıyordu. Parametre bağlama onu hiç görmedi.",
+  "desc": "AndroScope saha notu: dışa açık ContentProvider selection değerini birleştiriyor. Bu sayfada saldırı içeriği yok."
+ },
+ "dex-load": {
+  "h1": "Yazılabilir yoldan DEX",
+  "lead": "Süreç, uygulamanın imzalamadığı bir yazma işleminden sonra DEX yüklüyordu. Bu, süreç içinde kod çalıştırmadır. Bu sayfada ikinci bir APK yok.",
+  "desc": "AndroScope saha notu: uygulama, başkasının yazabildiği bir yoldan kod yüklüyor. Yükleme aracı yok."
+ },
+ "jsbridge-rce": {
+  "h1": "Yanlış sayfaya açılan köprü",
+  "lead": "WebView'in yüklediği her belgeye bir Java nesnesi ekleniyordu. O belge uygulamanın kendisi değildi.",
+  "desc": "AndroScope saha notu: addJavascriptInterface, uygulamanın sahibi olmadığı bir belgeden erişilebilir. Köprü aracı yok."
+ },
+ "conscrypt-mainline": {
+  "h1": "CA listesi Conscrypt'in",
+  "lead": "Mainline, Conscrypt'i kendi takvimiyle yayımlar. Süreç, yamaladığını sandığın depoyu yüklemez.",
+  "desc": "AndroScope saha notu: CA listesi Mainline Conscrypt'in elinde. Kullanıcı CA'sı, sürecin yüklediği depo değil.",
+  "steps": [
+   [
+    "Sorun",
+    "Kullanıcı CA'sı kurulu. El sıkışma yine başarısız. Conscrypt APEX deposu kazandı."
+   ],
+   [
+    "Yöntem",
+    "Laboratuvar sürecinde AndroScope TLS gözlemcisi + istek analizi."
+   ],
+   [
+    "Kanıt",
+    "Sağlayıcı Conscrypt. APEX cacerts mevcut. Kullanıcı CA'sı yüklenen listede yok."
+   ],
+   [
+    "Sonuç",
+    "Depo yolunu yaz. Neyi amaçlıyorsan onu sabitle. Yeniden bağlama tarifi burada yok."
+   ]
+  ]
+ },
+ "wallet-link": {
+  "h1": "Cüzdan bağlama, sabit istemci kimliği",
+  "lead": "Tek laboratuvar cüzdanında dört açık türü. Üretici sunucuları, PIN istemci kimliği, hesap dosyaları ve dokunma betikleri bu sayfada yok.",
+  "desc": "Gizlenmiş saha notu: sabit PIN istemci kimliği, bot denetimi olmayan bağlama API'si, bağlantı kesince sıfırlama, emülatör durumu. Üretici ve gizli bilgiler çıkarıldı.",
+  "steps": [
+   [
+    "Sorun",
+    "Sabit PIN istemci kimliği ve iş yeri hakkını sıfırlayan bağlantı kesme."
+   ],
+   [
+    "Yöntem",
+    "İzinli emülatör oturumunda açık dosya incelemesi + laboratuvar durumu. Ödeme yok."
+   ],
+   [
+    "Kanıt",
+    "İstemci kimliği kabul edildi (401 değil). Bağlama denemelerinde bot denetimi yoktu. Uygulama taklit telefon iziyle çalıştı."
+   ],
+   [
+    "Sonuç",
+    "Kimliği değiştir. Oturumlara bağla. Ödeme durumunu bağlantı kesilse de sakla. Keserken ek doğrulama iste."
+   ]
+  ]
+ },
+ "intent-redir": {
+  "h1": "Intent yönlendirme",
+  "lead": "Dışa açık yönlendirici. İçine konmuş Intent. İzin listesi olmadan startActivity. targetSdk 34.",
+  "desc": "Saha notu: dışa açık yönlendirici içteki Intent extra değerini başlatıyor. Safer Intents devrede değil.",
+  "steps": [
+   [
+    "Sorun",
+    ".RouterActivity bir extra Intent'i dışa açıp kendi kimliğiyle başlatıyordu."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar kopyasında manifest + çağrı noktası. İçerik yayımlanmadı."
+   ],
+   [
+    "Kanıt",
+    "getParcelableExtra → startActivity. targetSdk 34. Safer Intents kapalı."
+   ],
+   [
+    "Sonuç",
+    "Yabancı Intent başlatmayı bırak. targetSdk 36. removeLaunchSecurityProtection çağırma."
+   ]
+  ]
+ },
+ "fileprovider": {
+  "h1": "FileProvider, root-path",
+  "lead": "paths.xml dosya sisteminin kökünü açıyordu. grantUriPermissions açıktı. Paylaşım ekranı content:// adresleri üretiyordu.",
+  "desc": "Saha notu: laboratuvar Android uygulamasında FileProvider root-path ve grantUriPermissions.",
+  "steps": [
+   [
+    "Sorun",
+    "Provider ağacı / dizininden başlıyordu ve izinler kalıcıydı."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar APK'sında manifest + res/xml/paths.xml."
+   ],
+   [
+    "Kanıt",
+    "root-path name=root path=. grantUriPermissions=true."
+   ],
+   [
+    "Sonuç",
+    "Yalnızca files-path veya cache-path. Adresi daralt. Paylaşım kapanınca izni geri al."
+   ]
+  ]
+ },
+ "webview-intent": {
+  "h1": "WebView, intent://",
+  "lead": "shouldOverrideUrlLoading adresi Intent olarak çözüp başlatıyordu. https şartı yoktu.",
+  "desc": "Saha notu: WebView shouldOverrideUrlLoading intent:// adresini çözüp startActivity çağırdı.",
+  "steps": [
+   [
+    "Sorun",
+    "WebView içindeki bir sayfa, uygulamadan Intent başlatmasını isteyebiliyordu."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar kopyasında istemcinin override metodunu izle."
+   ],
+   [
+    "Kanıt",
+    "Intent.parseUri(url) → startActivity. intent:// kabul edildi."
+   ],
+   [
+    "Sonuç",
+    "Yalnızca https kabul et. Belge adresini asla parseUri ile startActivity'ye verme."
+   ]
+  ]
+ },
+ "sdk-proxy": {
+  "h1": "Vekili SDK dışa açmış",
+  "lead": "Uygulama temiz görünüyor. AAR, içteki Intent'i uygulama kimliğiyle başlatan dışa açık bir ProxyActivity eklemiş.",
+  "desc": "Saha notu: üçüncü taraf AAR, içteki Intent'i uygulama kimliğiyle başlatan bir vekil ekranı dışa açmış.",
+  "steps": [
+   [
+    "Sorun",
+    "Yönlendiriciyi uygulama dışa açmadı. Bağımlılık açtı."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar APK'sında birleştirilmiş manifest + DEX."
+   ],
+   [
+    "Kanıt",
+    "lab.engage.ProxyActivity dışa açık. Extra Intent → startActivity."
+   ],
+   [
+    "Sonuç",
+    "AAR'ı güncelle. Ekrana tools:node=\"remove\" koy. targetSdk'yı bekleme."
+   ]
+  ]
+ },
+ "deeplink-auth": {
+  "h1": "Giriş akışına deep link",
+  "lead": "Dışa açık kapı, sunucu izin listesi yok, öbür tarafta özel giriş ekranı. Yalnızca laboratuvar adları.",
+  "desc": "Gizlenmiş saha notu: sunucu izin listesi olmayan dışa açık deep link işleyici, özel giriş ekranına aktarıyor.",
+  "steps": [
+   [
+    "Sorun",
+    "Dışa açık işleyici, uygulama şemasında her sunucuyu kabul edip girişe aktarıyordu."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar kopyasında 14. modül. Manifest filtresi ve çalışma zamanındaki Intent."
+   ],
+   [
+    "Kanıt",
+    "pathPrefix /auth. Sunucu denetlenmiyor. Fazladan next değeri .AuthFlow'a ulaştı."
+   ],
+   [
+    "Sonuç",
+    "Sunucu ve yol için izin listesi. Metin parçası denetimini bırak. Girişi ham extra değerleriyle başlatma."
+   ]
+  ]
+ },
+ "wireless-adb": {
+  "h1": "Kablosuz hata ayıklama, erken verilen güven",
+  "lead": "Uygulama hatası değil, platform türü. AndroScope hata ayıklama yüzeyini bildirir. Bu sayfa shell açmıyor.",
+  "desc": "Kablosuz hata ayıklama / adbd güven türü üzerine saha notu (CVE-2026-0073). Yalnızca durum. Shell aracı yok. Kaynak belirtildi.",
+  "steps": [
+   [
+    "Sorun",
+    "Kablosuz hata ayıklama yerel ağda açık kalmış. adbd, güvenmemesi gereken bir cihaza güvenebiliyor."
+   ],
+   [
+    "Yöntem",
+    "Yalnızca durumu oku: ayar açık mı, dinleme kapısı türü, yama düzeyi, eşleştirme kaydı var mı."
+   ],
+   [
+    "Kanıt",
+    "Açık tür CVE-2026-0073. Aynı yerel ağ, özellik açıkken dokunuş gerekmiyor."
+   ],
+   [
+    "Sonuç",
+    "Yama ≥ 2026-05-01. Özelliği kapat. Kafe ağını laboratuvar sayma."
+   ]
+  ]
+ },
+ "jwt-hardcoded": {
+  "h1": "Açık JavaScript'te sabit yazılmış erişim tokenı",
+  "lead": "AndroScope PREPARE adımındaki metin aramasının aynısı: açık panel dosyasında JWT düzenli ifadesi. Üretici sunucusu, çalışan, kiracı ve token gövdesi çıkarıldı.",
+  "desc": "Gizlenmiş saha vakası: çalışana ait Entra erişim tokenı, açık panelin JavaScript dosyasında sabit yazılmış.",
+  "steps": [
+   [
+    "Sorun",
+    "Canlı JS dosyası, rollerinde Admin olan geçerli bir çalışan Entra tokenı taşıyordu."
+   ],
+   [
+    "Yöntem",
+    "Panele girişsiz GET, betik adreslerini çıkar, JWT düzenli ifadesi. AndroScope'un DEX metinlerinde yaptığı arama."
+   ],
+   [
+    "Kanıt",
+    "Dosya adındaki tarih iat ile uyuştu. Alanlar: e-posta türü, tid, aud, Admin. Token gövdesi yayımlanmadı."
+   ],
+   [
+    "Sonuç",
+    "Süresi dolmuş kopya. Yine de geliştirme süreci hatası. Çözüm: değerleri çıkar, yenile, sunucuyu tara."
+   ]
+  ]
+ },
+ "mtls-lab": {
+  "h1": "Cihazda mTLS",
+  "lead": "AndroScope'ta zaten bir mTLS gözlemcisi var. Bu yazı yüzeyi anlatıyor, açık bir kırma aracı vermiyor.",
+  "desc": "AndroScope saha notu: istemci sertifikaları yazılımda mı AndroidKeyStore'da mı. Atlatma aracı yok.",
+  "steps": [
+   [
+    "Sorun",
+    "İstemci anahtarı AndroidKeyStore'da değil, yazılım PKCS12 içinde duruyordu."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar sürecinde AndroScope mTLS gözlemcisi."
+   ],
+   [
+    "Kanıt",
+    "Depo türü yazıldı. O ad için KeyStore kullanılmamış."
+   ],
+   [
+    "Sonuç",
+    "Anahtarı KeyStore / StrongBox içinde tut. Çıkarma tarifi burada yok."
+   ]
+  ]
+ },
+ "creds-query": {
+  "h1": "Adres satırında şifre",
+  "lead": "İzinli laboratuvar kopyasında AndroScope çalışması. Asıl cihaz görüntüleri yeniden çizildi. Üretici sunucusu ve gizli bilgiler çıkarıldı.",
+  "desc": "İzinli laboratuvar kopyasında AndroScope çalışması. Şifre sorgu satırında. Üretici sunucusu ve gizli bilgiler çıkarıldı.",
+  "steps": [
+   [
+    "Sorun",
+    "Giriş POST isteği e-postayı ve şifreyi sorgu satırına koyuyordu."
+   ],
+   [
+    "Yöntem",
+    "AndroScope, izinli laboratuvar kopyasında RN ağ köprüsünü izledi."
+   ],
+   [
+    "Kanıt",
+    "Adres + hata SDK izi + keychain yazımı. Şifre burada gizlendi."
+   ],
+   [
+    "Sonuç",
+    "Alanları POST gövdesine taşı. Giriş yolunu temizle."
+   ]
+  ]
+ },
+ "oauth-scheme": {
+  "h1": "Özel şema, PKCE yok",
+  "lead": "İzinli laboratuvar kopyasında AndroScope oturumu. Üreticiyi belli eden her şey çıkarıldı. Bu sayfada exploit aracı yok.",
+  "desc": "Gizlenmiş AndroScope vakası: açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi.",
+  "steps": [
+   [
+    "Sorun",
+    "Açık Android istemcisinde PKCE'siz özel şema OAuth yönlendirmesi."
+   ],
+   [
+    "Yöntem",
+    "İzinli laboratuvar kopyasında Giriş yap sırasında Intent.getData."
+   ],
+   [
+    "Kanıt",
+    "Yetki adresinde code_challenge yok. Dönüş vulnauth:// üzerinde code= taşıdı."
+   ],
+   [
+    "Sonuç",
+    "PKCE S256 + doğrulanmış App Links. Açık yakalama aracı yok."
+   ]
+  ]
+ },
+ "sms-negative-length": {
+  "h1": "Eksi uzunluklu kısa mesaj",
+  "lead": "Hiçbir gelen kutusunun göstermediği bir mesaj, Android telefonda aramaları durdurabiliyor. Neden, kimsenin denetlemediği tek bir sayı. Araştırma Mark Blaszczyk'e ait, burada çizimlerle anlatılıyor.",
+  "desc": "CVE-2026-58882 (SMS of Death) üzerine saha notu: uzunluk nasıl eksiye döner, yeniden başlatmak neden yetmez, kendi kodunda ne aranmalı. Araştırma: Mark Blaszczyk.",
+  "steps": [
+   [
+    "Sorun",
+    "Veri taşıyan bir SMS kendi uzunluğunu bildiriyor, Android ona inanıyor."
+   ],
+   [
+    "Neden",
+    "Değer long türünden int türüne çevriliyor. 31 biti aşınca eksiye dönüyor."
+   ],
+   [
+    "Etki",
+    "Telefon süreci çöküyor, saklanan mesaj onu yeniden çökertiyor."
+   ],
+   [
+    "Sonuç",
+    "2026-11-01 yama düzeyi. Uzunluğu küçültmeden önce denetle."
+   ]
+  ]
+ },
+ "pixnapping": {
+  "h1": "Kronometreyle ekran okumak",
+  "lead": "Bir Android uygulaması süre ölçmek için izin istemez. Yedi araştırmacı bunu, diğer uygulamaların gösterdiğini okumanın yoluna çevirdi. Çalışmaları burada, oynatabileceğin bir canlandırmayla anlatılıyor.",
+  "desc": "Pixnapping (CVE-2025-48561) üzerine saha notu: izinsiz bir Android uygulaması çizim sürelerinden başka bir uygulamanın ekranını nasıl okuyor, canlandırmayla. Araştırma: Alan Wang ve arkadaşları.",
+  "steps": [
+   [
+    "Sorun",
+    "Ekrandaki giriş kodunu, hiçbir izin istemeyen bir uygulama okuyabiliyor."
+   ],
+   [
+    "Neden",
+    "Bulanıklık altında açık ve koyu pikselin çizimi farklı sürüyor."
+   ],
+   [
+    "Etki",
+    "Pixel telefonlarda altı haneli kod 30 saniyeden kısa sürede elde edildi."
+   ],
+   [
+    "Sonuç",
+    "İki yama. Sırları geç ve kısa süre göster."
+   ]
+  ]
+ },
+ "taptrap": {
+  "h1": "Dokunuş bir ekran yukarı gidiyor",
+  "lead": "Bir oyuna dokunuyorsun, dokunuşu göremediğin bir izin sorusu alıyor. Üst pencere yok, yalnızca bir animasyon var. TU Wien ve Bayreuth'tan bir araştırma, deneyebileceğin bir modelle anlatılıyor.",
+  "desc": "TapTrap üzerine saha notu: neredeyse görünmez bir Android giriş animasyonu dokunuşları gizli bir izin sorusuna nasıl aktarıyor ve kendi ekranların nasıl korunur. Araştırma: Philipp Beer ve arkadaşları.",
+  "steps": [
+   [
+    "Sorun",
+    "Dokunuşu alan ekran, kullanıcının gördüğü ekran değil."
+   ],
+   [
+    "Neden",
+    "Giriş animasyonunu açan taraf seçiyor, opaklık yüzde bire kadar inebiliyor."
+   ],
+   [
+    "Etki",
+    "Görünür bir soru olmadan verilen izinler. İncelenen uygulamaların yüzde 76,3'ü buna açık."
+   ],
+   [
+    "Sonuç",
+    "Aralık 2025 güncellemesi. Giriş bitmeden dokunuş kabul etme."
+   ]
+  ]
+ },
+ "lockscreen-dismiss": {
+  "h1": "Bir dismiss fazla",
+  "lead": "Bir SIM kart, bir PUK kodu ve kendiliğinden açılan kilitli bir telefon. David Schütz'ün bulduğu 70.000 dolarlık hata, adım adım.",
+  "desc": "CVE-2022-20465 (Pixel kilit ekranı atlatma) üzerine saha notu: iki doğru kod arasındaki yarış, düzeltmeden önce ve sonra adım adım. Araştırma: David Schütz.",
+  "steps": [
+   [
+    "Sorun",
+    "SIM kart sıfırlanınca kilitli bir Pixel açıldı."
+   ],
+   [
+    "Neden",
+    "dismiss() en üstteki ekranı kapattı, en üstteki ise az önce değişmişti."
+   ],
+   [
+    "Etki",
+    "Telefonu ve kendi SIM kartını elinde tutan herkese tam erişim."
+   ],
+   [
+    "Sonuç",
+    "Çağıran artık kastettiği ekranı söylüyor. Kasım 2022'de düzeltildi."
+   ]
+  ]
+ }
 }

@@ -15,7 +15,7 @@ def card(title, sub, img):
     <div class="l"><span class="b"><img src="{(root / "assets/t/carbon/img/lion.svg").as_uri()}"> mitsec</span><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p></div><img class="r" src="{img}">'''
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 630}); tmp = root / '.og.html'
-    jobs = [('default', 'Yunus Emre Öztaş', 'Security research, writeups and tools', 'wpsniper')] + [(c['slug'], 'AndroScope' if c['slug'] == 'androscope' else c['h1'], 'Rootless Android pentest framework' if c['slug'] == 'androscope' else c['cve'] or 'Writeup by Yunus Emre Öztaş', c['slug']) for c in cases]
+    jobs = [('default', 'Yunus Emre Öztaş', 'Security research, writeups and tools', 'wpsniper')] + [(c['slug'], 'AndroScope' if c['slug'] == 'androscope' else c['h1'], 'Rootless Android pentest framework' if c['slug'] == 'androscope' else c['cve'] or ('Research by ' + c['credit'] if c.get('credit') else 'Writeup by Yunus Emre Öztaş'), c['slug']) for c in cases]
     for name, t, s, m in jobs:
         tmp.write_text(card(t, s, (root / f'assets/t/carbon/maps/{m}.png').as_uri())); pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(120)
         pg.screenshot(path=str(out / f'{name}.png'))

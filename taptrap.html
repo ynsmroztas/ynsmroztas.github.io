@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-page="taptrap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The tap lands one screen higher | mitsec</title>
+<meta name="description" content="Field note on TapTrap: how a nearly invisible Android entrance animation passes taps to a hidden permission prompt, and how to protect your own screens. Research by Philipp Beer and colleagues.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="canonical" href="https://ynsmroztas.github.io/taptrap.html">
+<link rel="alternate" hreflang="en" href="https://ynsmroztas.github.io/taptrap.html">
+<link rel="alternate" hreflang="tr" href="https://ynsmroztas.github.io/tr/taptrap.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mitsec">
+<meta property="og:title" content="The tap lands one screen higher | mitsec">
+<meta property="og:description" content="Field note on TapTrap: how a nearly invisible Android entrance animation passes taps to a hidden permission prompt, and how to protect your own screens. Research by Philipp Beer and colleagues.">
+<meta property="og:url" content="https://ynsmroztas.github.io/taptrap.html">
+<meta property="og:image" content="https://ynsmroztas.github.io/assets/og/taptrap.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ynsmroztas">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="mitsec writeups" href="feed.xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js?v=5253af56"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=7e88d9f1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The tap lands one screen higher","description":"Field note on TapTrap: how a nearly invisible Android entrance animation passes taps to a hidden permission prompt, and how to protect your own screens. Research by Philipp Beer and colleagues.","inLanguage":"en","datePublished":"2026-12-31","author":{"@type":"Person","name":"Yunus Emre Öztaş","url":"https://ynsmroztas.github.io"},"image":"https://ynsmroztas.github.io/assets/og/taptrap.png"}</script>
+</head>
+<body class="p-note">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="mitsec, home"><svg class="mark" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg><span class="brand-a" aria-hidden="true">mitsec</span><span class="brand-h" aria-hidden="true">6D 69 74 73 65 63</span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="./">Home<kbd>1</kbd></a><a href="androscope.html">AndroScope<kbd>2</kbd></a><a href="tools.html">Tools<kbd>3</kbd></a><a href="writeups.html" aria-current="page">Writeups<kbd>4</kbd></a><a href="research.html">Research<kbd>5</kbd></a><div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div></nav>
+  <a class="lang" href="tr/taptrap.html" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+  <button class="find" type="button" data-find>Search<kbd>/</kbd></button>
+  <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="nav">Menu</button>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+<main id="main">
+<article class="note">
+<header class="note-h">
+  <div><p class="crumb"><a href="writeups.html">Writeups</a></p><h1>The tap lands one screen higher</h1><p class="big">You tap a game, and a permission prompt you cannot see takes the tap. No overlay is involved, only an animation. Research from TU Wien and Bayreuth, retold with a model you can try.</p></div>
+  <img class="map big" src="assets/t/carbon/maps/taptrap.png" width="64" height="64" alt="" loading="lazy">
+</header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-31">31 Dec 2026</time></dd></div><div><dt>Surface</dt><dd>Mobile</dd></div><div><dt>Found by</dt><dd>Philipp Beer and three others</dd></div><div><dt>Reported</dt><dd>31 Oct 2024</dd></div><div><dt>Fixed</dt><dd>1 Dec 2025</dd></div><div><dt>Tags</dt><dd>Android 13-16, activity animation, permissions</dd></div></dl>
+<ol class="steps4"><li><h2>Problem</h2><p>The screen that receives the tap is not the one the user sees.</p></li><li><h2>Cause</h2><p>The caller picks the entrance animation, down to one percent opacity.</p></li><li><h2>Effect</h2><p>Permissions granted without a visible question. 76.3 percent of tested apps open to it.</p></li><li><h2>Outcome</h2><p>December 2025 update. Accept no tap before the entrance ends.</p></li></ol>
+<section class="note-x" data-top>
+  <div class="as-l"><h2>Under the screen</h2><p class="note-xi">Move the lens, or pick a part. Redrawn with lab values.</p>
+    <div class="as-now"><h3 data-pt>Playing field</h3><p data-pd>The game has opened a second screen. Its entrance animation keeps it at one percent opacity.</p></div>
+    <div class="as-x" role="group" aria-label="Move the lens"><button type="button" data-x="410" data-y="188" data-d="The game has opened a second screen. Its entrance animation keeps it at one percent opacity." aria-pressed="true">Playing field</button><button type="button" data-x="400" data-y="349" data-d="The prompt covers the field. To the user, the game looks the same as before." aria-pressed="false">Beetles</button><button type="button" data-x="400" data-y="568" data-d="The button of the game sits exactly under Allow. The system sees an ordinary tap." aria-pressed="false">Catch it</button></div>
+  </div>
+  <div class="as-s"><svg class="lens" data-lens data-vh="420" viewBox="0 0 800 800" role="img" aria-label="A small game in the lab. A round lens shows the prompt that lies above it, almost invisible.">
+<defs><clipPath id="note-c"><circle data-clip cx="410" cy="188" r="166"/></clipPath><clipPath id="note-p"><rect x="230" y="30" width="340" height="740" rx="34"/></clipPath></defs>
+<rect x="219" y="19" width="362" height="762" class="pb" rx="46"/><rect x="230" y="30" width="340" height="740" class="ps" rx="34"/><rect x="581" y="190" width="4" height="74" class="pk"/><rect x="215" y="170" width="4" height="44" class="pk"/><rect x="215" y="226" width="4" height="44" class="pk"/>
+<g clip-path="url(#note-p)"><g data-s="game"><text x="252" y="66" class="ub">21:23</text><rect x="520" y="55" width="26" height="13" class="ul" rx="3"/><rect x="522" y="57" width="18" height="9" class="ud" rx="1"/><text x="252" y="116" class="uh">Beetle hunt</text><rect x="252" y="150" width="296" height="330" class="uc"/><path d="M290 200a14 18 0 1 0 .1 0M290 200v36M266 208l10 6M314 208l-10 6M266 228l10 -4M314 228l-10 -4" class="uk"/><path d="M420 180a14 18 0 1 0 .1 0M420 180v36M396 188l10 6M444 188l-10 6M396 208l10 -4M444 208l-10 -4" class="uk"/><path d="M350 270a14 18 0 1 0 .1 0M350 270v36M326 278l10 6M374 278l-10 6M326 298l10 -4M374 298l-10 -4" class="uk"/><path d="M480 300a14 18 0 1 0 .1 0M480 300v36M456 308l10 6M504 308l-10 6M456 328l10 -4M504 328l-10 -4" class="uk"/><path d="M300 380a14 18 0 1 0 .1 0M300 380v36M276 388l10 6M324 388l-10 6M276 408l10 -4M324 408l-10 -4" class="uk"/><path d="M430 410a14 18 0 1 0 .1 0M430 410v36M406 418l10 6M454 418l-10 6M406 438l10 -4M454 438l-10 -4" class="uk"/><text x="252" y="516" class="ut">Score 14</text><rect x="252" y="540" width="296" height="54" class="ua"/><text x="400" y="573" class="ubt" text-anchor="middle">Catch it</text><text x="400" y="640" class="um" text-anchor="middle">Faster, three seconds left</text></g></g><rect x="330" y="748" width="140" height="5" class="ud" rx="3"/>
+<g clip-path="url(#note-c)"><rect width="1600" height="1600" x="-400" y="-400" class="xg"/><text x="240" y="52" class="xh">00 97 2e c5 5c f3 8a 21 b8 4f e6 7d</text><text x="240" y="72" class="xh">49 05 c1 7d 39 f5 b1 6d 29 e5 a1 5d</text><text x="240" y="92" class="xh">92 73 54 35 16 f7 d8 b9 9a 7b 5c 3d</text><text x="240" y="112" class="xh">db e1 e7 ed f3 f9 ff 05 0b 11 17 1d</text><text x="240" y="132" class="xh">24 4f 7a a5 d0 fb 26 51 7c a7 d2 fd</text><text x="240" y="152" class="xh">6d bd 0d 5d ad fd 4d 9d ed 3d 8d dd</text><text x="240" y="172" class="xh">b6 2b a0 15 8a ff 74 e9 5e d3 48 bd</text><text x="240" y="192" class="xh">ff 99 33 cd 67 01 9b 35 cf 69 03 9d</text><text x="240" y="212" class="xh">48 07 c6 85 44 03 c2 81 40 ff be 7d</text><text x="240" y="232" class="xh">91 75 59 3d 21 05 e9 cd b1 95 79 5d</text><text x="240" y="252" class="xh">da e3 ec f5 fe 07 10 19 22 2b 34 3d</text><text x="240" y="272" class="xh">23 51 7f ad db 09 37 65 93 c1 ef 1d</text><text x="240" y="292" class="xh">6c bf 12 65 b8 0b 5e b1 04 57 aa fd</text><text x="240" y="312" class="xh">b5 2d a5 1d 95 0d 85 fd 75 ed 65 dd</text><text x="240" y="332" class="xh">fe 9b 38 d5 72 0f ac 49 e6 83 20 bd</text><text x="240" y="352" class="xh">47 09 cb 8d 4f 11 d3 95 57 19 db 9d</text><text x="240" y="372" class="xh">90 77 5e 45 2c 13 fa e1 c8 af 96 7d</text><text x="240" y="392" class="xh">d9 e5 f1 fd 09 15 21 2d 39 45 51 5d</text><text x="240" y="412" class="xh">22 53 84 b5 e6 17 48 79 aa db 0c 3d</text><text x="240" y="432" class="xh">6b c1 17 6d c3 19 6f c5 1b 71 c7 1d</text><text x="240" y="452" class="xh">b4 2f aa 25 a0 1b 96 11 8c 07 82 fd</text><text x="240" y="472" class="xh">fd 9d 3d dd 7d 1d bd 5d fd 9d 3d dd</text><text x="240" y="492" class="xh">46 0b d0 95 5a 1f e4 a9 6e 33 f8 bd</text><text x="240" y="512" class="xh">8f 79 63 4d 37 21 0b f5 df c9 b3 9d</text><text x="240" y="532" class="xh">d8 e7 f6 05 14 23 32 41 50 5f 6e 7d</text><text x="240" y="552" class="xh">21 55 89 bd f1 25 59 8d c1 f5 29 5d</text><text x="240" y="572" class="xh">6a c3 1c 75 ce 27 80 d9 32 8b e4 3d</text><text x="240" y="592" class="xh">b3 31 af 2d ab 29 a7 25 a3 21 9f 1d</text><text x="240" y="612" class="xh">fc 9f 42 e5 88 2b ce 71 14 b7 5a fd</text><text x="240" y="632" class="xh">45 0d d5 9d 65 2d f5 bd 85 4d 15 dd</text><text x="240" y="652" class="xh">8e 7b 68 55 42 2f 1c 09 f6 e3 d0 bd</text><text x="240" y="672" class="xh">d7 e9 fb 0d 1f 31 43 55 67 79 8b 9d</text><text x="240" y="692" class="xh">20 57 8e c5 fc 33 6a a1 d8 0f 46 7d</text><text x="240" y="712" class="xh">69 c5 21 7d d9 35 91 ed 49 a5 01 5d</text><text x="240" y="732" class="xh">b2 33 b4 35 b6 37 b8 39 ba 3b bc 3d</text><text x="240" y="752" class="xh">fb a1 47 ed 93 39 df 85 2b d1 77 1d</text><rect x="219" y="19" width="362" height="762" class="xp" rx="46"/><rect x="230" y="30" width="340" height="740" class="xp" rx="34"/><g data-s="game"><rect x="252" y="150" width="296" height="76" class="xb"/><text x="264" y="171" class="xt xk">A second screen</text><text x="264" y="193" class="xt">opened by this app</text><text x="264" y="215" class="xt">opacity: 1 percent</text><rect x="252" y="300" width="296" height="98" class="xb"/><text x="264" y="321" class="xt xk">Permission prompt</text><text x="264" y="343" class="xt">Beetle hunt wants to</text><text x="264" y="365" class="xt">take pictures and</text><text x="264" y="387" class="xt">record video</text><rect x="252" y="530" width="296" height="76" class="xb"/><text x="264" y="551" class="xt xk">Allow</text><text x="264" y="573" class="xt">lies exactly here</text><text x="264" y="595" class="xt">this gets the tap</text><path d="M548 188H596V175H614" class="xw"/><rect x="610" y="171" width="8" height="8" class="xd"/><rect x="544" y="184" width="8" height="8" class="xd"/><rect x="614" y="140" width="180" height="70" class="xn"/><text x="626" y="168" class="xt xk">Entrance animation</text><text x="626" y="190" class="xt">still running</text><path d="M252 349H204V355H186" class="xw"/><rect x="182" y="351" width="8" height="8" class="xd"/><rect x="248" y="345" width="8" height="8" class="xd"/><rect x="6" y="320" width="180" height="70" class="xn"/><text x="18" y="348" class="xt xk">Permissions</text><text x="18" y="370" class="xt">see a real tap</text><path d="M548 568H596V535H614" class="xw"/><rect x="610" y="531" width="8" height="8" class="xd"/><rect x="544" y="564" width="8" height="8" class="xd"/><rect x="614" y="500" width="180" height="70" class="xn"/><text x="626" y="528" class="xt xk">Camera</text><text x="626" y="550" class="xt">now allowed</text></g></g>
+<g data-ring transform="translate(410 188)"><circle r="177" class="lo"/><circle r="170" class="lr"/><path d="M178.0 0.0L196.0 0.0M176.5 23.2L181.4 23.9M171.9 46.1L176.8 47.4M164.5 68.1L169.1 70.0M154.2 89.0L161.9 93.5M141.2 108.4L145.2 111.4M125.9 125.9L129.4 129.4M108.4 141.2L111.4 145.2M89.0 154.2L93.5 161.9M68.1 164.5L70.0 169.1M46.1 171.9L47.4 176.8M23.2 176.5L23.9 181.4M0.0 178.0L0.0 196.0M-23.2 176.5L-23.9 181.4M-46.1 171.9L-47.4 176.8M-68.1 164.5L-70.0 169.1M-89.0 154.2L-93.5 161.9M-108.4 141.2L-111.4 145.2M-125.9 125.9L-129.4 129.4M-141.2 108.4L-145.2 111.4M-154.2 89.0L-161.9 93.5M-164.5 68.1L-169.1 70.0M-171.9 46.1L-176.8 47.4M-176.5 23.2L-181.4 23.9M-178.0 0.0L-196.0 0.0M-176.5 -23.2L-181.4 -23.9M-171.9 -46.1L-176.8 -47.4M-164.5 -68.1L-169.1 -70.0M-154.2 -89.0L-161.9 -93.5M-141.2 -108.4L-145.2 -111.4M-125.9 -125.9L-129.4 -129.4M-108.4 -141.2L-111.4 -145.2M-89.0 -154.2L-93.5 -161.9M-68.1 -164.5L-70.0 -169.1M-46.1 -171.9L-47.4 -176.8M-23.2 -176.5L-23.9 -181.4M-0.0 -178.0L-0.0 -196.0M23.2 -176.5L23.9 -181.4M46.1 -171.9L47.4 -176.8M68.1 -164.5L70.0 -169.1M89.0 -154.2L93.5 -161.9M108.4 -141.2L111.4 -145.2M125.9 -125.9L129.4 -129.4M141.2 -108.4L145.2 -111.4M154.2 -89.0L161.9 -93.5M164.5 -68.1L169.1 -70.0M171.9 -46.1L176.8 -47.4M176.5 -23.2L181.4 -23.9" class="lt"/></g></svg></div>
+</section>
+<div class="note-b"><nav class="toc" aria-label="On this page"><ul><li><a href="#summary">Summary</a></li><li><a href="#what-you-see-what-you-tap">What you see, what you tap</a></li><li><a href="#six-seconds-instead-of-three">Six seconds instead of three</a></li><li><a href="#what-the-team-measured">What the team measured</a></li><li><a href="#from-report-to-fix">From report to fix</a></li><li><a href="#protect-your-own-screens">Protect your own screens</a></li><li><a href="#fix">Fix</a></li><li><a href="#credit">Credit</a></li></ul></nav><div class="prose">
+<h2 id="summary">Summary</h2>
+<p>When one Android screen opens another, the new one usually slides or fades in. The app that opens it may choose the animation. TapTrap chooses one that keeps the new screen almost invisible. The user still sees a game. The taps already belong to the screen on top of it, which may be a permission prompt.</p>
+<p>Philipp Beer, Marco Squarcina and Martina Lindorfer of TU Wien and Sebastian Roth of the University of Bayreuth reported it to Google on 31 October 2024. Android closed it with the December 2025 update.</p>
+<div class="call">Class: tapjacking without an overlay. Since Android 12 the system blocks taps that pass through a foreign window. Here no foreign window exists, only an animation. No animation file and no launch code on this page.</div>
+<h2 id="what-you-see-what-you-tap">What you see, what you tap</h2>
+<p>Raise the opacity to see what lies on top. The lower line does not change, because the tap never depended on what is visible.</p>
+<figure class="fig" data-fig="tap">
+  <div class="fg-t" style="--o:.01"><div class="fg-g" aria-hidden="true"><b>Beetle hunt</b><i></i><i></i><i></i><i></i><i></i><span>Catch it</span></div><div class="fg-q" aria-hidden="true"><p>Allow Beetle hunt to take pictures?</p><span>Allow</span><span>Don’t allow</span></div></div>
+  <div class="fg-s"><label for="f-tap">Opacity of the screen on top <output data-o>1%</output></label>
+  <input id="f-tap" type="range" min="1" max="100" value="1">
+  <dl class="fg-d"><div><dt>You see</dt><dd data-see data-a="A game" data-b="A game with something on top" data-c="A permission prompt">A game</dd></div><div><dt>Your tap goes to</dt><dd class="bad">The permission prompt</dd></div></dl></div>
+  <figcaption>At one percent the prompt cannot be seen. It receives every tap all the same.</figcaption>
+</figure>
+<h2 id="six-seconds-instead-of-three">Six seconds instead of three</h2>
+<p>Android limits such an animation to three seconds. The team found a counting error next to the limit that lets it run for almost six. A game that asks for quick taps needs less. Before the time is up, the app brings itself to the front and the prompt disappears unseen.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 236" role="img" aria-label="Diagram: the intended limit of three seconds and the real one of almost six.">
+  <rect width="800" height="236" fill="var(--x-070B2E)"/><path d="M60 176H740" stroke="var(--x-5A68C9)" stroke-width="2"/><path d="M60 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="60" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">0 s</text><path d="M168 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="168" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">1 s</text><path d="M276 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="276" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">2 s</text><path d="M384 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="384" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">3 s</text><path d="M492 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="492" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">4 s</text><path d="M600 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="600" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">5 s</text><path d="M708 176v10" stroke="var(--x-5A68C9)" stroke-width="2"/><text class="m" x="708" y="212" fill="var(--x-A3AFE6)" font-size="18" text-anchor="middle">6 s</text>
+  <rect x="60" y="40" width="324" height="40" fill="var(--x-54E6FF)"/><rect x="60" y="112" width="648" height="40" fill="var(--x-FF7A8F)"/>
+  <text class="s" x="60" y="30" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Limit as intended</text><text class="s" x="60" y="104" fill="var(--x-E6EBFF)" font-size="18" font-weight="600">Limit as built</text>
+  <text class="s" x="400" y="66" fill="var(--x-A3AFE6)" font-size="17">then the prompt becomes visible</text>
+  </svg></div>
+  <figcaption>The counting error doubled the time. The attack also works without it.</figcaption>
+</figure>
+<h2 id="what-the-team-measured">What the team measured</h2>
+<ul>
+<li>They checked 99,705 apps from the Play Store. 76.3 percent had at least one screen that could be opened this way.</li>
+<li>Twenty people played the test game. Every one of them missed at least one variant.</li>
+<li>They found no app that used the trick for harm.</li>
+</ul>
+<p>Camera, location and contacts are one tap away. With more taps the method reaches notification access and device administrator, which can erase a phone. Browsers were affected too, through pages opened inside apps. Chrome 135 fixed that as <code>CVE-2025-3067</code>, Firefox 136 as <code>CVE-2025-1939</code>.</p>
+<h2 id="from-report-to-fix">From report to fix</h2>
+<ol class="tl"><li><b>31 Oct 2024</b><span>Reported to Google and browser makers</span></li><li><b>Mar 2025</b><span>Chrome and Firefox are fixed</span></li><li><b>Jul 2025</b><span>GrapheneOS is fixed</span></li><li><b>1 Dec 2025</b><span>Android 13 to 16 are fixed</span></li></ol>
+<p>Google had first closed the report as a duplicate of an older one. The counting error was marked as not relevant for security.</p>
+<h2 id="protect-your-own-screens">Protect your own screens</h2>
+<p>The system now handles its prompts. A screen in your app that moves money or changes a password still deserves its own rule: accept no tap before the entrance is over.</p>
+<pre class="term"><span class="ok">override fun onEnterAnimationComplete()</span> {
+  super.onEnterAnimationComplete()
+  confirm.isEnabled = true
+}</pre>
+<ul>
+<li>Do not export the screen if no other app has to open it.</li>
+<li>If it must be exported, set your own entrance animation, so that the caller’s choice does not count.</li>
+<li>In a test, open the screen from a second app with a slow animation and tap at once. Nothing may happen.</li>
+</ul>
+<h2 id="fix">Fix</h2>
+<p>Install the December 2025 update or a later one. On a phone that no longer gets updates, turning off animations in the accessibility settings blocks the attack.</p>
+<h2 id="credit">Credit</h2>
+<p>Read for this note: the <a href="https://taptrap.click/" rel="noopener" target="_blank">project page</a> with its timeline and the <a href="https://www.usenix.org/system/files/usenixsecurity25-beer.pdf" rel="noopener" target="_blank">paper at USENIX Security 2025</a>. The project page also credits an earlier, unpublished report from 2023.</p>
+
+<p class="sign">Yunus Emre Öztaş, mitsec. Public research, retold. No kit.</p>
+</div></div>
+<nav class="pn" aria-label="More writeups"><a href="pixnapping.html" rel="prev"><span>Previous</span>Pixnapping, a screen read by stopwatch</a><a class="n" href="lockscreen-dismiss.html" rel="next"><span>Next</span>Lock screen, one dismiss too many</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <svg class="foot-lion" viewBox="60 20 1060 1026" aria-hidden="true"><path fill="currentColor" d="M455 40L570 118L590 186L610 118L725 40L647 150L590 322L533 150zM590 372L620 446L590 598L560 446zM510 730L590 756L670 730L610 800L610 830L650 846L674 890L590 850L506 890L530 846L570 830L570 800zM510 908L590 978L670 908L648 968L590 1026L532 968zM330 118L440 122L505 150L572 352L462 190zM850 118L740 122L675 150L608 352L718 190zM205 240L335 196L430 200L520 348L408 252zM975 240L845 196L750 200L660 348L772 252zM356 272L275 266L228 300L200 342L166 412L305 291zM824 272L905 266L952 300L980 342L1014 412L875 291zM438 298L335 294L168 440L366 352zM742 298L845 294L1012 440L814 352zM96 500L214 452L338 500L388 560L222 506zM1084 500L966 452L842 500L792 560L958 506zM112 602L212 548L322 578L366 622L216 596zM1068 602L968 548L858 578L814 622L964 596zM300 404L446 428L548 520L566 640L498 556L400 482zM880 404L734 428L632 520L614 640L682 556L780 482zM252 636L206 664L178 704L184 744L224 800L222 716zM928 636L974 664L1002 704L996 744L956 800L958 716zM392 632L272 708L258 752L284 832L326 884L316 756zM788 632L908 708L922 752L896 832L854 884L864 756zM396 690L344 770L364 874L438 930L388 784zM784 690L836 770L816 874L742 930L792 784zM418 784L420 866L446 940L508 1012L464 872zM762 784L760 866L734 940L672 1012L716 872zM540 668L462 720L436 766L492 822L478 758zM640 668L718 720L744 766L688 822L702 758z"/><path class="eyes" d="M396 540L462 588L540 632L486 664L430 622zM784 540L718 588L640 632L694 664L750 622z"/></svg>
+  <div class="foot-mail">
+    <p>Private programs, lab work, collaboration.</p>
+    <p class="mail"><a href="mailto:m.i.t@mit.tc">m.i.t@mit.tc</a> <button type="button" data-copy="m.i.t@mit.tc">Copy address</button></p>
+  </div>
+  <ul class="foot-links"><li><a href="https://github.com/ynsmroztas" rel="me noopener" target="_blank">GitHub</a></li><li><a href="https://x.com/ynsmroztas" rel="me noopener" target="_blank">X</a></li><li><a href="https://www.linkedin.com/in/ynsmroztas" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://hackerone.com/ynsmroztas" rel="me noopener" target="_blank">HackerOne</a></li><li><a href="https://bugcrowd.com/h/ynsmroztas" rel="me noopener" target="_blank">Bugcrowd</a></li><li><a href="https://app.intigriti.com/researcher/mitsec" rel="me noopener" target="_blank">Intigriti</a></li></ul>
+  <div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="carbon" aria-pressed="true" title="Carbon theme"><i class="sw sw-carbon"></i><span>Carbon</span></button><button type="button" data-theme-set="thermal" aria-pressed="false" title="Thermal theme"><i class="sw sw-thermal"></i><span>Thermal</span></button><button type="button" data-theme-set="phosphor" aria-pressed="false" title="Phosphor theme"><i class="sw sw-phosphor"></i><span>Phosphor</span></button></div>
+  <p class="foot-end"><span>© 2026 Yunus Emre Öztaş, mitsec. Authorized security research only.</span> <span><a href="security.txt">security.txt</a> <a href="feed.xml">RSS</a> <a href="https://github.com/ynsmroztas/ynsmroztas.github.io" rel="noopener" target="_blank">Site source</a></span></p>
+</footer>
+<dialog class="pal" id="pal" aria-label="Search the site">
+  <input type="search" placeholder="Search writeups, CVEs, tools" aria-label="Search writeups, CVEs, tools" autocomplete="off" spellcheck="false">
+  <ul></ul>
+</dialog>
+<script src="assets/js/main.js?v=a2ec2e1b" defer></script>
+<script src="assets/js/fx.js?v=1d00c756" defer></script>
+<script src="assets/js/lens.js?v=97aac08a" defer></script>
+<script src="assets/js/figures.js?v=2ad79423" defer></script>
+</body>
+</html>

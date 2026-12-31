@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/theme.js?v=5253af56"></script>
-<link rel="stylesheet" href="assets/css/main.css?v=d59c4362">
+<link rel="stylesheet" href="assets/css/main.css?v=7e88d9f1">
 </head>
 <body class="p-writeups">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,9 +41,33 @@
 <section class="sec list" data-list>
   <div class="tools-bar">
     <input type="search" placeholder="Filter by CVE, class or keyword" aria-label="Filter writeups" data-q autocomplete="off">
-    <div class="chips" role="group" aria-label="Surface"><button type="button" aria-pressed="true" data-f="">All <i>24</i></button><button type="button" aria-pressed="false" data-f="mobile">Mobile <i>16</i></button><button type="button" aria-pressed="false" data-f="platform">Platform <i>6</i></button><button type="button" aria-pressed="false" data-f="web">Web <i>1</i></button><button type="button" aria-pressed="false" data-f="fintech">Fintech <i>1</i></button></div>
+    <div class="chips" role="group" aria-label="Surface"><button type="button" aria-pressed="true" data-f="">All <i>28</i></button><button type="button" aria-pressed="false" data-f="mobile">Mobile <i>20</i></button><button type="button" aria-pressed="false" data-f="platform">Platform <i>6</i></button><button type="button" aria-pressed="false" data-f="web">Web <i>1</i></button><button type="button" aria-pressed="false" data-f="fintech">Fintech <i>1</i></button></div>
   </div>
-  <div class="rows"><a class="row" href="car-scheme.html" data-surface="mobile" data-text="unclaimed car-app scheme oauth login callback on carapp://. no os ownership. 12 kb lab app received the code. tokens stripped. cwe-939 android oauth androscope sahipsiz araç uygulaması şeması giriş kodu carapp:// üzerinden dönüyor. android şemanın sahibini denetlemiyor. kodu 12 kb'lık bir laboratuvar uygulaması aldı.">
+  <div class="rows"><a class="row" href="sms-negative-length.html" data-surface="mobile" data-text="sms of death, a length gone negative denial of service a length in a hidden message flips its sign and takes the phone process down. found by mark blaszczyk. cve-2026-58882 android 14-17 telephony integer cast sms of death, eksiye dönen uzunluk gizli bir mesajdaki uzunluk işaret değiştiriyor ve telefon sürecini çökertiyor. bulan: mark blaszczyk.">
+  <img class="map " src="assets/t/carbon/maps/sms-negative-length.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">SMS of Death, a length gone negative<em>with lens</em></span>
+  <span class="row-b">A length in a hidden message flips its sign and takes the phone process down. Found by Mark Blaszczyk.</span>
+  <span class="row-m"><b>CVE-2026-58882</b><span>Mobile</span></span>
+</a>
+<a class="row" href="pixnapping.html" data-surface="mobile" data-text="pixnapping, a screen read by stopwatch side channel an app without permissions times the drawing of another app and rebuilds what it shows. found by a team of seven. cve-2025-48561 android 13-16 gpu.zip window blur pixnapping, kronometreyle okunan ekran i̇zinsiz bir uygulama, başka birinin çizim süresini ölçüp gösterdiğini yeniden kuruyor. bulan: yedi kişilik bir ekip.">
+  <img class="map " src="assets/t/carbon/maps/pixnapping.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Pixnapping, a screen read by stopwatch<em>with lens</em></span>
+  <span class="row-b">An app without permissions times the drawing of another app and rebuilds what it shows. Found by a team of seven.</span>
+  <span class="row-m"><b>CVE-2025-48561</b><span>Mobile</span></span>
+</a>
+<a class="row" href="taptrap.html" data-surface="mobile" data-text="taptrap, the tap behind an animation tapjacking a nearly invisible entrance animation hands the tap to a hidden prompt. found at tu wien and bayreuth. android 13-16 activity animation permissions taptrap, animasyonun ardındaki dokunuş neredeyse görünmez bir giriş animasyonu dokunuşu gizli bir soruya veriyor. bulan: tu wien ve bayreuth.">
+  <img class="map " src="assets/t/carbon/maps/taptrap.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">TapTrap, the tap behind an animation<em>with lens</em></span>
+  <span class="row-b">A nearly invisible entrance animation hands the tap to a hidden prompt. Found at TU Wien and Bayreuth.</span>
+  <span class="row-m"><span>tapjacking</span><span>Mobile</span></span>
+</a>
+<a class="row" href="lockscreen-dismiss.html" data-surface="mobile" data-text="lock screen, one dismiss too many race condition two correct pieces of code race, and the lock itself gets closed. found by david schütz. cve-2022-20465 android 10-13 keyguard lock screen kilit ekranı, bir dismiss fazla i̇ki doğru kod yarışıyor ve kapanan, kilidin kendisi oluyor. bulan: david schütz.">
+  <img class="map " src="assets/t/carbon/maps/lockscreen-dismiss.png" width="64" height="64" alt="" loading="lazy">
+  <span class="row-t">Lock screen, one dismiss too many<em>with lens</em></span>
+  <span class="row-b">Two correct pieces of code race, and the lock itself gets closed. Found by David Schütz.</span>
+  <span class="row-m"><b>CVE-2022-20465</b><span>Mobile</span></span>
+</a>
+<a class="row" href="car-scheme.html" data-surface="mobile" data-text="unclaimed car-app scheme oauth login callback on carapp://. no os ownership. 12 kb lab app received the code. tokens stripped. cwe-939 android oauth androscope sahipsiz araç uygulaması şeması giriş kodu carapp:// üzerinden dönüyor. android şemanın sahibini denetlemiyor. kodu 12 kb'lık bir laboratuvar uygulaması aldı.">
   <img class="map " src="assets/t/carbon/maps/car-scheme.png" width="64" height="64" alt="" loading="lazy">
   <span class="row-t">Unclaimed car-app scheme</span>
   <span class="row-b">Login callback on carapp://. No OS ownership. 12 KB lab app received the code. Tokens stripped.</span>

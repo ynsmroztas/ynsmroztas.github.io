@@ -1,5 +1,173 @@
 [
  {
+  "slug": "sms-negative-length",
+  "title": "SMS of Death, a length gone negative",
+  "tag": "denial of service",
+  "blurb": "A length in a hidden message flips its sign and takes the phone process down. Found by Mark Blaszczyk.",
+  "index_meta": "",
+  "h1": "A text message with a negative length",
+  "lead": "A message that no inbox shows can stop calls on an Android phone. The cause is one number that nobody checked. Research by Mark Blaszczyk, retold with drawings.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "Android 14-17",
+   "telephony",
+   "integer cast"
+  ],
+  "cve": "CVE-2026-58882",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "A data SMS announces its own length, and Android believes it."
+   ],
+   [
+    "Cause",
+    "The value is cast from long to int. Past 31 bits it turns negative."
+   ],
+   [
+    "Effect",
+    "The phone process crashes, and the stored message crashes it again."
+   ],
+   [
+    "Outcome",
+    "Patch level 2026-11-01. Check lengths before narrowing them."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on CVE-2026-58882, the SMS of Death: how a length turns negative, why a restart does not help, and what to look for in your own code. Research by Mark Blaszczyk.",
+  "surface": "mobile",
+  "credit": "Mark Blaszczyk",
+  "reported": "2026-05-05",
+  "fixed": "2026-11-01"
+ },
+ {
+  "slug": "pixnapping",
+  "title": "Pixnapping, a screen read by stopwatch",
+  "tag": "side channel",
+  "blurb": "An app without permissions times the drawing of another app and rebuilds what it shows. Found by a team of seven.",
+  "index_meta": "",
+  "h1": "Reading a screen with a stopwatch",
+  "lead": "An Android app needs no permission to measure time. Seven researchers turned that into a way to read what other apps show. Their work, retold with a simulation you can move.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "Android 13-16",
+   "GPU.zip",
+   "window blur"
+  ],
+  "cve": "CVE-2025-48561",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "A login code on screen can be read by an app that asked for nothing."
+   ],
+   [
+    "Cause",
+    "Drawing a light pixel and a dark one takes different time under a blur."
+   ],
+   [
+    "Effect",
+    "Six-digit codes recovered in under 30 seconds on Pixel phones."
+   ],
+   [
+    "Outcome",
+    "Two patches. Show secrets late and for a short time."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on Pixnapping, CVE-2025-48561: how an Android app without permissions reads another app’s screen from drawing times, with a simulation. Research by Alan Wang and colleagues.",
+  "surface": "mobile",
+  "credit": "Alan Wang and six others",
+  "reported": "2025-02-24",
+  "fixed": "2025-09-02"
+ },
+ {
+  "slug": "taptrap",
+  "title": "TapTrap, the tap behind an animation",
+  "tag": "tapjacking",
+  "blurb": "A nearly invisible entrance animation hands the tap to a hidden prompt. Found at TU Wien and Bayreuth.",
+  "index_meta": "",
+  "h1": "The tap lands one screen higher",
+  "lead": "You tap a game, and a permission prompt you cannot see takes the tap. No overlay is involved, only an animation. Research from TU Wien and Bayreuth, retold with a model you can try.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "Android 13-16",
+   "activity animation",
+   "permissions"
+  ],
+  "cve": null,
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "The screen that receives the tap is not the one the user sees."
+   ],
+   [
+    "Cause",
+    "The caller picks the entrance animation, down to one percent opacity."
+   ],
+   [
+    "Effect",
+    "Permissions granted without a visible question. 76.3 percent of tested apps open to it."
+   ],
+   [
+    "Outcome",
+    "December 2025 update. Accept no tap before the entrance ends."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on TapTrap: how a nearly invisible Android entrance animation passes taps to a hidden permission prompt, and how to protect your own screens. Research by Philipp Beer and colleagues.",
+  "surface": "mobile",
+  "credit": "Philipp Beer and three others",
+  "reported": "2024-10-31",
+  "fixed": "2025-12-01"
+ },
+ {
+  "slug": "lockscreen-dismiss",
+  "title": "Lock screen, one dismiss too many",
+  "tag": "race condition",
+  "blurb": "Two correct pieces of code race, and the lock itself gets closed. Found by David Schütz.",
+  "index_meta": "",
+  "h1": "One dismiss too many",
+  "lead": "A SIM card, a PUK code and a locked phone that simply opened. The 70,000 dollar bug found by David Schütz, taken apart step by step.",
+  "facts": [],
+  "kicker": "",
+  "tags": [
+   "Android 10-13",
+   "keyguard",
+   "lock screen"
+  ],
+  "cve": "CVE-2022-20465",
+  "date": "2026-12-31",
+  "steps": [
+   [
+    "Problem",
+    "A locked Pixel opened after the SIM card was reset."
+   ],
+   [
+    "Cause",
+    "dismiss() closed the top screen, and the top had just changed."
+   ],
+   [
+    "Effect",
+    "Full access for anyone holding the phone and a SIM of their own."
+   ],
+   [
+    "Outcome",
+    "The caller now names the screen it means. Fixed in November 2022."
+   ]
+  ],
+  "signoff": "YUNUS EMRE ÖZTAŞ · MITSEC · PUBLIC RESEARCH, RETOLD · NO KIT",
+  "desc": "Field note on CVE-2022-20465, the Pixel lock screen bypass: a race between two correct pieces of code, shown step by step before and after the fix. Research by David Schütz.",
+  "surface": "mobile",
+  "credit": "David Schütz",
+  "reported": "June 2022",
+  "fixed": "2022-11-05"
+ },
+ {
   "slug": "car-scheme",
   "title": "Unclaimed car-app scheme",
   "tag": "oauth",

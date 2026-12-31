@@ -1,0 +1,47 @@
+<h2>Summary</h2>
+<p>A phone does more with text messages than show them. Some arrive as data, meant for the system, and never reach the inbox. One of those handlers in Android reads a length from the message and believes it. If the number is large enough, it turns negative on the way, and the process that runs calls, texts and mobile data goes down.</p>
+<p>Mark Blaszczyk found it, reported it to Google on 5 May 2026 and published it on 29 October as “SMS of Death”. Google lists it as <code>CVE-2026-58882</code>, a critical denial of service, in the November 2026 bulletin.</p>
+<div class="call">Class: a length taken from the network, narrowed to a smaller type, then used as a size. No message bytes, no sender and no test app on this page.</div>
+<h2>How a length becomes negative</h2>
+<p>The handler is <code>decodeWapPdu()</code> in <code>WapPushOverSms</code>. The message says how long its header is. That value can be bigger than an <code>int</code> can hold, but it is cast to one anyway. The top bit of an <code>int</code> is its sign. Move the slider past 31 bits and watch the sign flip.</p>
+<figure class="fig" data-fig="bits">
+  <label for="f-bits">Length the message announces</label>
+  <input id="f-bits" type="range" min="0" max="5" step="1" value="0" data-v="12,240,65536,2147483647,2147483648,4294967284">
+  <div class="fg-b" aria-hidden="true"><i class=s></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-on></i><i data-on></i><i></i><i></i></div>
+  <p class="fg-k">The first square is the sign bit.</p>
+  <dl class="fg-d" aria-live="polite"><div><dt>As announced</dt><dd data-l>12</dd></div><div><dt>After the cast to int</dt><dd data-i>12</dd></div><div><dt>new byte[length]</dt><dd data-r data-ok="{0} bytes reserved" data-big="Positive, but far more than any message holds" data-bad="NegativeArraySizeException, nobody catches it">12 bytes reserved</dd></div></dl>
+  <figcaption>The arithmetic of the bug, not a message. Every Java cast from long to int works this way.</figcaption>
+</figure>
+<h2>Why a restart does not help</h2>
+<p>A crash alone would cost a second or two. The larger effect comes from good manners elsewhere in the system. The network sends a message again when the phone does not confirm it, and the phone keeps unfinished messages so that none is lost. Both are right for normal texts. For a message that kills its reader, they make a loop.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 330" role="img" aria-label="Diagram: a stored message crashes the phone process, which restarts and reads the same message again.">
+  <rect width="800" height="330" fill="#070B2E"/>
+  <path d="M250 66H286" fill="none" stroke="#54E6FF" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(286 66) rotate(0)" fill="#54E6FF"/><path d="M510 66H546" fill="none" stroke="#54E6FF" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(546 66) rotate(0)" fill="#54E6FF"/><path d="M660 114V206" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(660 206) rotate(90)" fill="#FF7A8F"/><path d="M550 260H514" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(514 260) rotate(180)" fill="#FF7A8F"/><path d="M400 212V120" fill="none" stroke="#FF7A8F" stroke-width="2.5"/><path d="M-7 -7L5 0L-7 7z" transform="translate(400 120) rotate(270)" fill="#FF7A8F"/>
+  <rect x="30" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="48" y="58" fill="#E6EBFF" font-size="21" font-weight="600">Network</text><text class="s" x="48" y="88" fill="#A3AFE6" font-size="17">sends the message</text><rect x="290" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="308" y="58" fill="#E6EBFF" font-size="21" font-weight="600">SMS store</text><text class="s" x="308" y="88" fill="#A3AFE6" font-size="17">kept until processed</text><rect x="550" y="20" width="220" height="92" fill="#0D1445" stroke="#25318A" stroke-width="2"/><text class="m" x="568" y="58" fill="#E6EBFF" font-size="21" font-weight="600">Phone process</text><text class="s" x="568" y="88" fill="#A3AFE6" font-size="17">reads the length</text><rect x="550" y="214" width="220" height="92" fill="#3A1250" stroke="#FF7A8F" stroke-width="2"/><text class="m" x="568" y="252" fill="#E6EBFF" font-size="21" font-weight="600">Crash</text><text class="s" x="568" y="282" fill="#A3AFE6" font-size="17">calls drop</text><rect x="290" y="214" width="220" height="92" fill="#3A1250" stroke="#FF7A8F" stroke-width="2"/><text class="m" x="308" y="252" fill="#E6EBFF" font-size="21" font-weight="600">Restart</text><text class="s" x="308" y="282" fill="#A3AFE6" font-size="17">reads the store again</text>
+  <text class="s" x="30" y="252" fill="#A3AFE6" font-size="17">The red part</text><text class="s" x="30" y="276" fill="#A3AFE6" font-size="17">runs by itself.</text>
+  </svg></div>
+  <figcaption>A poison message. It is saved before it is understood, so every start meets it again.</figcaption>
+</figure>
+<h2>What was measured</h2>
+<ul>
+<li>Each crash cut telephony for one to two seconds and ended a running call, emergency calls included.</li>
+<li>Because of redelivery, a single message caused trouble for up to a week.</li>
+<li>One Android 12 phone fell back to recovery about every 90 seconds.</li>
+<li>The tests ran on a Pixel 9 with April 2026 firmware and on several Samsung Galaxy phones.</li>
+</ul>
+<p>These are the researcher’s results. I did not repeat them, and nobody should on a live network. A phone that cannot reach an emergency number is not a lab.</p>
+<h2>From report to fix</h2>
+<ol class="tl"><li><b>5 May 2026</b><span>Reported to Google</span></li><li><b>15 Jun 2026</b><span>Fix enters the Android source</span></li><li><b>29 Oct 2026</b><span>Public write-up</span></li><li><b>2 Nov 2026</b><span>Listed as critical, Android 14 to 17</span></li></ol>
+<p>The researcher suggested checking the length. According to press reports, the shipped fix takes another path: it catches the error and deletes the message that caused it. That breaks the loop, and the cast itself stays. The bulletin lists Android 14, 15, 16 and 17. For 12 and 13, which the researcher also names, it lists nothing.</p>
+<h2>Look for it in your own code</h2>
+<ul>
+<li>Search for sizes that come from outside: a length field, a header, a file, a push. Compare them with what is really left in the buffer before you use them.</li>
+<li>Do not narrow first and check later. <code>Math.toIntExact()</code> throws where a plain cast stays silent.</li>
+<li>If a queue survives a restart, count the attempts. Put a message aside after the second failure.</li>
+<li>Fuzz with the boundary values of the type: 0, the largest <code>int</code>, and one more.</li>
+</ul>
+<h2>Fix</h2>
+<p>Install a security patch level of 2026-11-01 or later. The date is in Settings, under the Android version. There is no setting that turns the handler off.</p>
+<h2>Credit</h2>
+<p>Research by Mark Blaszczyk. Read for this note: the <a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01" rel="noopener" target="_blank">Android Security Bulletin, November 2026</a>, <a href="https://www.it-connect.tech/androids-sms-of-death-bug-can-drop-calls-with-an-invisible-wap-push/" rel="noopener" target="_blank">IT-Connect</a> and <a href="https://cyberinsider.com/android-sms-telephony-crash-vulnerability/" rel="noopener" target="_blank">CyberInsider</a> on the technical details.</p>

@@ -1,0 +1,49 @@
+<h2>Summary</h2>
+<p>When one Android screen opens another, the new one usually slides or fades in. The app that opens it may choose the animation. TapTrap chooses one that keeps the new screen almost invisible. The user still sees a game. The taps already belong to the screen on top of it, which may be a permission prompt.</p>
+<p>Philipp Beer, Marco Squarcina and Martina Lindorfer of TU Wien and Sebastian Roth of the University of Bayreuth reported it to Google on 31 October 2024. Android closed it with the December 2025 update.</p>
+<div class="call">Class: tapjacking without an overlay. Since Android 12 the system blocks taps that pass through a foreign window. Here no foreign window exists, only an animation. No animation file and no launch code on this page.</div>
+<h2>What you see, what you tap</h2>
+<p>Raise the opacity to see what lies on top. The lower line does not change, because the tap never depended on what is visible.</p>
+<figure class="fig" data-fig="tap">
+  <div class="fg-t" style="--o:.01"><div class="fg-g" aria-hidden="true"><b>Beetle hunt</b><i></i><i></i><i></i><i></i><i></i><span>Catch it</span></div><div class="fg-q" aria-hidden="true"><p>Allow Beetle hunt to take pictures?</p><span>Allow</span><span>Don’t allow</span></div></div>
+  <div class="fg-s"><label for="f-tap">Opacity of the screen on top <output data-o>1%</output></label>
+  <input id="f-tap" type="range" min="1" max="100" value="1">
+  <dl class="fg-d"><div><dt>You see</dt><dd data-see data-a="A game" data-b="A game with something on top" data-c="A permission prompt">A game</dd></div><div><dt>Your tap goes to</dt><dd class="bad">The permission prompt</dd></div></dl></div>
+  <figcaption>At one percent the prompt cannot be seen. It receives every tap all the same.</figcaption>
+</figure>
+<h2>Six seconds instead of three</h2>
+<p>Android limits such an animation to three seconds. The team found a counting error next to the limit that lets it run for almost six. A game that asks for quick taps needs less. Before the time is up, the app brings itself to the front and the prompt disappears unseen.</p>
+<figure>
+  <div class="sc" tabindex="0"><svg class="diag" viewBox="0 0 800 236" role="img" aria-label="Diagram: the intended limit of three seconds and the real one of almost six.">
+  <rect width="800" height="236" fill="#070B2E"/><path d="M60 176H740" stroke="#5A68C9" stroke-width="2"/><path d="M60 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="60" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">0 s</text><path d="M168 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="168" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">1 s</text><path d="M276 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="276" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">2 s</text><path d="M384 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="384" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">3 s</text><path d="M492 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="492" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">4 s</text><path d="M600 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="600" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">5 s</text><path d="M708 176v10" stroke="#5A68C9" stroke-width="2"/><text class="m" x="708" y="212" fill="#A3AFE6" font-size="18" text-anchor="middle">6 s</text>
+  <rect x="60" y="40" width="324" height="40" fill="#54E6FF"/><rect x="60" y="112" width="648" height="40" fill="#FF7A8F"/>
+  <text class="s" x="60" y="30" fill="#E6EBFF" font-size="18" font-weight="600">Limit as intended</text><text class="s" x="60" y="104" fill="#E6EBFF" font-size="18" font-weight="600">Limit as built</text>
+  <text class="s" x="400" y="66" fill="#A3AFE6" font-size="17">then the prompt becomes visible</text>
+  </svg></div>
+  <figcaption>The counting error doubled the time. The attack also works without it.</figcaption>
+</figure>
+<h2>What the team measured</h2>
+<ul>
+<li>They checked 99,705 apps from the Play Store. 76.3 percent had at least one screen that could be opened this way.</li>
+<li>Twenty people played the test game. Every one of them missed at least one variant.</li>
+<li>They found no app that used the trick for harm.</li>
+</ul>
+<p>Camera, location and contacts are one tap away. With more taps the method reaches notification access and device administrator, which can erase a phone. Browsers were affected too, through pages opened inside apps. Chrome 135 fixed that as <code>CVE-2025-3067</code>, Firefox 136 as <code>CVE-2025-1939</code>.</p>
+<h2>From report to fix</h2>
+<ol class="tl"><li><b>31 Oct 2024</b><span>Reported to Google and browser makers</span></li><li><b>Mar 2025</b><span>Chrome and Firefox are fixed</span></li><li><b>Jul 2025</b><span>GrapheneOS is fixed</span></li><li><b>1 Dec 2025</b><span>Android 13 to 16 are fixed</span></li></ol>
+<p>Google had first closed the report as a duplicate of an older one. The counting error was marked as not relevant for security.</p>
+<h2>Protect your own screens</h2>
+<p>The system now handles its prompts. A screen in your app that moves money or changes a password still deserves its own rule: accept no tap before the entrance is over.</p>
+<pre class="term"><span class="ok">override fun onEnterAnimationComplete()</span> {
+  super.onEnterAnimationComplete()
+  confirm.isEnabled = true
+}</pre>
+<ul>
+<li>Do not export the screen if no other app has to open it.</li>
+<li>If it must be exported, set your own entrance animation, so that the caller’s choice does not count.</li>
+<li>In a test, open the screen from a second app with a slow animation and tap at once. Nothing may happen.</li>
+</ul>
+<h2>Fix</h2>
+<p>Install the December 2025 update or a later one. On a phone that no longer gets updates, turning off animations in the accessibility settings blocks the attack.</p>
+<h2>Credit</h2>
+<p>Read for this note: the <a href="https://taptrap.click/" rel="noopener" target="_blank">project page</a> with its timeline and the <a href="https://www.usenix.org/system/files/usenixsecurity25-beer.pdf" rel="noopener" target="_blank">paper at USENIX Security 2025</a>. The project page also credits an earlier, unpublished report from 2023.</p>

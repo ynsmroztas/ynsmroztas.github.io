@@ -1,0 +1,39 @@
+<h2>Summary</h2>
+<p>In 2022 David Schütz came home from a long trip with an empty phone, mistyped the PIN of his SIM card three times and had to look for the PUK. After the reset, the phone behaved oddly. He tried again, and this time his locked Pixel 6 opened without asking for anything.</p>
+<p>The bug became <code>CVE-2022-20465</code>. Google fixed it on 5 November 2022 for Android 10 to 13 and paid 70,000 dollars. It is an old bug and still one of the best to learn from, because every single part of it worked as written.</p>
+<div class="call">Class: a race between two correct pieces of code. One says “close the top”, the other changes what the top is. Fixed for four years, and told here from the public report.</div>
+<h2>A stack of locks</h2>
+<p>Android keeps its security screens in a stack: PIN, password, fingerprint, SIM PIN, SIM PUK. The top one is shown. When it is satisfied, it goes away and the next one appears. Walk through it, then switch to the fixed version.</p>
+<figure class="fig" data-fig="race" data-j="{&quot;s&quot;: [[&quot;The phone is locked and the SIM asks for its PUK. The PUK screen lies on top of the normal lock.&quot;, &quot;The phone is locked and the SIM asks for its PUK. The PUK screen lies on top of the normal lock.&quot;], [&quot;The PUK is correct. The SIM reports that it is ready, and a watcher in the background takes the PUK screen away.&quot;, &quot;The PUK is correct. The SIM reports that it is ready, and a watcher in the background takes the PUK screen away.&quot;], [&quot;Only now does the PUK code finish. It calls dismiss(), which means: close whatever is on top.&quot;, &quot;Only now does the PUK code finish. It calls dismiss(SimPuk), which means: close the PUK screen.&quot;], [&quot;On top was the lock itself. It is closed, and the phone is open. Nobody entered a PIN.&quot;, &quot;The PUK screen is already gone, so nothing is closed. The phone still asks for the PIN.&quot;]], &quot;n&quot;: [&quot;PIN or fingerprint&quot;, &quot;SIM PUK&quot;, &quot;Home screen&quot;], &quot;of&quot;: &quot;Step {0} of {1}&quot;}">
+  <div class="chips" role="group" aria-label="Version"><button type="button" data-m="0" aria-pressed="true">Before the fix</button><button type="button" data-m="1" aria-pressed="false">After the fix</button></div>
+  <div class="fg-r"><ol data-stack aria-label="Security screens, top first"><li class="top">SIM PUK</li><li>PIN or fingerprint</li><li class="home">Home screen</li></ol>
+  <div><p class="fg-n" data-n>Step 1 of 4</p><p data-t aria-live="polite">The phone is locked and the SIM asks for its PUK. The PUK screen lies on top of the normal lock.</p><p class="fg-c"><button type="button" class="btn" data-next>Next step</button><button type="button" class="btn alt" data-again>Start again</button></p></div></div>
+  <figcaption>Two things happen at almost the same moment. Before the fix, their order decided whether the phone stayed locked.</figcaption>
+</figure>
+<h2>Why one word was enough</h2>
+<p>The code of the PUK screen meant “I am done, close me”. It said “close the top one”. As long as nothing else moves the stack, both are the same sentence. The part that watches the SIM does move it, and it runs on its own schedule.</p>
+<p>The fix gives <code>dismiss()</code> a parameter. The caller names the screen it means. If another one is on top by then, nothing happens. Shortened to the idea:</p>
+<pre class="term"><span class="bad">- dismiss()</span>
+<span class="ok">+ dismiss(SecurityMode.SimPuk)</span></pre>
+<p>Schütz says himself that this is his reading of the change and not a statement from Google.</p>
+<h2>What had to be true</h2>
+<ul>
+<li>Someone holds the phone in their hand.</li>
+<li>They bring a SIM card of their own whose PUK they know. The owner’s card is not needed.</li>
+<li>The phone has not had the November 2022 update.</li>
+</ul>
+<p>He confirmed it on a Pixel 6 and a Pixel 5 and wrote that it might reach phones from other makers as well.</p>
+<h2>From report to fix</h2>
+<ol class="tl"><li><b>Jun 2022</b><span>Reported to Google, triaged within 37 minutes</span></li><li><b>Day 31</b><span>Closed as a duplicate, no reward</span></li><li><b>Sep 2022</b><span>Still works after the September update</span></li><li><b>5 Nov 2022</b><span>Fixed, 70,000 dollars paid</span></li></ol>
+<p>The earlier report had not led to a fix, his did. He showed the bug to Google staff in person, named a date for publication, and Google made an exception to the duplicate rule. For anyone who reports bugs, that part is worth as much as the code: stay polite, ask on a schedule, and bring a demonstration that nobody can misread.</p>
+<h2>Find the same mistake elsewhere</h2>
+<ul>
+<li>Look for calls that act on “the current one”: the top dialog, the active session, the selected account. Ask who else can change it.</li>
+<li>Pass the name or ID of the thing you mean, and do nothing if it no longer matches.</li>
+<li>In a test, change the state in the middle of the step. Pull the SIM, rotate the screen, lose the network, log in on a second device.</li>
+<li>If a lock is unsure, it stays closed. An error must never count as “solved”.</li>
+</ul>
+<h2>Fix</h2>
+<p>Every phone with a security patch from November 2022 or later has it. A drawer full of old test phones is a good place to check.</p>
+<h2>Credit</h2>
+<p>Research by David Schütz, who tells the whole story in <a href="https://bugs.xdavidhu.me/google/2022/11/10/accidental-70k-google-pixel-lock-screen-bypass/" rel="noopener" target="_blank">his own post</a>. Affected versions and the CVE are also described by <a href="https://www.securityweek.com/google-pays-70k-android-lock-screen-bypass" rel="noopener" target="_blank">SecurityWeek</a>.</p>
